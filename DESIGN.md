@@ -246,7 +246,9 @@ envoyée (ex. `klaris-app.fr/?v=2`).
   5 Confiance et contact (corail). Chaque chapitre est un `<div className="kl-chap"
   data-chap="n">` qui porte `--chap-c` (barre) et `--chap-ct` (texte) : la pastille du
   titre de section et le mot mis en avant du titre prennent sa couleur.
-- **Fil rouge** (`components/landing/FilRouge.tsx`) : sur écran large, cinq lignes
+- **Fil rouge** (`components/landing/FilRouge.tsx`) : sur écran large, les cinq lignes
+  partent du bas de la tige du grand K du haut de page, passent sous les boutons,
+  gagnent la marge (tracé d'entrée une seule fois, 1,5 s après l'arrivée), puis
   descendent dans la marge gauche et se dessinent au fil du défilement ; la ligne du
   chapitre en cours s'épaissit. En bas, elles tournent vers la droite et rejoignent les
   barres d'un K (`data-fil-end`), qui s'allument : le fil reforme le logo. Un point
@@ -255,6 +257,11 @@ envoyée (ex. `klaris-app.fr/?v=2`).
   marge (téléphone) : le fil du menu (`.kl-nav__prog`) passe en un segment par
   chapitre. Avec les lignes, le fil du menu est masqué (pas de doublon). Jamais de
   ligne sur du texte ; moins d'animations → tout est dessiné d'emblée.
+- **Arrivée dans l'appel final** : une fois le K reformé, en continuant de descendre,
+  il glisse jusqu'à la tuile blanche (`.lp-cta__dock`, `data-fil-dock`) de l'encart
+  « Essayez Klaris sur votre prochain dossier » pendant que les lignes s'effacent. La
+  tuile blanche garde la tige cobalt lisible sur le fond cobalt. Aussi sur téléphone.
+  Moins d'animations : la tuile affiche directement son K.
 - Le cobalt reste la couleur des actions (boutons, liens).
 
 ## Démo d'abord, puis contact

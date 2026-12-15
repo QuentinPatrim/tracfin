@@ -347,13 +347,14 @@ export default function LandingPage() {
         </div>
 
         {/* Le fil rouge reforme le K avant l'appel final. */}
-        <div className="lp-filk" data-fil-end aria-hidden="true"><KlarisLogo size={96} /></div>
+        <div className="lp-filk" data-fil-end aria-hidden="true"><span className="lp-filk__k"><KlarisLogo size={96} /></span></div>
 
         {/* ───────── APPEL FINAL ───────── */}
         <section className="kl-section">
           <div className="kl-wrap">
             <div className="lp-cta fx-zoom" data-fx="" data-fx-span="0.5">
-              <div className="lp-cta__logo" aria-hidden="true"><KlarisLogo size={340} inverted /></div>
+              {/* Le K du fil rouge vient se poser ici en fin de page (FilRouge). */}
+              <div className="lp-cta__dock" data-fil-dock aria-hidden="true"><KlarisLogo size={72} /></div>
               <h2 className="kl-display kl-h1" style={{ fontSize: "clamp(2.6rem, 1.4rem + 4.4vw, 4.75rem)" }}>
                 Essayez Klaris sur <em>votre prochain dossier.</em>
               </h2>

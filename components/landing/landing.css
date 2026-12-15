@@ -169,7 +169,7 @@
 .hs-chip { position: absolute; z-index: 3; display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 1rem 0.7rem 0.7rem; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px rgba(11,20,53,0.06), 0 20px 40px -20px rgba(11,20,53,0.35); font-size: 0.88rem; font-weight: 700; color: var(--lp-text); animation: hs-bob 6s ease-in-out infinite; }
 .hs-chip small { display: block; font-weight: 600; font-size: 0.76rem; color: var(--lp-text-4); }
 .hs-chip i { width: 34px; height: 34px; border-radius: 12px; display: grid; place-items: center; color: #fff; font-style: normal; }
-.hs-chip--a { left: -2%; top: 18%; }
+.hs-chip--a { left: 1.5%; top: 18%; } /* reste dans la colonne : la marge gauche est au fil rouge */
 .hs-chip--b { left: 6%; bottom: 14%; animation-delay: -3s; }
 @keyframes hs-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 @media (min-width: 1280px) { .hs { --ps: 0.7; } }
@@ -400,3 +400,9 @@
 .kl-chap .kl-kicker { background: color-mix(in srgb, var(--chap-c) 12%, #fff); color: color-mix(in srgb, var(--chap-ct) 70%, #0B1435); }
 .kl-chap .kl-kicker:not(.kl-kicker--k)::before { background: var(--kc, var(--chap-c)); }
 .kl-chap .kl-display em { color: var(--chap-ct); }
+
+/* Le K du fil glisse jusqu'à l'appel final et se pose sur cette pastille. */
+.lp-filk__k { display: block; transform-origin: 50% 50%; will-change: transform; }
+.lp-cta__dock { width: 104px; height: 104px; margin: 0 auto 1.75rem; border-radius: 30px; background: #fff; display: grid; place-items: center; box-shadow: 0 22px 44px -26px rgba(11,20,53,0.5); }
+.lp-cta__dock svg { transition: opacity 180ms ease; }
+.lp-cta__dock[data-wait]:not([data-arrived]) svg { opacity: 0; }

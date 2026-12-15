@@ -434,7 +434,7 @@ body {
   .kl-nav__prog i::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--c); transform-origin: 0 50%; transform: scaleX(clamp(0, calc(var(--p, 0) * 5 - var(--i)), 1)); }
   /* Page d'accueil : le fil rouge pilote ce fil (un segment par chapitre), ou le masque
      quand les lignes de la marge sont affichées (components/landing/FilRouge.tsx). */
-  .kl-nav__prog[data-chap] i::after { transform: scaleX(var(--f, 0)); }
+  .kl-nav__prog[data-bychap] i::after { transform: scaleX(var(--f, 0)); }
   .kl-nav__prog[data-off] { display: none; }
   /* Ligne visée depuis le K du haut de page : elle s'allume dans la couleur de sa barre. */
   .kl-table tbody tr[data-flash] td { animation: kl-row-flash 2s ease both; }
