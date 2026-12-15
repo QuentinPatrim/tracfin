@@ -239,6 +239,22 @@ envoyée (ex. `klaris-app.fr/?v=2`).
 - **« Comment ça marche » sur téléphone** : pas de scène épinglée ; chaque étape a son
   visuel juste dessous (`MobileStep`).
 
+## Fil rouge et chapitres (page d'accueil)
+
+- **Cinq chapitres**, chacun avec une couleur du K, dans l'ordre : 1 Fonctionnement
+  (cobalt), 2 Vigilance (indigo), 3 Obligations (violet), 4 Comprendre et app (rose),
+  5 Confiance et contact (corail). Chaque chapitre est un `<div className="kl-chap"
+  data-chap="n">` qui porte `--chap-c` (barre) et `--chap-ct` (texte) : la pastille du
+  titre de section et le mot mis en avant du titre prennent sa couleur.
+- **Fil rouge** (`components/landing/FilRouge.tsx`) : sur écran large, cinq lignes
+  descendent dans la marge gauche et se dessinent au fil du défilement ; la ligne du
+  chapitre en cours s'épaissit. En bas, elles tournent vers la droite et rejoignent les
+  barres d'un K (`data-fil-end`), qui s'allument : le fil reforme le logo. Quand la
+  marge fait moins de 56 px (téléphone, petit portable), barre de progression en cinq
+  segments en haut de l'écran. Jamais de ligne sur du texte ; moins d'animations →
+  tout est dessiné d'emblée.
+- Le cobalt reste la couleur des actions (boutons, liens).
+
 ## Démo d'abord, puis contact
 
 - Bouton principal partout : « Voir la démo guidée ». L'essai gratuit passe en second

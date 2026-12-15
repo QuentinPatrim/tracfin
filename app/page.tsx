@@ -26,6 +26,7 @@ import LegalRef from "@/components/landing/LegalRef";
 import HeroStage from "@/components/landing/HeroStage";
 import HeroMark from "@/components/landing/HeroMark";
 import ProductStory from "@/components/landing/ProductStory";
+import FilRouge from "@/components/landing/FilRouge";
 import { VigilanceExplorer } from "@/components/landing/VigilanceScale";
 import KlarisLogo from "@/components/ui/KlarisLogo";
 import "@/components/landing/landing.css";
@@ -43,7 +44,8 @@ export default function LandingPage() {
       <FloatingNav over="field" />
       <ScrollFx />
 
-      <main>
+      <main className="lp-main">
+        <FilRouge />
         {/* ───────── HAUT DE PAGE ───────── */}
         <section className="lp-hero">
           <div className="lp-blobs" aria-hidden="true"><span /><span /><span /></div>
@@ -107,6 +109,8 @@ export default function LandingPage() {
           </div>
         </section>
 
+        {/* ───────── CHAPITRE 1 · FONCTIONNEMENT (cobalt) ───────── */}
+        <div className="kl-chap" data-chap="1" style={chap(0)}>
         {/* ───────── REGISTRE DES GARANTIES ───────── */}
         <section className="pt-14 sm:pt-20">
           <div className="kl-wrap">
@@ -133,8 +137,10 @@ export default function LandingPage() {
 
         {/* ───────── COMMENT ÇA MARCHE ───────── */}
         <ProductStory />
+        </div>
 
-        {/* ───────── VIGILANCE ───────── */}
+        {/* ───────── CHAPITRE 2 · VIGILANCE (indigo) ───────── */}
+        <div className="kl-chap" data-chap="2" style={chap(1)}>
         <section id="vigilance" className="kl-section kl-section--white">
           <div className="kl-wrap">
             <div className="fx-head max-w-[48rem]" data-fx="">
@@ -153,7 +159,10 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* ───────── OBLIGATIONS ───────── */}
+        </div>
+
+        {/* ───────── CHAPITRE 3 · OBLIGATIONS (violet) ───────── */}
+        <div className="kl-chap" data-chap="3" style={chap(2)}>
         <section id="features" className="kl-section">
           <div className="kl-wrap">
             <div className="fx-head max-w-[46rem]" data-fx="">
@@ -184,7 +193,10 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* ───────── COMPRENDRE ───────── */}
+        </div>
+
+        {/* ───────── CHAPITRE 4 · COMPRENDRE ET UTILISER (rose) ───────── */}
+        <div className="kl-chap" data-chap="4" style={chap(3)}>
         <section id="understand" className="kl-section kl-section--white">
           <div className="kl-wrap">
             <div className="fx-head max-w-[44rem]" data-fx="">
@@ -265,7 +277,10 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* ───────── HÉBERGEMENT ───────── */}
+        </div>
+
+        {/* ───────── CHAPITRE 5 · CONFIANCE ET CONTACT (corail) ───────── */}
+        <div className="kl-chap" data-chap="5" style={chap(4)}>
         <section className="lp-secure kl-section">
           <div className="kl-wrap"><div className="lp-secure__panel kl-field fx-open" data-fx="" data-fx-span="0.75">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
@@ -329,6 +344,11 @@ export default function LandingPage() {
           </div>
         </section>
 
+        </div>
+
+        {/* Le fil rouge reforme le K avant l'appel final. */}
+        <div className="lp-filk" data-fil-end aria-hidden="true"><KlarisLogo size={96} /></div>
+
         {/* ───────── APPEL FINAL ───────── */}
         <section className="kl-section">
           <div className="kl-wrap">
@@ -370,6 +390,8 @@ export default function LandingPage() {
 /* Ce que la loi demande → ce que fait Klaris → le texte. Une ligne par obligation
    réelle ; pas de fonctionnalité « gadget » dans ce tableau. */
 /* Les cinq couleurs des barres du K, dans l'ordre des obligations (cf. HeroMark). */
+/* Variables de couleur d'un chapitre de la page (titre de section, mot mis en avant, fil rouge). */
+const chap = (i: number) => ({ "--chap-c": K_BARS[i].c, "--chap-ct": K_BARS[i].ct } as React.CSSProperties);
 const K_BARS = [
   { c: "#2F5BFF", ct: "#1F45E0" }, { c: "#5468FF", ct: "#3F50E6" }, { c: "#9A6BEB", ct: "#7B4FD6" },
   { c: "#EC6A93", ct: "#D2457A" }, { c: "#FF6A4D", ct: "#E5502F" },
