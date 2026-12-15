@@ -335,10 +335,7 @@
 
 /* ════════ SUR LE TÉLÉPHONE (#app) ════════ */
 .lp-app__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: clamp(2.5rem, 5vw, 5rem); align-items: center; }
-.lp-app__list { list-style: none; margin: 1.8rem 0 0; padding: 0; display: grid; gap: 0.9rem; }
-.lp-app__list li { position: relative; padding-left: 1.6rem; color: var(--lp-text-3); line-height: 1.55; }
-.lp-app__list li::before { content: ""; position: absolute; left: 0; top: 0.45em; width: 0.7rem; height: 0.7rem; border-radius: 999px; background: var(--kl-grad); }
-.lp-app__list b { color: var(--lp-text); font-weight: 700; }
+.lp-app__note { margin: 1.1rem 0 0; max-width: 34rem; color: var(--lp-text-3); line-height: 1.6; }
 .lp-app__ctas { margin-top: 2.2rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; }
 .lp-app__qr { display: flex; align-items: center; gap: 0.85rem; padding: 0.5rem 1rem 0.5rem 0.5rem; border-radius: 22px; background: #F5F7FF; font-size: 0.85rem; font-weight: 600; color: var(--lp-text-3); line-height: 1.35; }
 .lp-app__qr img { width: 88px; height: 88px; padding: 8px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px rgba(11,20,53,0.06); }
@@ -371,9 +368,7 @@
 .lp-contact { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start;
   padding: clamp(1.75rem, 4vw, 3.25rem); border-radius: 40px;
   background: #F5F7FF; }
-.lp-contact__pts { list-style: none; margin: 1.6rem 0 0; padding: 0; display: grid; gap: 0.7rem; }
-.lp-contact__pts li { display: flex; align-items: center; gap: 0.8rem; font-weight: 650; color: var(--lp-text-2); }
-.lp-contact__pts i { flex: none; width: 26px; height: 10px; border-radius: 999px; }
+.lp-contact__who { margin: 1.4rem 0 0; padding-left: 0.9rem; border-left: 3px solid var(--chap-c, #FF6A4D); font-weight: 650; color: var(--lp-text-2); line-height: 1.5; }
 .lp-contact__form { padding: clamp(1.1rem, 2.5vw, 1.75rem); border-radius: 30px; background: #fff; box-shadow: 0 0 0 1px rgba(11,20,53,0.05), 0 30px 60px -40px rgba(11,20,53,0.4); }
 @media (max-width: 1023px) { .lp-contact { grid-template-columns: minmax(0, 1fr); border-radius: 30px; } }
 

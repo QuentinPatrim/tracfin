@@ -253,15 +253,14 @@ export default function LandingPage() {
                 Un dossier lancé <em>entre deux visites.</em>
               </h2>
               <p className="kl-lede mt-6">
-                Installez Klaris sur l&apos;écran d&apos;accueil de votre téléphone. Vous créez le
-                dossier, le lien part au client par e-mail, WhatsApp ou message, et vous suivez
-                sa fiche depuis la voiture.
+                Vous créez le dossier, le lien part au client par e-mail, WhatsApp ou message, et
+                vous suivez sa fiche depuis la voiture.
               </p>
-              <ul className="lp-app__list">
-                <li><b>Une icône, comme une application.</b> Klaris s&apos;ouvre en plein écran, directement sur vos dossiers.</li>
-                <li><b>Rien à chercher dans un store.</b> L&apos;installation se fait depuis le site, en deux gestes.</li>
-                <li><b>Toujours à jour.</b> Vos dossiers restent hébergés en Union européenne, pas sur le téléphone.</li>
-              </ul>
+              <p className="lp-app__note">
+                Klaris s&apos;installe depuis le site, sans passer par un store, et s&apos;ouvre en
+                plein écran sur vos dossiers. Eux restent hébergés en Union européenne, pas sur le
+                téléphone.
+              </p>
               <div className="lp-app__ctas">
                 <InstallApp className="kl-btn kl-btn--primary kl-btn--lg" label="Installer l'app Klaris" />
                 <div className="lp-app__qr" aria-hidden="true">
@@ -326,16 +325,14 @@ export default function LandingPage() {
             <div className="lp-contact">
               <div className="lp-contact__txt">
                 <p className="kl-kicker kl-kicker--k">Parler à Klaris</p>
-                <h2 className="kl-display kl-h2 mt-5">Une question, <em>un rendez-vous ?</em></h2>
+                <h2 className="kl-display kl-h2 mt-5">Parlons <em>d&apos;un de vos dossiers.</em></h2>
                 <p className="kl-lede mt-5">
                   Laissez vos coordonnées : on vous rappelle, ou on vous montre Klaris en visio sur
                   un cas qui vous ressemble. Sans engagement.
                 </p>
-                <ul className="lp-contact__pts">
-                  <li><i style={{ background: "#2F5BFF" }} />Un échange avec quelqu&apos;un du métier</li>
-                  <li><i style={{ background: "#9A6BEB" }} />Vos questions sur vos propres dossiers</li>
-                  <li><i style={{ background: "#FF6A4D" }} />Au moment qui vous arrange</li>
-                </ul>
+                <p className="lp-contact__who">
+                  C&apos;est le négociateur qui a conçu Klaris qui vous répond.
+                </p>
               </div>
               <div className="lp-contact__form">
                 <ContactForm source="accueil" />
