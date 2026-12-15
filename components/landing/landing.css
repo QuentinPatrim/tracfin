@@ -382,10 +382,15 @@
 .fil-lines { position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none; overflow: visible; }
 .fil-lines path { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-width 260ms ease; }
 .fil-lines path[data-on="1"] { stroke-width: 6; }
-.fil-band { position: fixed; z-index: 70; top: 0; left: 0; right: 0; height: 4px; display: flex; gap: 3px; pointer-events: none; opacity: 0; transition: opacity 300ms ease; }
-.fil-band[data-show="1"] { opacity: 1; }
-.fil-band i { position: relative; flex: 1; overflow: hidden; background: color-mix(in srgb, var(--c) 18%, transparent); }
-.fil-band i::after { content: ""; position: absolute; inset: 0; background: var(--c); transform: scaleX(var(--f, 0)); transform-origin: 0 50%; }
+.fil-lines[data-mode="compact"] path { stroke-width: 2; }
+.fil-lines[data-mode="compact"] path[data-on="1"] { stroke-width: 4; }
+/* Le point de lecture, au bout de la ligne du chapitre en cours. */
+.fil-lines circle { stroke: #fff; stroke-width: 2.5; opacity: 0; transition: opacity 200ms ease; }
+.fil-lines circle[data-show="1"] { opacity: 1; }
+/* Le nom du chapitre, à la verticale, qui suit la lecture. */
+.fil-label { position: absolute; top: 0; z-index: 1; pointer-events: none; writing-mode: vertical-rl; white-space: nowrap;
+  font-size: 0.72rem; font-weight: 750; letter-spacing: 0.02em; opacity: 0; transition: opacity 250ms ease, color 250ms ease; }
+.fil-label[data-show="1"] { opacity: 1; }
 /* Le K final : le fil le reforme. Ses barres s'allument quand les lignes arrivent. */
 .lp-filk { position: relative; z-index: 2; display: flex; justify-content: center; padding: 1.5rem 0 0.5rem; }
 .lp-filk svg rect { transition: opacity 500ms ease, transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1); transform-box: fill-box; transform-origin: 0 50%; }

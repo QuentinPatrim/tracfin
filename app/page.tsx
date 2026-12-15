@@ -110,7 +110,7 @@ export default function LandingPage() {
         </section>
 
         {/* ───────── CHAPITRE 1 · FONCTIONNEMENT (cobalt) ───────── */}
-        <div className="kl-chap" data-chap="1" style={chap(0)}>
+        <div className="kl-chap" data-chap="1" data-chap-name="Fonctionnement" style={chap(0)}>
         {/* ───────── REGISTRE DES GARANTIES ───────── */}
         <section className="pt-14 sm:pt-20">
           <div className="kl-wrap">
@@ -140,7 +140,7 @@ export default function LandingPage() {
         </div>
 
         {/* ───────── CHAPITRE 2 · VIGILANCE (indigo) ───────── */}
-        <div className="kl-chap" data-chap="2" style={chap(1)}>
+        <div className="kl-chap" data-chap="2" data-chap-name="Vigilance" style={chap(1)}>
         <section id="vigilance" className="kl-section kl-section--white">
           <div className="kl-wrap">
             <div className="fx-head max-w-[48rem]" data-fx="">
@@ -162,7 +162,7 @@ export default function LandingPage() {
         </div>
 
         {/* ───────── CHAPITRE 3 · OBLIGATIONS (violet) ───────── */}
-        <div className="kl-chap" data-chap="3" style={chap(2)}>
+        <div className="kl-chap" data-chap="3" data-chap-name="Vos obligations" style={chap(2)}>
         <section id="features" className="kl-section">
           <div className="kl-wrap">
             <div className="fx-head max-w-[46rem]" data-fx="">
@@ -196,7 +196,7 @@ export default function LandingPage() {
         </div>
 
         {/* ───────── CHAPITRE 4 · COMPRENDRE ET UTILISER (rose) ───────── */}
-        <div className="kl-chap" data-chap="4" style={chap(3)}>
+        <div className="kl-chap" data-chap="4" data-chap-name="Comprendre" style={chap(3)}>
         <section id="understand" className="kl-section kl-section--white">
           <div className="kl-wrap">
             <div className="fx-head max-w-[44rem]" data-fx="">
@@ -280,7 +280,7 @@ export default function LandingPage() {
         </div>
 
         {/* ───────── CHAPITRE 5 · CONFIANCE ET CONTACT (corail) ───────── */}
-        <div className="kl-chap" data-chap="5" style={chap(4)}>
+        <div className="kl-chap" data-chap="5" data-chap-name="Confiance" style={chap(4)}>
         <section className="lp-secure kl-section">
           <div className="kl-wrap"><div className="lp-secure__panel kl-field fx-open" data-fx="" data-fx-span="0.75">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">

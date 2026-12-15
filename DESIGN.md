@@ -249,10 +249,12 @@ envoyée (ex. `klaris-app.fr/?v=2`).
 - **Fil rouge** (`components/landing/FilRouge.tsx`) : sur écran large, cinq lignes
   descendent dans la marge gauche et se dessinent au fil du défilement ; la ligne du
   chapitre en cours s'épaissit. En bas, elles tournent vers la droite et rejoignent les
-  barres d'un K (`data-fil-end`), qui s'allument : le fil reforme le logo. Quand la
-  marge fait moins de 56 px (téléphone, petit portable), barre de progression en cinq
-  segments en haut de l'écran. Jamais de ligne sur du texte ; moins d'animations →
-  tout est dessiné d'emblée.
+  barres d'un K (`data-fil-end`), qui s'allument : le fil reforme le logo. Un point
+  marque l'endroit où l'on lit et, si la marge le permet, le nom du chapitre le suit à
+  la verticale. Marge de 40 à 64 px (petit portable) : lignes fines, sans nom. Sans
+  marge (téléphone) : le fil du menu (`.kl-nav__prog`) passe en un segment par
+  chapitre. Avec les lignes, le fil du menu est masqué (pas de doublon). Jamais de
+  ligne sur du texte ; moins d'animations → tout est dessiné d'emblée.
 - Le cobalt reste la couleur des actions (boutons, liens).
 
 ## Démo d'abord, puis contact
