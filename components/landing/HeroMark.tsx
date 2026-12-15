@@ -1,6 +1,6 @@
 // components/landing/HeroMark.tsx — Le K et ses cinq étiquettes
 //
-// Le logo Klaris en grand : un fût en dégradé et cinq barres en escalier. Le fût pousse,
+// Le logo Klaris en grand : un fût cobalt et cinq barres en escalier. Le fût pousse,
 // les barres se posent (on lit le K), puis un filet relie chaque barre à son
 // étiquette : les cinq barres du K sont les cinq obligations LCB-FT (identifier,
 // évaluer, conserver, déclarer, justifier).

@@ -6,20 +6,22 @@ l'application connectée et des PDF. À lire avant toute modification visuelle.
 ## L'idée
 
 - **Le logo, c'est le produit.** Le K est dessiné comme une étiquette de vigilance :
-  un fût en dégradé des cinq couleurs et cinq barres arrondies posées en escalier, du
-  cobalt au corail (`components/ui/KlarisLogo.tsx`, `app/icon.tsx`,
+  un fût cobalt et cinq barres arrondies posées en escalier, du cobalt au corail (`components/ui/KlarisLogo.tsx`, `app/icon.tsx`,
   `app/opengraph-image.tsx`, `klarisLogoSvg` dans `lib/pdf-helpers.ts`, icônes
   `public/pwa/` et `app/apple-icon.png`). Une seule version en couleur, sur fond clair
   comme sur fond sombre. Variantes d'une seule couleur : tout blanc (`inverted`, sur
   un aplat de couleur) ou tout encre (`mono`, impression). **Jamais** de fût d'encre
-  avec des barres en couleur. Mot-symbole : « klaris » en minuscules, Plus Jakarta Sans 800
+  ni de fût en dégradé avec des barres en couleur. Mot-symbole : « klaris » en minuscules, Plus Jakarta Sans 800
   (`.kl-wordmark`).
 - **Clair uniquement.** Fond blanc et brume bleutée, pas de thème sombre (le thème est
   fixé à « light » dans `app/layout.tsx`).
-- **Peu de couleur, mais franche.** Le cobalt pour agir (boutons, liens, sélection),
-  le corail pour faire ressortir. Le dégradé cobalt → corail est réservé au logo, aux
-  mots mis en avant dans les titres (`<em>` dans `.kl-display`), au premier indicateur
-  du tableau de bord et à l'appel final. Un seul aplat de couleur par page.
+- **Peu de couleur, mais franche, et aucun dégradé.** Le cobalt pour agir (boutons,
+  liens, sélection) et pour les mots mis en avant dans les titres (`<em>` dans
+  `.kl-display`, cobalt plein). Les cinq couleurs du K n'apparaissent qu'en aplats
+  nets : barres, niveaux, pastilles, ou bandeau découpé en cinq segments. Pas de
+  dégradé de couleur, pas de taches floues en fond, pas de halo coloré sous les
+  éléments : c'est ce qui donne un aspect « généré par IA ». (`--kl-grad` vaut
+  désormais du cobalt plein.)
 - **Arrondi partout.** Boutons et pastilles en pilule, cartes de 20 à 40 px de rayon.
 - **Le produit, pas des cartes à icône** : vrai formulaire client (`/kyc/demo`), vraie
   attestation (`/pdf-render/attestation/demo`), tableau de bord reconstitué
@@ -67,7 +69,7 @@ capté** : un geste fait défiler la page, rien d'autre.
   mini-K pour « Vos obligations » avec `.kl-kicker--k`). Fil de lecture : cinq
   segments sous la barre de navigation, remplis au défilement.
   Guides : carte avec la barre de l'obligation traitée (champ `ob` dans
-  app/guides/page.tsx), dégradé de la marque si le guide n'en traite pas une seule.
+  app/guides/page.tsx), les cinq couleurs en segments si le guide n'en traite pas une seule.
   PDF : la bande du haut de chaque page est faite des cinq barres du K.
 - **Grands écrans** : la colonne du site passe à 84rem (≥ 1500 px) puis 90rem
   (≥ 1800 px), et la taille de base du site public à 17 puis 18 px ; le K grandit
@@ -110,7 +112,7 @@ capté** : un geste fait défiler la page, rien d'autre.
   en bas (Dossiers, Risques, « + » Nouveau, Archives, Menu → tiroir).
 - **Jetons** : `--k-*` dans `app/dashboard/dashboard.css` (noms de classes d'origine
   conservés ; `.btn-grad` est un bouton cobalt en pilule).
-- **Indicateurs** : quatre cartes, la première en dégradé de marque.
+- **Indicateurs** : quatre cartes, la première en cobalt plein.
 - **Aperçu d'un dossier** : l'étiquette de vigilance compacte (`VigilanceMini`). Sur
   téléphone, les indicateurs passent en grille 2 × 2 compacte (sans défilement de
   côté) ; l'aperçu s'ouvre en feuille glissante depuis le bas au toucher d'un dossier
@@ -185,7 +187,7 @@ capté** : un geste fait défiler la page, rien d'autre.
 
 ## PDF
 
-Mêmes couleurs et logo, bandeau supérieur au dégradé de marque ; contenu et mise en
+Mêmes couleurs et logo, bandeau supérieur aux cinq couleurs du K, en segments ; contenu et mise en
 page inchangés. La police reste Inter.
 
 ## Textes
@@ -233,8 +235,7 @@ envoyée (ex. `klaris-app.fr/?v=2`).
 - **Échelle de vigilance** (`VigilanceExplorer`) : chaque niveau porte une flèche ;
   sur ordinateur le détail s'affiche à côté, sur téléphone dans une feuille du bas
   (`.kl-lvsheet`, niveau précédent / suivant).
-- **Grand K de l'accueil** : fût en dégradé des cinq couleurs, comme le logo partout
-  ailleurs.
+- **Grand K de l'accueil** : fût cobalt, comme le logo partout ailleurs.
 - **« Comment ça marche » sur téléphone** : pas de scène épinglée ; chaque étape a son
   visuel juste dessous (`MobileStep`).
 

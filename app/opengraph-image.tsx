@@ -22,14 +22,7 @@ const LOGO_X = [58, 46, 33, 46, 58];
 function Logo({ s }: { s: number }) {
   return (
     <svg width={s} height={s} viewBox="0 0 100 100">
-      <defs>
-        <linearGradient id="og-stem" x1="0" y1="0" x2="0" y2="1">
-          {BARS.map((b, i) => (
-            <stop key={i} offset={i / 4} stopColor={b.c} />
-          ))}
-        </linearGradient>
-      </defs>
-      <rect x="10" y="10" width="18" height="80" rx="9" fill="url(#og-stem)" />
+      <rect x="10" y="10" width="18" height="80" rx="9" fill="#2F5BFF" />
       {BARS.map((b, i) => (
         <rect key={i} x={LOGO_X[i]} y={10 + i * 16.5} width="32" height="14" rx="7" fill={b.c} />
       ))}
@@ -52,8 +45,6 @@ export default async function OpengraphImage() {
           display: "flex",
           padding: "58px 64px 56px 72px",
           backgroundColor: "#F5F7FF",
-          backgroundImage:
-            "radial-gradient(760px 520px at 100% 0%, rgba(47,91,255,0.16), rgba(47,91,255,0) 70%), radial-gradient(640px 440px at 0% 100%, rgba(255,106,77,0.13), rgba(255,106,77,0) 70%)",
           fontFamily: "Jakarta",
           color: INK,
         }}
@@ -76,9 +67,7 @@ export default async function OpengraphImage() {
                 letterSpacing: -3,
                 whiteSpace: "nowrap",
                 lineHeight: 1.08,
-                backgroundImage: "linear-gradient(100deg, #2F5BFF 0%, #7B63F2 42%, #EC6A93 72%, #FF6A4D 100%)",
-                backgroundClip: "text",
-                color: "transparent",
+                color: "#2F5BFF",
               }}
             >
               Chaque dossier prêt.
@@ -107,7 +96,7 @@ export default async function OpengraphImage() {
             boxShadow: "0 30px 60px -30px rgba(11,20,53,0.35)",
           }}
         >
-          <div style={{ position: "absolute", left: 34, top: 92, width: 40, height: 332, borderRadius: 999, backgroundImage: "linear-gradient(180deg, #2F5BFF 0%, #5468FF 25%, #9A6BEB 50%, #EC6A93 75%, #FF6A4D 100%)", display: "flex" }} />
+          <div style={{ position: "absolute", left: 34, top: 92, width: 40, height: 332, borderRadius: 999, backgroundColor: "#2F5BFF", display: "flex" }} />
           {BARS.map((b, i) => {
             const top = 92 + i * 72;
             const left = 34 + 40 + 10 + b.off * 1.1;

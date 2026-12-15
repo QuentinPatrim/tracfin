@@ -21,7 +21,7 @@ export const PDF_RENDER_CSS = `
   --red-soft:#FCF1F0;
   --amber:#D9980A;
   --amber-soft:#FDF7E6;
-  --grad: linear-gradient(100deg,#2F5BFF 0%,#7B63F2 42%,#EC6A93 72%,#FF6A4D 100%);
+  --grad: linear-gradient(#2F5BFF,#2F5BFF);
   --grad-soft: linear-gradient(rgba(11,20,53,.035),rgba(11,20,53,.035));
 }
 

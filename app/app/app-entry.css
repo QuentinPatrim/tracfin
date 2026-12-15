@@ -1,6 +1,6 @@
 /* app/app/app-entry.css — Écran d'accueil de l'app installée. Identité : DESIGN.md. */
 .ae { position: relative; min-height: 100dvh; overflow: hidden; display: grid; place-items: center; padding: calc(28px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom)); background: #F5F7FF; color: #0B1435; }
-.ae-blob { position: absolute; width: 420px; height: 420px; border-radius: 50%; filter: blur(70px); opacity: 0.55; pointer-events: none; }
+.ae-blob { display: none; position: absolute; width: 420px; height: 420px; border-radius: 50%; filter: blur(70px); opacity: 0.55; pointer-events: none; }
 .ae-blob--a { top: -160px; left: -140px; background: #B9C8FF; }
 .ae-blob--b { bottom: -170px; right: -150px; background: #FFC9BD; }
 .ae-in { position: relative; width: 100%; max-width: 420px; display: flex; flex-direction: column; align-items: center; }

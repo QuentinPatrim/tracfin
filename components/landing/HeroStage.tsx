@@ -78,7 +78,7 @@ export default function HeroStage() {
         <span>Fiche reçue<small>Camille Rousseau · à l&apos;instant</small></span>
       </div>
       <div className="hs-chip hs-chip--b" aria-hidden="true">
-        <i style={{ background: "linear-gradient(135deg, #2F5BFF, #FF6A4D)" }}><FileCheck2 width={17} height={17} /></i>
+        <i style={{ background: "#2F5BFF" }}><FileCheck2 width={17} height={17} /></i>
         <span>Attestation prête<small>horodatée, archivée 5 ans</small></span>
       </div>
 

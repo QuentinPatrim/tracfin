@@ -423,7 +423,7 @@ function PlanCard({
     <div
       className="relative rounded-[32px] p-8 sm:p-9 flex flex-col transition-transform duration-300 hover:-translate-y-1"
       style={{
-        background: popular ? "radial-gradient(70% 60% at 100% 0%, rgba(255,106,77,0.75), transparent 60%), radial-gradient(60% 60% at 0% 100%, rgba(123,99,242,0.6), transparent 65%), #2F5BFF" : "var(--lp-card-bg)",
+        background: popular ? "#2F5BFF" : "var(--lp-card-bg)",
         color: popular ? "#fff" : undefined,
         boxShadow: popular
           ? "0 40px 80px -36px rgba(47,91,255,0.7)"

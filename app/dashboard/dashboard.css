@@ -15,7 +15,7 @@
   --k-accent-glow-2: transparent;
   --k-accent-soft:   #EEF2FF;
   --k-accent-vsoft:  #F5F7FF;
-  --k-grad:          linear-gradient(100deg, #2F5BFF 0%, #7B63F2 42%, #EC6A93 72%, #FF6A4D 100%);
+  --k-grad:          linear-gradient(#2F5BFF, #2F5BFF);
 
   /* Statuts */
   --k-success:       #0F7A4F;
