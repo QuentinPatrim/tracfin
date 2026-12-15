@@ -22,7 +22,14 @@ const LOGO_X = [58, 46, 33, 46, 58];
 function Logo({ s }: { s: number }) {
   return (
     <svg width={s} height={s} viewBox="0 0 100 100">
-      <rect x="10" y="10" width="18" height="80" rx="9" fill={INK} />
+      <defs>
+        <linearGradient id="og-stem" x1="0" y1="0" x2="0" y2="1">
+          {BARS.map((b, i) => (
+            <stop key={i} offset={i / 4} stopColor={b.c} />
+          ))}
+        </linearGradient>
+      </defs>
+      <rect x="10" y="10" width="18" height="80" rx="9" fill="url(#og-stem)" />
       {BARS.map((b, i) => (
         <rect key={i} x={LOGO_X[i]} y={10 + i * 16.5} width="32" height="14" rx="7" fill={b.c} />
       ))}
@@ -100,7 +107,7 @@ export default async function OpengraphImage() {
             boxShadow: "0 30px 60px -30px rgba(11,20,53,0.35)",
           }}
         >
-          <div style={{ position: "absolute", left: 34, top: 92, width: 40, height: 332, borderRadius: 999, backgroundColor: INK, display: "flex" }} />
+          <div style={{ position: "absolute", left: 34, top: 92, width: 40, height: 332, borderRadius: 999, backgroundImage: "linear-gradient(180deg, #2F5BFF 0%, #5468FF 25%, #9A6BEB 50%, #EC6A93 75%, #FF6A4D 100%)", display: "flex" }} />
           {BARS.map((b, i) => {
             const top = 92 + i * 72;
             const left = 34 + 40 + 10 + b.off * 1.1;

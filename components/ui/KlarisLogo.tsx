@@ -1,17 +1,22 @@
 // components/ui/KlarisLogo.tsx — Monogramme Klaris « Étiquette »
 //
-// Le K est dessiné comme une étiquette de vigilance : un fût d'encre et cinq barres
-// arrondies posées en escalier, qui forment les deux bras. Les barres vont du
-// cobalt au corail, comme une échelle qui monte. C'est la signature du produit
-// (l'échelle de vigilance) devenue logo.
+// Le K est dessiné comme une étiquette de vigilance : un fût en dégradé des cinq
+// couleurs et cinq barres arrondies posées en escalier, qui forment les deux bras.
+// Les barres vont du cobalt au corail, comme une échelle qui monte. C'est la
+// signature du produit (l'échelle de vigilance) devenue logo.
+//
+// Règle : jamais de fût d'encre avec des barres en couleur. Soit tout en couleur
+// (fût en dégradé), soit tout d'une seule couleur (blanc ou encre).
 //
 // Variantes :
-//  - défaut   : fût d'encre, barres du cobalt au corail
+//  - défaut   : fût en dégradé, barres du cobalt au corail (sur fond clair ou sombre)
 //  - inverted : tout en blanc (sur fond coloré)
 //  - mono     : tout d'encre (impression)
 //  - animated : les barres glissent en place au premier affichage
 //
 // Même API qu'avant : le composant est utilisé partout (site, application).
+
+import { useId } from "react";
 
 const STEPS: Array<[number, string]> = [
   [58, "#2F5BFF"],
@@ -38,7 +43,8 @@ export default function KlarisLogo({
   animated = false,
   className = "",
 }: Props) {
-  const stem = inverted ? "#FFFFFF" : "#0B1435";
+  const gid = `kl-stem-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const flat = inverted ? "#FFFFFF" : mono ? "#0B1435" : null;
   return (
     <svg
       width={size}
@@ -48,7 +54,16 @@ export default function KlarisLogo({
       role="img"
       aria-label="Klaris"
     >
-      <rect x="10" y="10" width="18" height="80" rx="9" fill={stem} />
+      {!flat && (
+        <defs>
+          <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
+            {STEPS.map(([, c], i) => (
+              <stop key={i} offset={i / 4} stopColor={c} />
+            ))}
+          </linearGradient>
+        </defs>
+      )}
+      <rect x="10" y="10" width="18" height="80" rx="9" fill={flat ?? `url(#${gid})`} />
       {STEPS.map(([x, c], i) => (
         <rect
           key={i}
@@ -57,7 +72,7 @@ export default function KlarisLogo({
           width="32"
           height="14"
           rx="7"
-          fill={mono ? stem : inverted ? "#FFFFFF" : c}
+          fill={flat ?? c}
           fillOpacity={inverted ? 0.6 + i * 0.1 : 1}
           style={animated ? ({ "--i": i } as React.CSSProperties) : undefined}
         />

@@ -6,9 +6,13 @@ l'application connectée et des PDF. À lire avant toute modification visuelle.
 ## L'idée
 
 - **Le logo, c'est le produit.** Le K est dessiné comme une étiquette de vigilance :
-  un fût d'encre et cinq barres arrondies posées en escalier, du cobalt au corail
-  (`components/ui/KlarisLogo.tsx`, `app/icon.tsx`, `klarisLogoSvg` dans
-  `lib/pdf-helpers.ts`). Mot-symbole : « klaris » en minuscules, Plus Jakarta Sans 800
+  un fût en dégradé des cinq couleurs et cinq barres arrondies posées en escalier, du
+  cobalt au corail (`components/ui/KlarisLogo.tsx`, `app/icon.tsx`,
+  `app/opengraph-image.tsx`, `klarisLogoSvg` dans `lib/pdf-helpers.ts`, icônes
+  `public/pwa/` et `app/apple-icon.png`). Une seule version en couleur, sur fond clair
+  comme sur fond sombre. Variantes d'une seule couleur : tout blanc (`inverted`, sur
+  un aplat de couleur) ou tout encre (`mono`, impression). **Jamais** de fût d'encre
+  avec des barres en couleur. Mot-symbole : « klaris » en minuscules, Plus Jakarta Sans 800
   (`.kl-wordmark`).
 - **Clair uniquement.** Fond blanc et brume bleutée, pas de thème sombre (le thème est
   fixé à « light » dans `app/layout.tsx`).
@@ -229,8 +233,8 @@ envoyée (ex. `klaris-app.fr/?v=2`).
 - **Échelle de vigilance** (`VigilanceExplorer`) : chaque niveau porte une flèche ;
   sur ordinateur le détail s'affiche à côté, sur téléphone dans une feuille du bas
   (`.kl-lvsheet`, niveau précédent / suivant).
-- **Grand K de l'accueil** : fût en dégradé des cinq couleurs (le logo garde son fût
-  bleu nuit).
+- **Grand K de l'accueil** : fût en dégradé des cinq couleurs, comme le logo partout
+  ailleurs.
 - **« Comment ça marche » sur téléphone** : pas de scène épinglée ; chaque étape a son
   visuel juste dessous (`MobileStep`).
 
