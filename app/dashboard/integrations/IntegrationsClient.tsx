@@ -72,14 +72,12 @@ export default function IntegrationsClient() {
   return (
     <div className="ap">
       <PageHead
-        kicker="Intégrations"
-        title="Connecter votre CRM"
-        lede={<>Une clé API permet à votre logiciel (Hektor, Apimo, Adapt, Netty…) de créer la fiche Klaris dès qu&apos;un mandat est signé. Plus de double saisie : vous recevez le lien à envoyer au client en quelques secondes.</>}
-        actions={<button type="button" onClick={() => setShowCreate(true)} className="btn-grad"><Plus size={15} /> Nouvelle clé API</button>}
+        kicker={<Link href="/dashboard/parametres" className="ap-crumb">Paramètres</Link>}
+        title="Connecter votre logiciel"
+        lede={<>Si votre logiciel immobilier (Hektor, Apimo, Adapt, Netty…) le permet, il peut créer la fiche Klaris dès qu&apos;un mandat est signé. Vous créez une clé ici, puis vous la transmettez à votre éditeur ou à votre prestataire : c&apos;est lui qui fait le branchement. Rien à installer de votre côté.</>}
+        actions={<button type="button" onClick={() => setShowCreate(true)} className="btn-grad"><Plus size={15} /> Créer une clé</button>}
       />
 
-      {/* Endpoint réutilisable affiché en haut */}
-      <EndpointCard baseUrl={baseUrl} />
 
       {/* Modal "clé créée" */}
       {newlyCreated && (
@@ -97,7 +95,7 @@ export default function IntegrationsClient() {
       {/* Liste */}
       <section>
         <div style={{ fontSize: 15, fontWeight: 800, color: "#0B1435", letterSpacing: "-0.02em", marginBottom: 12 }}>
-          Vos intégrations ({activeCount} active{activeCount > 1 ? "s" : ""})
+          Vos clés ({activeCount} active{activeCount > 1 ? "s" : ""})
         </div>
 
         {loading && <div style={{ padding: 20, textAlign: "center", color: "#98A0BD", fontSize: 13 }}><Loader2 size={14} className="animate-spin inline" /> Chargement…</div>}
@@ -105,7 +103,7 @@ export default function IntegrationsClient() {
 
         {!loading && integrations.length === 0 && (
           <div className="ap-empty">
-            Aucune intégration pour l&apos;instant. Cliquez sur <strong>Nouvelle clé API</strong> pour connecter votre premier CRM.
+            Aucune clé pour l&apos;instant. Créez-en une, puis transmettez-la à votre éditeur de logiciel.
           </div>
         )}
 
@@ -162,7 +160,16 @@ export default function IntegrationsClient() {
         )}
       </section>
 
-      <DocSection baseUrl={baseUrl} />
+      {/* Le technique, replié : à transmettre au prestataire, pas à lire. */}
+      <details className="ap-details">
+        <summary>
+          <span><b>Informations techniques</b><small>À transmettre à votre éditeur ou à votre prestataire : adresse de connexion et documentation.</small></span>
+        </summary>
+        <div className="ap-details-b">
+          <EndpointCard baseUrl={baseUrl} />
+          <DocSection baseUrl={baseUrl} />
+        </div>
+      </details>
     </div>
   );
 }

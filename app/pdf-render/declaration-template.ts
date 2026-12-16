@@ -6,6 +6,7 @@
 
 import { klarisLogoSvg, formatDateLong, shortHash } from "@/lib/pdf-helpers";
 import type { DeclarationDraft } from "@/lib/declaration";
+import { cleanFaits } from "@/lib/declaration-text";
 
 interface BuildParams {
   draft: DeclarationDraft;
@@ -204,7 +205,7 @@ export function buildDeclarationHtml(params: BuildParams): string {
     : `<ul class="indices-list">
         ${draft.indices.map((idx) => `
           <li class="indice ${idx.severite}">
-            <div class="indice-type ${idx.severite}">${escapeHtml(idx.severite === "gate" ? "Gate absolue" : idx.severite === "rouge" ? "Critère rouge" : "Critère orange")}</div>
+            <div class="indice-type ${idx.severite}">${escapeHtml(idx.severite === "gate" ? "Critère bloquant" : idx.severite === "rouge" ? "Risque élevé" : "Point de vigilance")}</div>
             <div class="indice-desc">${escapeHtml(idx.description)}</div>
           </li>
         `).join("")}
@@ -213,7 +214,7 @@ export function buildDeclarationHtml(params: BuildParams): string {
 
   <!-- 6. Exposé des faits -->
   <h2>${isMorale && draft.beneficiairesEffectifs.length > 0 ? "6" : "5"}. Exposé des faits et motivation du soupçon</h2>
-  <div class="expose">${nl2br(faits)}</div>
+  <div class="expose">${nl2br(cleanFaits(faits))}</div>
 
   <!-- 7. Pièces jointes -->
   ${draft.pieces.length > 0 ? `

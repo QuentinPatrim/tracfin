@@ -10,8 +10,22 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
-import { X, Mail, Copy, Check, Share2, ShieldAlert, RotateCcw } from "lucide-react";
-import { MAIL_TEMPLATES, defaults, type MailCtx, type MailId, type Sel } from "./templates";
+import { X, Mail, Copy, Check, Share2, ShieldAlert, RotateCcw, Save } from "lucide-react";
+import { MAIL_TEMPLATES, defaults, fillModel, toModel, type MailCtx, type MailId, type Sel } from "./templates";
+
+/* Modèles enregistrés par l'agence (Paramètres) : chargés une fois par session. */
+type Models = Partial<Record<MailId, { subject: string; body: string }>>;
+let modelsCache: Promise<Models> | null = null;
+export function loadMailModels(refresh = false): Promise<Models> {
+  if (!modelsCache || refresh) {
+    modelsCache = fetch("/api/mail-models")
+      .then((r) => (r.ok ? r.json() : []))
+      .then((rows: Array<{ mail_id: MailId; subject: string; body: string }>) =>
+        Object.fromEntries(rows.map((r) => [r.mail_id, { subject: r.subject, body: r.body }])) as Models)
+      .catch(() => ({}));
+  }
+  return modelsCache;
+}
 import "./mail.css";
 
 interface Props {
@@ -27,13 +41,37 @@ export default function MailComposer({ id, ctx, onClose, onSent }: Props) {
   const opts = useMemo(() => tpl.options(ctx), [tpl, ctx]);
   const [sel, setSel] = useState<Sel>(() => defaults(opts));
   const [to, setTo] = useState(tpl.to === "client" ? ctx.email ?? "" : "");
-  const built = useMemo(() => tpl.build(ctx, sel), [tpl, ctx, sel]);
+  const proposed = useMemo(() => tpl.build(ctx, sel), [tpl, ctx, sel]);
+  // Le modèle de l'agence, s'il existe, passe avant le texte proposé par Klaris.
+  const [models, setModels] = useState<Models>({});
+  useEffect(() => { loadMailModels().then(setModels); }, []);
+  const own = models[id];
+  const [useOwn, setUseOwn] = useState(true);
+  const usingOwn = !!own && useOwn;
+  const built = usingOwn ? { subject: fillModel(own!.subject, ctx), body: fillModel(own!.body, ctx) } : proposed;
+  const [saveState, setSaveState] = useState<"idle" | "saving" | "saved" | "error">("idle");
   // Le texte suit les cases tant que l'agent ne l'a pas retouché à la main.
   const [customSubject, setCustomSubject] = useState<string | null>(null);
   const [customBody, setCustomBody] = useState<string | null>(null);
   const subject = customSubject ?? built.subject;
   const body = customBody ?? built.body;
   const edited = customBody !== null;
+  const saveAsModel = async () => {
+    setSaveState("saving");
+    try {
+      const res = await fetch("/api/mail-models", {
+        method: "PUT", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mailId: id, subject: toModel(subject, ctx), body: toModel(body, ctx) }),
+      });
+      if (!res.ok) throw new Error();
+      setModels(await loadMailModels(true));
+      setUseOwn(true); setCustomBody(null); setCustomSubject(null);
+      setSaveState("saved");
+      setTimeout(() => setSaveState("idle"), 2500);
+    } catch {
+      setSaveState("error");
+    }
+  };
   const [copied, setCopied] = useState(false);
   const [used, setUsed] = useState(false);
   // Monté seulement après un clic (jamais rendu côté serveur) : on peut lire le navigateur.
@@ -89,7 +127,17 @@ export default function MailComposer({ id, ctx, onClose, onSent }: Props) {
             <input type="email" value={to} onChange={(e) => setTo(e.target.value)} placeholder={tpl.to === "client" ? "e-mail du client" : "e-mail de votre correspondant LCB-FT"} autoComplete="off" />
           </label>
 
-          {opts.length > 0 && (
+          {own && (
+            <div className="mc-model">
+              {usingOwn ? (
+                <><span>Votre modèle</span><button type="button" onClick={() => { setUseOwn(false); setCustomBody(null); setCustomSubject(null); }}>Utiliser le texte proposé par Klaris</button></>
+              ) : (
+                <><span>Texte proposé par Klaris</span><button type="button" onClick={() => { setUseOwn(true); setCustomBody(null); setCustomSubject(null); }}>Utiliser mon modèle</button></>
+              )}
+            </div>
+          )}
+
+          {!usingOwn && opts.length > 0 && (
             <div className="mc-opts">
               {opts.map((o) =>
                 o.type === "check" ? (
@@ -120,11 +168,21 @@ export default function MailComposer({ id, ctx, onClose, onSent }: Props) {
           </label>
           <div className="mc-body">
             <textarea value={body} onChange={(e) => setCustomBody(e.target.value)} rows={12} />
-            {edited && (
-              <button type="button" className="mc-reset" onClick={() => setCustomBody(null)}>
-                <RotateCcw width={13} height={13} />Rétablir le texte proposé
-              </button>
-            )}
+            <div className="mc-body-act">
+              {edited && (
+                <button type="button" className="mc-reset" onClick={() => setCustomBody(null)}>
+                  <RotateCcw width={13} height={13} />{usingOwn ? "Revenir à mon modèle" : "Rétablir le texte proposé"}
+                </button>
+              )}
+              {(edited || customSubject !== null) && (
+                <button type="button" className="mc-reset" onClick={saveAsModel} disabled={saveState === "saving"}
+                  title="Ce texte remplacera le texte proposé pour les prochains e-mails de ce type. Le nom du client, le bien, votre nom et l'agence s'adaptent à chaque dossier.">
+                  <Save width={13} height={13} />{saveState === "saving" ? "Enregistrement…" : "Enregistrer comme mon modèle"}
+                </button>
+              )}
+              {saveState === "saved" && <span className="mc-saved"><Check width={13} height={13} />Modèle enregistré</span>}
+              {saveState === "error" && <span className="mc-saved" data-err="">Échec de l&apos;enregistrement</span>}
+            </div>
           </div>
         </div>
 

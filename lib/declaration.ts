@@ -298,11 +298,13 @@ function buildExpose(params: {
 
   // Indices structurés
   if (indices.length > 0) {
-    lines.push("**Indices ayant fondé le soupçon :**");
+    // Texte brut : il est recopié tel quel dans ERMES et dans le PDF (pas de
+    // gras Markdown, pas d'émoji) ; la gravité est dite en mots.
+    lines.push("Indices ayant fondé le soupçon :");
     lines.push("");
     indices.forEach((idx, i) => {
-      const sev = idx.severite === "gate" ? "🔴 GATE" : idx.severite === "rouge" ? "🔴" : "🟠";
-      lines.push(`${i + 1}. ${sev} ${idx.description}`);
+      const sev = idx.severite === "gate" ? " (critère bloquant)" : idx.severite === "rouge" ? " (risque élevé)" : " (point de vigilance)";
+      lines.push(`${i + 1}. ${idx.description}${sev}`);
     });
     lines.push("");
   }
@@ -347,3 +349,6 @@ export const SEVERITE_COLORS: Record<DeclarationDraft["indices"][number]["severi
 };
 
 export { RISK_LABELS };
+
+
+export { cleanFaits } from "@/lib/declaration-text";

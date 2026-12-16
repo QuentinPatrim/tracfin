@@ -15,6 +15,7 @@ import { downloadFile } from "./docs/download";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { FileWarning, FileDown, CheckCircle2, AlertTriangle, Loader2, X } from "lucide-react";
+import { cleanFaits } from "@/lib/declaration-text";
 
 interface Declaration {
   id: string;
@@ -38,9 +39,9 @@ interface Props {
 }
 
 const STATUT_CFG: Record<Declaration["statut"], { label: string; color: string; bg: string; border: string }> = {
-  draft:        { label: "Brouillon",         color: "#47507A", bg: "rgba(151,146,180,0.10)", border: "rgba(151,146,180,0.30)" },
-  submitted:    { label: "Soumise à TRACFIN", color: "#8F5A00", bg: "rgba(227,160,8,0.10)",  border: "rgba(227,160,8,0.30)" },
-  acknowledged: { label: "Accusée par TRACFIN", color: "#0F7A4F", bg: "rgba(30,158,106,0.10)", border: "rgba(30,158,106,0.30)" },
+  draft:        { label: "Brouillon",         color: "#47507A", bg: "#EEF1F8", border: "transparent" },
+  submitted:    { label: "À déposer sur ERMES", color: "#1F45E0", bg: "#EEF2FF", border: "transparent" },
+  acknowledged: { label: "Accusé de réception reçu", color: "#0F7A4F", bg: "#EAF7F1", border: "transparent" },
   closed:       { label: "Clôturée",          color: "#0B1435", bg: "rgba(11,20,53,0.08)",    border: "rgba(11,20,53,0.20)" },
 };
 
@@ -156,8 +157,8 @@ export default function DeclarationSection({ dossierId, niveau, isArchived }: Pr
             padding: "10px 18px",
             borderRadius: 999,
             background: creating
-              ? "rgba(179,50,45,0.45)"
-              : "#B3322D",
+              ? "rgba(47,91,255,0.45)"
+              : "#2F5BFF",
             color: "white",
             fontWeight: 600,
             fontSize: 13,
@@ -207,7 +208,7 @@ function DeclarationCard({
   isArchived: boolean;
 }) {
   const cfg = STATUT_CFG[declaration.statut];
-  const [faits, setFaits] = useState(declaration.faits);
+  const [faits, setFaits] = useState(cleanFaits(declaration.faits));
   const [ermesRef, setErmesRef] = useState(declaration.ermes_ref ?? "");
   const [saving, setSaving] = useState(false);
   const [downloadingPdf, setDownloadingPdf] = useState(false);
@@ -288,236 +289,94 @@ function DeclarationCard({
     }
   };
 
+  const texte = cleanFaits(declaration.faits);
   return (
-    <div
-      style={{
-        padding: 14,
-        background: "white",
-        border: `1px solid ${cfg.border}`,
-        borderRadius: 10,
-        boxShadow: "0 1px 0 rgba(11,20,53,0.04)",
-      }}
-    >
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, marginBottom: 10 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <span
-            style={{
-              fontSize: 10.5,
-              fontWeight: 700,
-              padding: "3px 9px",
-              borderRadius: 999,
-              background: cfg.bg,
-              color: cfg.color,
-              border: `1px solid ${cfg.border}`,
-            }}
-          >
-            {cfg.label}
-          </span>
-          <span style={{ fontSize: 11.5, color: "#5B6487" }}>
-            Créée le {new Date(declaration.created_at).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}
-          </span>
-        </div>
-        <span style={{ fontSize: 10.5, color: "#98A0BD", fontFamily: "monospace" }}>
-          {declaration.id.slice(0, 8).toUpperCase()}
+    <div className="ds">
+      <div className="ds-head">
+        <span className="ds-chip" data-s={declaration.statut}>{cfg.label}</span>
+        <span className="ds-date">
+          Créée le {new Date(declaration.created_at).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}
         </span>
+        <span className="ds-id">N° {declaration.id.slice(0, 8).toUpperCase()}</span>
       </div>
 
-      {localError && (
-        <div style={{ padding: 8, background: "#FDECEA", border: 0, borderRadius: 6, color: "#B3322D", fontSize: 12, marginBottom: 10 }}>
-          ⚠️ {localError}
-        </div>
-      )}
+      {localError && <p className="ds-err">{localError}</p>}
 
-      {/* Champ faits — éditable si draft, lecture seule sinon */}
+      {/* Exposé des faits : modifiable tant que la déclaration est un brouillon */}
       {isEditing ? (
-        <>
+        <div className="ds-edit">
+          <label htmlFor={`ds-faits-${declaration.id}`}>Exposé des faits</label>
           <textarea
+            id={`ds-faits-${declaration.id}`}
             value={faits}
             onChange={(e) => setFaits(e.target.value)}
             disabled={saving}
-            rows={10}
-            style={{
-              width: "100%",
-              padding: 10,
-              border: "1px solid rgba(11,20,53,0.15)",
-              borderRadius: 8,
-              fontSize: 13,
-              fontFamily: "inherit",
-              lineHeight: 1.55,
-              resize: "vertical",
-              background: "#F8FAFF",
-            }}
+            rows={14}
           />
-          <div style={{ display: "flex", gap: 8, justifyContent: "flex-end", marginTop: 10 }}>
-            <button
-              type="button"
-              onClick={onClose}
-              disabled={saving}
-              style={{ padding: "7px 14px", borderRadius: 8, background: "white", border: "1px solid #E2E8F7", fontSize: 12.5, cursor: "pointer" }}
-            >
-              Annuler
-            </button>
-            <button
-              type="button"
-              onClick={saveFaits}
-              disabled={saving}
-              style={{
-                padding: "7px 14px",
-                borderRadius: 8,
-                background: "#2F5BFF",
-                color: "white",
-                border: 0,
-                fontSize: 12.5,
-                fontWeight: 600,
-                cursor: saving ? "wait" : "pointer",
-              }}
-            >
-              {saving ? "Sauvegarde…" : "Enregistrer les faits"}
+          <small>Texte brut : il est repris tel quel dans le PDF et à recopier dans ERMES.</small>
+          <div className="ds-actions">
+            <button type="button" className="ghost-btn small" onClick={onClose} disabled={saving}>Annuler</button>
+            <button type="button" className="btn-grad small" onClick={saveFaits} disabled={saving}>
+              {saving ? "Enregistrement…" : "Enregistrer le texte"}
             </button>
           </div>
-        </>
+        </div>
       ) : (
-        <div
-          style={{
-            padding: 10,
-            background: "#F8FAFF",
-            border: "1px dashed #C7D3FF",
-            borderRadius: 6,
-            fontSize: 12.5,
-            color: "#0B1435",
-            whiteSpace: "pre-wrap",
-            lineHeight: 1.55,
-            maxHeight: 200,
-            overflow: "auto",
-          }}
-        >
-          {declaration.faits.slice(0, 600)}{declaration.faits.length > 600 && "…"}
+        <div className="ds-text">
+          <span className="ds-text-t">Exposé des faits</span>
+          <div className="ds-text-b">{texte}</div>
         </div>
       )}
 
-      {/* Actions */}
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 12 }}>
-        {!isEditing && declaration.statut === "draft" && !isArchived && (
-          <button
-            type="button"
-            onClick={onEdit}
-            style={{ padding: "7px 12px", borderRadius: 8, background: "white", border: "1px solid #D3DAEE", color: "#47507A", fontSize: 12.5, fontWeight: 500, cursor: "pointer" }}
-          >
-            Modifier les faits
-          </button>
-        )}
+      {!isEditing && (
+        <div className="ds-actions">
+          {(declaration.statut === "draft" || declaration.statut === "submitted") && (
+            <button type="button" className="btn-grad small" onClick={exportPdf} disabled={downloadingPdf}>
+              {downloadingPdf ? <Loader2 size={14} className="animate-spin" /> : <FileDown size={14} />}
+              {declaration.statut === "draft" ? "Télécharger le PDF pour ERMES" : "Télécharger le PDF"}
+            </button>
+          )}
+          <Link href={`/dashboard/document?d=declaration&id=${dossierId}&did=${declaration.id}`} className="ghost-btn small">
+            Voir le document
+          </Link>
+          {declaration.statut === "draft" && !isArchived && (
+            <button type="button" className="ghost-btn small" onClick={() => { setFaits(texte); onEdit(); }}>Modifier le texte</button>
+          )}
+        </div>
+      )}
 
-        <Link
-          href={`/dashboard/document?d=declaration&id=${dossierId}&did=${declaration.id}`}
-          style={{ padding: "8px 14px", borderRadius: 8, background: "white", color: "#0B1435", border: "1px solid rgba(11,20,53,0.12)", fontSize: 12.5, fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 6, textDecoration: "none" }}
-        >
-          Voir le brouillon
-        </Link>
-        {(declaration.statut === "draft" || declaration.statut === "submitted") && (
-          <button
-            type="button"
-            onClick={exportPdf}
-            disabled={downloadingPdf}
-            style={{
-              padding: "7px 14px",
-              borderRadius: 8,
-              background: "#B3322D",
-              color: "white",
-              border: 0,
-              fontSize: 12.5,
-              fontWeight: 600,
-              cursor: downloadingPdf ? "wait" : "pointer",
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 6,
-            }}
-          >
-            {downloadingPdf ? <Loader2 size={12} className="animate-spin" /> : <FileDown size={12} />}
-            {declaration.statut === "draft" ? "Télécharger PDF + marquer soumise" : "Re-télécharger le PDF"}
-          </button>
-        )}
-      </div>
-
-      {/* Saisie n° ERMES après soumission */}
+      {/* Après l'envoi : reporter le numéro d'accusé de réception ERMES */}
       {declaration.statut === "submitted" && !isArchived && (
-        <div
-          style={{
-            marginTop: 14,
-            padding: 12,
-            background: "rgba(227,160,8,0.06)",
-            border: "1px solid rgba(227,160,8,0.25)",
-            borderRadius: 8,
-          }}
-        >
-          <div style={{ fontSize: 11, fontWeight: 700, color: "#8F5A00", marginBottom: 6 }}>
-            Étape suivante — Confirmation TRACFIN
-          </div>
-          <p style={{ fontSize: 12, color: "#7A4C00", margin: "0 0 10px", lineHeight: 1.5 }}>
-            Connectez-vous au portail ERMES (<a href="https://tracfin.minefi.gouv.fr/ermes/" target="_blank" rel="noreferrer noopener" style={{ color: "#8F5A00", textDecoration: "underline" }}>tracfin.minefi.gouv.fr/ermes</a>), créez la déclaration en y joignant le PDF Klaris, et reportez ci-dessous le numéro d&apos;AR reçu :
-          </p>
-          <div style={{ display: "flex", gap: 8, alignItems: "stretch" }}>
+        <div className="ds-next">
+          <b>Étape suivante : l&apos;accusé de réception</b>
+          <ol>
+            <li>Connectez-vous à <a href="https://tracfin.minefi.gouv.fr/ermes/" target="_blank" rel="noreferrer noopener">ERMES, le portail de Tracfin</a>.</li>
+            <li>Créez la déclaration et joignez le PDF Klaris.</li>
+            <li>Reportez ici le numéro d&apos;accusé de réception.</li>
+          </ol>
+          <div className="ds-ar">
             <input
               type="text"
               value={ermesRef}
               onChange={(e) => setErmesRef(e.target.value)}
-              placeholder="Ex : DS-2026-XXXXX"
+              placeholder="Numéro d'accusé de réception"
               disabled={saving}
-              style={{
-                flex: 1,
-                padding: "7px 10px",
-                border: "1px solid #D9980A",
-                borderRadius: 6,
-                fontSize: 12.5,
-                background: "white",
-              }}
+              aria-label="Numéro d'accusé de réception ERMES"
             />
-            <button
-              type="button"
-              onClick={setAcknowledged}
-              disabled={saving || !ermesRef.trim()}
-              style={{
-                padding: "7px 14px",
-                borderRadius: 6,
-                background: ermesRef.trim() ? "#0F7A4F" : "rgba(30,158,106,0.30)",
-                color: "white",
-                border: 0,
-                fontSize: 12.5,
-                fontWeight: 600,
-                cursor: saving || !ermesRef.trim() ? "not-allowed" : "pointer",
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 5,
-              }}
-            >
-              {saving ? <Loader2 size={12} className="animate-spin" /> : <CheckCircle2 size={12} />}
-              Confirmer l&apos;AR
+            <button type="button" className="btn-grad small" onClick={setAcknowledged} disabled={saving || !ermesRef.trim()}>
+              {saving ? <Loader2 size={14} className="animate-spin" /> : <CheckCircle2 size={14} />}
+              Enregistrer
             </button>
           </div>
         </div>
       )}
 
       {declaration.statut === "acknowledged" && declaration.ermes_ref && (
-        <div
-          style={{
-            marginTop: 12,
-            padding: 10,
-            background: "rgba(30,158,106,0.08)",
-            border: "1px solid rgba(30,158,106,0.30)",
-            borderRadius: 8,
-            display: "flex",
-            alignItems: "center",
-            gap: 10,
-          }}
-        >
-          <CheckCircle2 size={16} style={{ color: "#0F7A4F", flexShrink: 0 }} />
-          <div style={{ flex: 1, fontSize: 12.5 }}>
-            <div style={{ fontWeight: 600, color: "#0F7A4F" }}>
-              Déclaration acceptée par TRACFIN
-            </div>
-            <div style={{ color: "#0E5C3D", marginTop: 2, fontFamily: "monospace", fontSize: 11.5 }}>
-              N° ERMES : <strong>{declaration.ermes_ref}</strong>
-              {declaration.acknowledged_at && ` · ${new Date(declaration.acknowledged_at).toLocaleDateString("fr-FR")}`}
-            </div>
+        <div className="ds-ok">
+          <CheckCircle2 size={18} />
+          <div>
+            <b>Accusé de réception enregistré</b>
+            <span>N° ERMES {declaration.ermes_ref}{declaration.acknowledged_at && ` · ${new Date(declaration.acknowledged_at).toLocaleDateString("fr-FR")}`}</span>
           </div>
         </div>
       )}

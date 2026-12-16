@@ -207,3 +207,50 @@ export function defaults(opts: MailOpt[]): Sel {
   for (const o of opts) s[o.id] = o.def;
   return s;
 }
+
+/* ─── Modèles de l'agence ─────────────────────────────────────────────────
+   L'agence peut remplacer un texte proposé par le sien (Paramètres, ou
+   « Enregistrer comme mon modèle » dans la fenêtre d'envoi). Le modèle garde des
+   repères à la place des données du dossier, remplacés au moment de l'envoi. */
+
+export const PLACEHOLDERS = [
+  { key: "{client}", label: "nom du client" },
+  { key: "{bien}", label: "adresse du bien" },
+  { key: "{votre nom}", label: "votre nom" },
+  { key: "{agence}", label: "nom de l'agence" },
+] as const;
+
+/** Le texte proposé par Klaris, écrit avec les repères (options par défaut, côté acquéreur). */
+export function defaultModel(id: MailId): { subject: string; body: string } {
+  const tpl = MAIL_TEMPLATES[id];
+  const ctx: MailCtx = { clientName: "{client}", partie: "acquereur", lieuBien: "{bien}", agent: "{votre nom}", agency: "{agence}" };
+  return tpl.build(ctx, defaults(tpl.options(ctx)));
+}
+
+/** Remplace les repères par les données du dossier. */
+export function fillModel(text: string, c: MailCtx): string {
+  const lieu = c.lieuBien?.trim() ?? "";
+  let t = text;
+  if (!lieu) t = t.replace(/ \(\{bien\}\)/g, "").replace(/, \{bien\}/g, "");
+  return t
+    .replace(/\{client\}/g, c.clientName || "")
+    .replace(/\{bien\}/g, lieu)
+    .replace(/\{votre nom\}\n?/g, c.agent ? `${c.agent}\n` : "")
+    .replace(/\{agence\}/g, c.agency ?? "")
+    .replace(/\n{3,}/g, "\n\n")
+    .trimEnd();
+}
+
+/** L'inverse : un texte écrit pour un dossier redevient un modèle réutilisable. */
+export function toModel(text: string, c: MailCtx): string {
+  let t = text;
+  const swap = (value: string | null | undefined, key: string) => {
+    const v = value?.trim();
+    if (v && v.length > 1) t = t.split(v).join(key);
+  };
+  swap(c.agency, "{agence}");
+  swap(c.agent, "{votre nom}");
+  swap(c.lieuBien, "{bien}");
+  swap(c.clientName, "{client}");
+  return t;
+}

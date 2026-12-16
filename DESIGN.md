@@ -292,6 +292,12 @@ envoyée (ex. `klaris-app.fr/?v=2`).
   #F2AE0A, examen renforcé #F07A2B, interdiction #E5483D (textes #0F7A4F, #8F5A00,
   #B4501A, #B3322D). Jamais de marron, jamais d'encre pour l'interdiction. Les boutons
   d'action restent cobalt, même dans une marche à suivre critique.
+- **Paramètres** (`/dashboard/parametres`, dans « Compte » de la barre latérale) :
+  les modèles d'e-mails de l'agence (table `mail_models`, repères {client}, {bien},
+  {votre nom}, {agence}) et la connexion à un logiciel. Le technique (adresse de
+  connexion, exemples de code) reste replié sous « Informations techniques ».
+- **Déclaration de soupçon** : l'exposé des faits est du texte brut (ni gras Markdown
+  ni émoji) ; `cleanFaits` nettoie les anciens brouillons à l'affichage et dans le PDF.
 - **Cartographie** : l'étiquette du portefeuille (quatre barres de plus en plus longues,
   comme sur le site) remplace les cartes de chiffres.
 

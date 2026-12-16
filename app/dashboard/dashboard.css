@@ -606,3 +606,26 @@ button.k-side-link { width: 100%; border: 0; background: none; font: inherit; te
   .ap-etq li:nth-child(4) .ap-etq-bar { width: 82% !important; }
   .ap-etq-n small { display: none; }
 }
+
+/* Fil d'Ariane discret dans le repère d'en-tête (ex. « Paramètres ») */
+.ap-crumb { color: var(--k-muted); text-decoration: none; }
+.ap-crumb:hover { color: var(--k-accent-text); }
+.ap-crumb::after { content: " ›"; }
+/* Bloc repliable (informations techniques) */
+.ap-details { border-radius: 22px; background: #fff; box-shadow: 0 0 0 1px rgba(11,20,53,0.07); }
+.ap-details > summary { display: flex; align-items: center; gap: 12px; padding: 16px 20px; cursor: pointer; list-style: none; }
+.ap-details > summary::-webkit-details-marker { display: none; }
+.ap-details > summary::after { content: ""; margin-left: auto; flex: none; width: 9px; height: 9px; border-right: 2px solid #98A0BD; border-bottom: 2px solid #98A0BD; transform: rotate(45deg); transition: transform .2s; }
+.ap-details[open] > summary::after { transform: rotate(-135deg); }
+.ap-details > summary span { display: grid; gap: 2px; }
+.ap-details > summary b { font-size: 14.5px; font-weight: 750; color: var(--k-fg); }
+.ap-details > summary small { font-size: 12.5px; color: var(--k-muted); }
+.ap-details-b { padding: 0 20px 20px; display: grid; gap: 14px; }
+.ap-details-b > section { margin-top: 0 !important; }
+/* Paramètres */
+.ap-set { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.ap-set a, .ap-set button { display: grid; gap: 4px; padding: 16px 18px; border-radius: 20px; border: 0; background: #fff; box-shadow: 0 0 0 1px rgba(11,20,53,0.07); text-align: left; font: inherit; color: var(--k-fg); text-decoration: none; cursor: pointer; transition: box-shadow .18s ease, transform .25s var(--k-spring); }
+.ap-set a:hover, .ap-set button:hover { box-shadow: 0 0 0 1px rgba(47,91,255,0.35); transform: translateY(-1px); }
+.ap-set b { display: flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 750; }
+.ap-set b svg { color: #2F5BFF; }
+.ap-set span { font-size: 12.5px; line-height: 1.45; color: var(--k-muted); }
