@@ -59,7 +59,7 @@ export default function LandingPage() {
             </Link>
 
             <h1 className="kl-display kl-h1 kl-enter" style={{ "--d": "60ms" } as React.CSSProperties}>
-              Chaque client identifié. <em>Chaque dossier prêt.</em>
+              La LCB‑FT, personne n&apos;a choisi ce métier pour ça. <em>Klaris s&apos;en occupe avec vous.</em>
             </h1>
 
             <p className="kl-lede kl-enter" style={{ "--d": "120ms" } as React.CSSProperties}>

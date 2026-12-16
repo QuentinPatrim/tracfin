@@ -224,7 +224,8 @@ barre du site connecté affiche « Mon espace » sans avatar sur téléphone.
 
 `app/opengraph-image.tsx` : fond clair, Plus Jakarta Sans 800 (`app/_og/*.woff`,
 chargées par l'image), titre du site et le K avec ses cinq obligations. Titre partagé :
-« Klaris · Chaque client identifié, chaque dossier prêt ». Les messageries gardent
+« Klaris · La LCB-FT, on s’en occupe avec vous ». Titre de l'accueil : « La LCB-FT,
+personne n'a choisi ce métier pour ça. Klaris s'en occupe avec vous. ». Les messageries gardent
 l'ancien aperçu en cache un moment : pour tester, partager une adresse jamais
 envoyée (ex. `klaris-app.fr/?v=2`).
 

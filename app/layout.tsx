@@ -48,12 +48,12 @@ export const metadata: Metadata = {
     locale: 'fr_FR',
     url: SITE_URL,
     siteName: 'Klaris',
-    title: 'Klaris · Chaque client identifié, chaque dossier prêt',
+    title: 'Klaris · La LCB-FT, on s’en occupe avec vous',
     description: SITE_DESC,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Klaris · Chaque client identifié, chaque dossier prêt',
+    title: 'Klaris · La LCB-FT, on s’en occupe avec vous',
     description: SITE_DESC,
   },
 }

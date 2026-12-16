@@ -57,20 +57,20 @@ export default async function OpengraphImage() {
           </div>
 
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ display: "flex", fontSize: 62, fontWeight: 800, letterSpacing: -3, lineHeight: 1.02 }}>Chaque client</div>
-            <div style={{ display: "flex", fontSize: 62, fontWeight: 800, letterSpacing: -3, lineHeight: 1.02 }}>identifié.</div>
+            <div style={{ display: "flex", fontSize: 46, fontWeight: 800, letterSpacing: -2, lineHeight: 1.02 }}>La LCB-FT, personne</div>
+            <div style={{ display: "flex", fontSize: 46, fontWeight: 800, letterSpacing: -2, lineHeight: 1.02 }}>n’a choisi ce métier pour ça.</div>
             <div
               style={{
                 display: "flex",
-                fontSize: 62,
+                fontSize: 46,
                 fontWeight: 800,
-                letterSpacing: -3,
+                letterSpacing: -2,
                 whiteSpace: "nowrap",
                 lineHeight: 1.08,
                 color: "#2F5BFF",
               }}
             >
-              Chaque dossier prêt.
+              Klaris s’en occupe avec vous.
             </div>
             <div style={{ display: "flex", marginTop: 20, fontSize: 26, fontWeight: 600, color: "#47507A", lineHeight: 1.35 }}>
               LCB-FT pour les agences immobilières.
