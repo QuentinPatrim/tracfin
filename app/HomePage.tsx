@@ -1,4 +1,4 @@
-// app/HomePage.tsx — Page d'accueil Klaris (composant client, rendu par app/HomePage.tsx) (identité « Étiquette », voir DESIGN.md)
+// app/HomePage.tsx — Page d'accueil Klaris (composant client, rendu par app/page.tsx ; identité « Étiquette », voir DESIGN.md)
 //
 // Déroulé :
 //  1. haut de page clair, brume cobalt et corail : le titre, puis le tableau de bord posé en perspective
