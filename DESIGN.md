@@ -204,7 +204,7 @@ page inchangés. La police reste Inter.
 
 ## Où sont les choses
 
-- Jetons et classes `.kl-*` : `app/globals.css`. Page d'accueil : `app/page.tsx` et
+- Jetons et classes `.kl-*` : `app/globals.css`. Page d'accueil : `app/HomePage.tsx` et
   `components/landing/landing.css`.
 - Haut de page : `HeroMark.tsx`, `HeroStage.tsx`, `AppMock.tsx`, `KycPhone.tsx`.
   Écrans légers : `DemoScreens.tsx` + `demo.css`. Démo : `DemoModal.tsx`. Étapes :

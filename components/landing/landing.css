@@ -1,5 +1,5 @@
 /* components/landing/landing.css — Page d'accueil (identité « Étiquette »)
-   Importé par app/page.tsx. Les jetons viennent de app/globals.css. */
+   Importé par app/HomePage.tsx. Les jetons viennent de app/globals.css. */
 
 /* ════════ HAUT DE PAGE ════════ */
 .lp-hero { position: relative; isolation: isolate; padding-top: clamp(6.5rem, 4.5rem + 4vw, 8rem); overflow: hidden; background: #fff; }

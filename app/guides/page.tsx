@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { H1, Lede, Eyebrow } from "@/components/landing/primitives";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://klaris-app.fr";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Guides LCB-FT pour l'immobilier | Klaris",

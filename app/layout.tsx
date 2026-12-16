@@ -19,13 +19,13 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 })
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://klaris-app.fr'
+import { SITE_URL, SITE_ALT_NAMES } from '@/lib/site'
 const SITE_DESC =
   'Klaris aide les agences immobilières à tenir leurs dossiers LCB-FT : fiche client remplie en ligne, niveau de vigilance, conservation cinq ans, attestation horodatée. Dossiers hébergés en Union européenne.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Klaris · LCB-FT pour les agences immobilières',
+  title: 'Klaris · Logiciel LCB-FT pour les agences immobilières',
   description: SITE_DESC,
   applicationName: 'Klaris',
   // Installée sur l'écran d'accueil (voir app/manifest.ts) : plein écran sur iPhone.
@@ -37,7 +37,6 @@ export const metadata: Metadata = {
   authors: [{ name: 'Klaris' }],
   creator: 'Klaris',
   publisher: 'Klaris',
-  alternates: { canonical: '/' },
   robots: {
     index: true,
     follow: true,
@@ -91,25 +90,35 @@ export default function RootLayout({
                 '@context': 'https://schema.org',
                 '@graph': [
                   {
+                    // Logo carré ≥ 112 px : c'est lui que Google peut afficher à côté du nom.
                     '@type': 'Organization',
+                    '@id': `${SITE_URL}/#organization`,
                     name: 'Klaris',
+                    alternateName: SITE_ALT_NAMES,
                     url: SITE_URL,
+                    logo: { '@type': 'ImageObject', url: `${SITE_URL}/pwa/icon-512.png`, width: 512, height: 512 },
+                    image: `${SITE_URL}/pwa/icon-512.png`,
                     description: SITE_DESC,
                     areaServed: 'FR',
                   },
                   {
+                    // Nom du site affiché dans Google (au-dessus du lien) : « Klaris ».
                     '@type': 'WebSite',
+                    '@id': `${SITE_URL}/#website`,
                     name: 'Klaris',
-                    url: SITE_URL,
+                    alternateName: SITE_ALT_NAMES,
+                    url: `${SITE_URL}/`,
                     inLanguage: 'fr-FR',
+                    publisher: { '@id': `${SITE_URL}/#organization` },
                   },
                   {
                     '@type': 'SoftwareApplication',
                     name: 'Klaris',
+                    url: SITE_URL,
+                    publisher: { '@id': `${SITE_URL}/#organization` },
                     applicationCategory: 'BusinessApplication',
                     operatingSystem: 'Web',
                     description: SITE_DESC,
-                    offers: { '@type': 'Offer', priceCurrency: 'EUR', category: 'SaaS' },
                   },
                 ],
               }),

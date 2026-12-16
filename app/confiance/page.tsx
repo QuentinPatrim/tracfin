@@ -12,6 +12,7 @@ import FloatingNav from "@/components/landing/FloatingNav";
 
 export const metadata: Metadata = {
   title: "Nos engagements — Klaris",
+  alternates: { canonical: "/confiance" },
   description: "Comment Klaris protège vos données : hébergement en Union européenne (Francfort + Paris), chiffrement, accès admin minimal, conformité RGPD et LCB-FT.",
 };
 

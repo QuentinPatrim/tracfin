@@ -9,7 +9,7 @@ import Link from "next/link";
 import { ShieldCheck, FileSearch, Lock, ScrollText, Building2, ArrowRight } from "lucide-react";
 import { H1, H2, Lede, P, Card, IconCircle, CTA, Eyebrow, LegalRef } from "@/components/landing/primitives";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://klaris-app.fr";
+import { SITE_URL } from "@/lib/site";
 const URL = `${SITE_URL}/guides/decret-tracfin-2026`;
 const TITLE = "Décret n° 2026-310 du 24 avril 2026 : la formation LCB-FT, ce qui change pour les agences immobilières";
 const DESC =

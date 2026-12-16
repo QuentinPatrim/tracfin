@@ -17,6 +17,7 @@ import FloatingNav from "@/components/landing/FloatingNav";
 
 export const metadata: Metadata = {
   title: "Sécurité & cadre réglementaire — Klaris",
+  alternates: { canonical: "/securite" },
   description:
     "Statut juridique de Klaris, conformité RGPD, certifications de la chaîne de sous-traitance, portée de l'attestation LCB-FT. Réponses factuelles à toutes les questions de conformité.",
 };
