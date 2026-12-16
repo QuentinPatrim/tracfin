@@ -90,8 +90,16 @@ export default async function DashboardPage() {
   const pendingAlertIds = Array.from(alertIds);
 
   // Ventes (bien, vendeurs, acquéreurs) et fiches qui y sont rattachées.
-  const ventes = await listVentes(scope);
-  const linkedIds = Array.from(await linkedDossierIds(scope));
+  // En cas de souci sur les tables des ventes, le tableau de bord reste utilisable
+  // (fiches seules) plutôt que de tomber en erreur.
+  let ventes: Awaited<ReturnType<typeof listVentes>> = [];
+  let linkedIds: string[] = [];
+  try {
+    ventes = await listVentes(scope);
+    linkedIds = Array.from(await linkedDossierIds(scope));
+  } catch (e) {
+    console.error("[dashboard] ventes indisponibles", e);
+  }
 
   // Compteurs (résolution rétro-compat v1/v2)
   const resolveN = (d: DossierItem): Niveau | null => {
