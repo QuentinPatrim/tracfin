@@ -12,4 +12,4 @@ export const SITE_NAME = "Klaris";
 export const SITE_ALT_NAMES = ["Klaris App", "klaris-app", "klaris-app.fr"];
 /** Profils officiels de Klaris (réseaux sociaux) : données structurées « sameAs ».
     Ils aident Google à relier ces comptes et le site à une même marque. */
-export const SITE_SAME_AS: string[] = [];
+export const SITE_SAME_AS: string[] = ["https://www.instagram.com/klaris.fr/"];
