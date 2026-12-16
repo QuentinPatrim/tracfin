@@ -16,6 +16,15 @@ const COLUMNS = [
     ],
   },
   {
+    title: "Guides LCB-FT",
+    links: [
+      { href: "/guides/obligations-lcb-ft-agent-immobilier", label: "Obligations de l’agent" },
+      { href: "/guides/fiche-kyc-immobilier", label: "Fiche KYC" },
+      { href: "/guides/declaration-soupcon-tracfin-immobilier", label: "Déclaration Tracfin" },
+      { href: "/guides/decret-tracfin-2026", label: "Formation LCB-FT" },
+    ],
+  },
+  {
     title: "Confiance",
     links: [
       { href: "/confiance", label: "Nos engagements" },
@@ -55,7 +64,7 @@ export default function LegalFooter() {
           </p>
         </div>
 
-        <nav className="grid grid-cols-2 gap-8 sm:grid-cols-3" aria-label="Pied de page">
+        <nav className="grid grid-cols-2 gap-8 sm:grid-cols-4 md:grid-cols-2 lg:grid-cols-4" aria-label="Pied de page">
           {COLUMNS.map((col) => (
             <div key={col.title}>
               <div className="text-[0.8rem] font-medium" style={{ color: "var(--lp-text-4)" }}>

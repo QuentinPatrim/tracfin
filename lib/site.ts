@@ -10,3 +10,6 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.klaris
 export const SITE_NAME = "Klaris";
 /** Autres noms sous lesquels on cherche le site (données structurées WebSite). */
 export const SITE_ALT_NAMES = ["Klaris App", "klaris-app", "klaris-app.fr"];
+/** Profils officiels de Klaris (réseaux sociaux) : données structurées « sameAs ».
+    Ils aident Google à relier ces comptes et le site à une même marque. */
+export const SITE_SAME_AS: string[] = [];

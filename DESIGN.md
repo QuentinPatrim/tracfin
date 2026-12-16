@@ -69,7 +69,11 @@ capté** : un geste fait défiler la page, rien d'autre.
   mini-K pour « Vos obligations » avec `.kl-kicker--k`). Fil de lecture : cinq
   segments sous la barre de navigation, remplis au défilement.
   Guides : carte avec la barre de l'obligation traitée (champ `ob` dans
-  app/guides/page.tsx), les cinq couleurs en segments si le guide n'en traite pas une seule.
+  lib/guides.ts), les cinq couleurs en segments si le guide n'en traite pas une seule.
+  Un guide = une question d'agent immobilier, une page. Liste dans lib/guides.ts (hub,
+  « À lire aussi », plan du site, pied de page) ; mise en page commune dans
+  components/guides/GuideKit.tsx. Chaque affirmation cite son article du CMF ou sa
+  publication Tracfin / DGCCRF.
   PDF : la bande du haut de chaque page est faite des cinq barres du K.
 - **Grands écrans** : la colonne du site passe à 84rem (≥ 1500 px) puis 90rem
   (≥ 1800 px), et la taille de base du site public à 17 puis 18 px ; le K grandit

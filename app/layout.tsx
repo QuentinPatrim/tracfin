@@ -19,9 +19,9 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 })
 
-import { SITE_URL, SITE_ALT_NAMES } from '@/lib/site'
+import { SITE_URL, SITE_ALT_NAMES, SITE_SAME_AS } from '@/lib/site'
 const SITE_DESC =
-  'Klaris aide les agences immobilières à tenir leurs dossiers LCB-FT : fiche client remplie en ligne, niveau de vigilance, conservation cinq ans, attestation horodatée. Dossiers hébergés en Union européenne.'
+  'Klaris aide les agences immobilières à tenir leurs obligations LCB-FT (lutte contre le blanchiment et le financement du terrorisme) : fiche KYC en ligne, niveau de vigilance, déclaration Tracfin préparée, conservation cinq ans.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -31,8 +31,9 @@ export const metadata: Metadata = {
   // Installée sur l'écran d'accueil (voir app/manifest.ts) : plein écran sur iPhone.
   appleWebApp: { capable: true, title: 'Klaris', statusBarStyle: 'default' },
   keywords: [
-    'LCB-FT', 'KYC', 'conformité', 'agent immobilier', 'TRACFIN', 'DGCCRF',
-    'attestation', 'lutte anti-blanchiment', 'vigilance', 'RGPD',
+    'LCB-FT', 'LCB-FT immobilier', 'fiche KYC', 'KYC immobilier', 'agent immobilier',
+    'obligations agent immobilier', 'blanchiment d\'argent', 'financement du terrorisme',
+    'TRACFIN', 'déclaration de soupçon', 'DGCCRF', 'conformité', 'vigilance', 'Klaris',
   ],
   authors: [{ name: 'Klaris' }],
   creator: 'Klaris',
@@ -100,6 +101,7 @@ export default function RootLayout({
                     image: `${SITE_URL}/pwa/icon-512.png`,
                     description: SITE_DESC,
                     areaServed: 'FR',
+                    ...(SITE_SAME_AS.length ? { sameAs: SITE_SAME_AS } : {}),
                   },
                   {
                     // Nom du site affiché dans Google (au-dessus du lien) : « Klaris ».
