@@ -6,7 +6,7 @@
 .gt-block { position: absolute; inset: 0; }
 .gt-veil { position: fixed; inset: 0; background: rgba(11,20,53,0.58); animation: gt-fade 240ms ease both; }
 .gt-spot { position: fixed; border-radius: 22px; pointer-events: none;
-  box-shadow: 0 0 0 9999px rgba(11,20,53,0.58), 0 0 0 3px #fff, 0 0 0 8px rgba(47,91,255,0.35);
+  box-shadow: 0 0 0 9999px rgba(11,20,53,0.58), 0 0 0 3px #fff;
   transition: top 380ms cubic-bezier(0.22,1,0.36,1), left 380ms cubic-bezier(0.22,1,0.36,1), width 380ms cubic-bezier(0.22,1,0.36,1), height 380ms cubic-bezier(0.22,1,0.36,1); }
 @keyframes gt-fade { from { opacity: 0; } }
 
@@ -38,7 +38,7 @@
 
 .gt-body { padding-top: 12px; animation: gt-swap 380ms cubic-bezier(0.22,1,0.36,1) both; }
 @keyframes gt-swap { from { opacity: 0; transform: translateY(8px); } }
-.gt-scene { display: flex; justify-content: center; margin: 2px 0 16px; padding: 16px 0 0; border-radius: 22px; background: linear-gradient(180deg, #EEF2FF, #F7F4FE); overflow: hidden; max-height: 300px; }
+.gt-scene { display: flex; justify-content: center; margin: 2px 0 16px; padding: 16px 0 0; border-radius: 22px; background: #EEF2FF; overflow: hidden; max-height: 300px; }
 .gt-eye { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 750; color: #2A3459; }
 .gt-eye i { width: 20px; height: 8px; border-radius: 999px; background: var(--c); }
 .gt-t { margin: 8px 0 0; font-size: 21px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.15; text-wrap: balance; }
@@ -54,7 +54,7 @@
 .gt-skip:hover { color: #47507A; }
 .gt-n { margin-left: auto; margin-right: 4px; font-family: var(--font-jetbrains-mono), monospace; font-size: 12px; color: #98A0BD; }
 .gt-next { height: 42px; padding: 0 18px; border-radius: 999px; border: 0; display: inline-flex; align-items: center; gap: 7px; font: inherit; font-size: 14px; font-weight: 800;
-  color: #fff; background: #2F5BFF; box-shadow: 0 12px 24px -14px rgba(47,91,255,0.9); cursor: pointer; transition: background-color .15s, transform .2s; }
+  color: #fff; background: #2F5BFF; box-shadow: none; cursor: pointer; transition: background-color .15s, transform .2s; }
 .gt-next:hover { background: #1F45E0; }
 
 /* Téléphone : la carte devient une feuille posée en bas */

@@ -39,7 +39,11 @@ export type AuditAction =
   | "correspondant.remove"        // retrait d'un correspondant
   | "validation.request"          // demande de validation 4-yeux d'un dossier à risque
   | "validation.approve"          // correspondant valide la décision de l'agent
-  | "validation.reject";          // correspondant rejette / renvoie pour révision
+  | "validation.reject"           // correspondant rejette / renvoie pour révision
+  | "vente.create"                // nouvelle vente (bien) ouverte
+  | "vente.update"                // adresse, prix ou étape de la vente modifiés
+  | "vente.partie.add"            // vendeur ou acquéreur ajouté à une vente
+  | "vente.partie.update";        // partie retirée (offre tombée) ou rétablie
 
 export interface LogAuditParams {
   /** ID Clerk de l'agent. NULL pour les actions client public (KYC, upload via token). */

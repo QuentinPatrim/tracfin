@@ -8,6 +8,7 @@ import { getSubscriptionStatus, getSeenGuideAt } from "@/lib/subscription";
 import { getScope } from "@/lib/scope";
 import { batchPendingAlerts } from "@/lib/rescreening";
 import DashboardClient, { type DossierItem } from "@/components/dashboard/DashboardClient";
+import { listVentes, linkedDossierIds } from "@/lib/ventes";
 import { listDossierFiles, type DossierFile, type KycFilesRow } from "@/lib/dossier-files";
 import "./dashboard.css";
 
@@ -88,6 +89,10 @@ export default async function DashboardPage() {
   const alertIds = await batchPendingAlerts(rows.map((r) => r.id));
   const pendingAlertIds = Array.from(alertIds);
 
+  // Ventes (bien, vendeurs, acquéreurs) et fiches qui y sont rattachées.
+  const ventes = await listVentes(scope);
+  const linkedIds = Array.from(await linkedDossierIds(scope));
+
   // Compteurs (résolution rétro-compat v1/v2)
   const resolveN = (d: DossierItem): Niveau | null => {
     if (d.algo_version === "v2") return d.niveau;
@@ -109,6 +114,8 @@ export default async function DashboardPage() {
       <div className="app">
         <main className="main">
           <DashboardClient
+            ventes={JSON.parse(JSON.stringify(ventes))}
+            linkedIds={linkedIds}
             dossiers={rows}
             counts={counts}
             archivedCount={archivedCount}

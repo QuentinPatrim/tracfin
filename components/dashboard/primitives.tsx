@@ -92,7 +92,7 @@ export function IconCircle({
       style={{
         width: dim,
         height: dim,
-        background: "linear-gradient(135deg, rgba(47,91,255,0.12), rgba(47,91,255,0.08))",
+        background: "#EEF2FF",
         border: "1px solid rgba(47,91,255,0.22)",
         boxShadow: "0 4px 12px rgba(11,20,53,0.12), 0 1px 0 rgba(255,255,255,0.8) inset",
       }}
@@ -117,7 +117,7 @@ export function Card({
       className={`rounded-2xl p-5 sm:p-6 transition-all ${className}`}
       style={{
         background: accent
-          ? "linear-gradient(180deg, rgba(47,91,255,0.04), rgba(255,255,255,0.85))"
+          ? "#F8F9FF"
           : "rgba(255,255,255,0.85)",
         backdropFilter: "blur(20px) saturate(170%)",
         WebkitBackdropFilter: "blur(20px) saturate(170%)",
@@ -197,7 +197,7 @@ export function EmptyState({
     <div
       className="relative rounded-3xl p-8 sm:p-12 text-center overflow-hidden mx-auto max-w-2xl"
       style={{
-        background: "linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,255,255,0.78))",
+        background: "#FFFFFF",
         backdropFilter: "blur(20px) saturate(170%)",
         WebkitBackdropFilter: "blur(20px) saturate(170%)",
         border: "1px solid rgba(47,91,255,0.14)",

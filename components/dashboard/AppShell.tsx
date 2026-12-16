@@ -2,7 +2,7 @@
 //
 // Une barre latérale fixe (marque, organisation, navigation, essai, compte) et la
 // page à droite. Sur téléphone : un bandeau en haut et une barre d'onglets en bas,
-// à portée de pouce (Dossiers, Cartographie, Nouveau, Archives, Menu).
+// à portée de pouce (Ventes, Risques, Nouvelle vente, Archives, Menu).
 // L'écran d'attente du client (/dashboard/[id]/wait) garde son plein écran sombre.
 
 "use client";
@@ -30,6 +30,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   const { orgId } = useAuth();
   const [sub, setSub] = useState<Sub | null>(null);
   const [open, setOpen] = useState(false);
+  const { user } = useUser();
 
   const bare = /^\/dashboard\/[^/]+\/wait/.test(pathname);
 
@@ -47,12 +48,11 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
   if (bare) return <>{children}</>;
 
-  const is = (href: string) => (href === "/dashboard" ? pathname === "/dashboard" : pathname.startsWith(href));
+  const is = (href: string) => (href === "/dashboard" ? pathname === "/dashboard" || (pathname.startsWith("/dashboard/ventes") && !pathname.endsWith("/nouvelle")) : pathname.startsWith(href));
 
-  const { user } = useUser();
   const isAdmin = (user?.primaryEmailAddress?.emailAddress ?? "").toLowerCase() === "quentindel2002@gmail.com";
   const nav = [
-    { href: "/dashboard", label: "Dossiers", icon: Folder, tip: "Vos clients et le suivi de leurs dossiers" },
+    { href: "/dashboard", label: "Ventes", icon: Folder, tip: "Vos ventes, leurs vendeurs et acquéreurs" },
     { href: "/dashboard/cartographie", label: "Cartographie", icon: ShieldAlert, tip: "Cartographie des risques (L.561-4-1)" },
     ...(orgId ? [{ href: "/dashboard/validations", label: "Validations", icon: UserCheck, tip: "Validation par le correspondant LCB-FT (L.561-32)" }] : []),
     { href: "/dashboard/integrations", label: "Intégrations", icon: Plug, tip: "Connectez votre CRM" },
@@ -151,12 +151,12 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       {/* Téléphone : onglets en bas d'écran */}
       <nav className="k-tabs" aria-label="Navigation rapide">
         <Link href="/dashboard" className={`k-tab ${is("/dashboard") ? "is-on" : ""}`}>
-          <Folder width={20} height={20} /><span>Dossiers</span>
+          <Folder width={20} height={20} /><span>Ventes</span>
         </Link>
         <Link href="/dashboard/cartographie" className={`k-tab ${is("/dashboard/cartographie") ? "is-on" : ""}`}>
           <ShieldAlert width={20} height={20} /><span>Risques</span>
         </Link>
-        <Link href={sub && !sub.isActive ? "/tarifs" : "/dashboard/nouveau"} className={`k-tab k-tab--new ${is("/dashboard/nouveau") ? "is-on" : ""}`} aria-label="Nouveau dossier">
+        <Link href={sub && !sub.isActive ? "/tarifs" : "/dashboard/ventes/nouvelle"} className={`k-tab k-tab--new ${is("/dashboard/ventes/nouvelle") ? "is-on" : ""}`} aria-label="Nouvelle vente">
           <span className="k-tab-plus"><Plus width={22} height={22} strokeWidth={2.6} /></span><span>Nouveau</span>
         </Link>
         <Link href="/dashboard/archives" className={`k-tab ${is("/dashboard/archives") ? "is-on" : ""}`}>

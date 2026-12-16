@@ -79,9 +79,9 @@ export default function NewDossierForm() {
             <div
               className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6"
               style={{
-                background: "linear-gradient(180deg, rgba(30,158,106,0.18), rgba(30,158,106,0.08))",
+                background: "rgba(30,158,106,0.08)",
                 border: "1px solid rgba(30,158,106,0.40)",
-                boxShadow: "0 0 0 4px rgba(30,158,106,0.10), 0 12px 30px rgba(30,158,106,0.20), 0 1px 0 rgba(255,255,255,0.50) inset",
+                boxShadow: "0 0 0 4px rgba(30,158,106,0.10)",
               }}
             >
               <Check className="w-7 h-7" style={{ color: "#0F7A4F" }} strokeWidth={2.5} />
@@ -93,7 +93,7 @@ export default function NewDossierForm() {
                 color: "#0B1435",
               }}
             >
-              Dossier créé ✨
+              Fiche créée
             </h1>
             <p className="text-slate-600 mb-2 leading-relaxed">
               Le lien KYC pour <span className="font-semibold text-slate-900">{nomPrenom}</span> est prêt.
@@ -190,7 +190,7 @@ export default function NewDossierForm() {
             <div
               className="inline-flex items-center justify-center w-12 h-12 rounded-2xl mb-5"
               style={{
-                background: "linear-gradient(135deg, rgba(47,91,255,0.18), rgba(47,91,255,0.10))",
+                background: "rgba(47,91,255,0.10)",
                 border: "1px solid rgba(47,91,255,0.30)",
                 boxShadow: "0 6px 18px rgba(11,20,53,0.12), 0 1px 0 rgba(255,255,255,0.8) inset",
               }}
@@ -264,11 +264,11 @@ export default function NewDossierForm() {
                         className="h-12 rounded-xl text-sm font-semibold transition-all border"
                         style={{
                           background: active
-                            ? "linear-gradient(180deg, rgba(47,91,255,0.08), rgba(47,91,255,0.04))"
+                            ? "rgba(47,91,255,0.04)"
                             : "white",
                           borderColor: active ? "rgba(47,91,255,0.40)" : "rgba(11,20,53,0.10)",
                           color: active ? "#1F45E0" : "#47507A",
-                          boxShadow: active ? "0 4px 12px rgba(47,91,255,0.12)" : "none",
+                          boxShadow: "none",
                         }}
                       >
                         {o.label}
@@ -397,11 +397,11 @@ function PartieButton({
       className="rounded-[20px] px-4 py-3 text-left transition-all border"
       style={{
         background: active
-          ? "linear-gradient(180deg, rgba(47,91,255,0.10), rgba(47,91,255,0.04))"
+          ? "rgba(47,91,255,0.04)"
           : "white",
         borderColor: active ? "rgba(47,91,255,0.45)" : "rgba(11,20,53,0.10)",
         boxShadow: active
-          ? "0 8px 22px rgba(47,91,255,0.18), 0 1px 0 rgba(255,255,255,0.8) inset"
+          ? "none"
           : "0 1px 2px rgba(11,20,53,0.04)",
       }}
     >

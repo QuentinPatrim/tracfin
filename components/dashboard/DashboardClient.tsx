@@ -9,17 +9,17 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
   ArrowRight, FileDown, Archive, FileCheck,
-  ChevronRight, AlertTriangle, Send, ExternalLink, Package, Check, X,
+  AlertTriangle, Send, ExternalLink, Package, Check, X,
 } from "lucide-react";
 import Topbar from "./Topbar";
-import KpiRow from "./KpiRow";
 import DocumentsList from "./DocumentsList";
 import OnboardingGuide from "./OnboardingGuide";
 import GuidedTour, { type TourStep } from "./GuidedTour";
-import { DEMO_DOSSIERS, DEMO_COUNTS, DEMO_FILES, DEMO_DEFAULT_SELECTED } from "./demoData";
+import { DEMO_DOSSIERS, DEMO_COUNTS, DEMO_FILES, DEMO_DEFAULT_SELECTED, DEMO_VENTES } from "./demoData";
+import VentesBoard, { type TodoItem } from "./ventes/VentesBoard";
+import type { VenteItem } from "./ventes/model";
 import DashboardFooter from "./DashboardFooter";
-import { EmptyState } from "./primitives";
-import { FolderPlus, BookOpen, Lock } from "lucide-react";
+import { Lock } from "lucide-react";
 import MarcheASuivre, { isMarcheTerminee } from "./MarcheASuivre";
 import { nextAction, type NextAction } from "./dossierStage";
 import DownloadButton from "./docs/DownloadButton";
@@ -41,6 +41,10 @@ export interface DossierItem {
 }
 
 interface Props {
+  /** Ventes du scope (bien, vendeurs, acquéreurs) : l'écran principal. */
+  ventes: VenteItem[];
+  /** Fiches rattachées à au moins une vente. */
+  linkedIds: string[];
   dossiers: DossierItem[];
   counts: { total: number; conformes: number; vigilance: number; critique: number };
   archivedCount?: number;
@@ -57,7 +61,7 @@ interface Props {
   };
 }
 
-type FilterKey = "all" | "afaire" | "attente" | "vigilance" | "critique" | "conforme";
+type FilterKey = "all" | "horsvente" | "afaire" | "attente" | "vigilance" | "critique" | "conforme";
 
 // Résout le niveau effectif d'un dossier (rétro-compat v1 → v2)
 function resolveNiveau(d: DossierItem): Niveau | null {
@@ -121,19 +125,19 @@ const TOUR_STEPS: TourStep[] = [
     body: "Pour cette visite, votre tableau de bord est rempli de dossiers d'exemple. Ils disparaissent à la fin. Vous pouvez passer à tout moment.",
   },
   {
-    selector: ".kpi-row",
+    selector: '[data-tour="todo"]',
     color: KC[1],
-    eyebrow: "Vue d'ensemble",
-    title: "Où en est votre portefeuille",
-    body: "Le nombre de dossiers à chaque niveau de vigilance, mis à jour à chaque fiche reçue.",
-    important: "Critique regroupe examen renforcé et interdiction : ces dossiers appellent une déclaration à Tracfin, avant l'opération ou sans délai si elle a déjà eu lieu.",
+    eyebrow: "À faire",
+    title: "Ce qui vous attend, le plus urgent d'abord",
+    body: "Une ligne par chose à faire, toutes ventes confondues : une analyse à vérifier, une marche à suivre, une fiche à recevoir avant le compromis.",
+    important: "En rouge : examen renforcé ou interdiction. Ces dossiers appellent une déclaration à Tracfin, avant l'opération ou sans délai si elle a déjà eu lieu.",
   },
   {
-    selector: ".list-card",
+    selector: '[data-tour="ventes"]',
     color: KC[2],
-    eyebrow: "Vos dossiers",
-    title: "Chaque client, son niveau de vigilance",
-    body: "Sous chaque nom, la prochaine action, en clair. Quand la fiche du client arrive, l'analyse est pré-remplie : vous la vérifiez, Klaris calcule le niveau et affiche la marche à suivre.",
+    eyebrow: "Vos ventes",
+    title: "Un bien, ses deux côtés",
+    body: "Chaque vente réunit le vendeur et l'acquéreur, même quand l'un passe par une autre agence. Le petit K de chaque personne se remplit à mesure : identifier, évaluer, conserver, déclarer, justifier.",
   },
   {
     selector: ".preview",
@@ -156,12 +160,14 @@ const TOUR_STEPS: TourStep[] = [
     selector: '[data-tour="new-dossier"]',
     color: KC[5],
     eyebrow: "À vous",
-    title: "Créez votre premier dossier",
-    body: "Choisissez le type de client et son rôle (vendeur ou acquéreur) : Klaris prépare la bonne fiche et le lien à envoyer. Pensez aussi à la cartographie des risques, dans le menu : c'est souvent le premier document demandé en contrôle.",
+    title: "Ouvrez votre première vente",
+    body: "L'adresse du bien, puis le vendeur ; l'acquéreur quand une offre arrive. Klaris prépare la bonne fiche et le lien à envoyer. Pensez aussi à la cartographie des risques, dans le menu : c'est souvent le premier document demandé en contrôle.",
   },
 ];
 
 export default function DashboardClient({
+  ventes: realVentes,
+  linkedIds: realLinkedIds,
   dossiers: realDossiers,
   counts: realCounts,
   archivedCount = 0,
@@ -177,6 +183,11 @@ export default function DashboardClient({
   const dossiers = demoMode ? DEMO_DOSSIERS : realDossiers;
   const counts = demoMode ? DEMO_COUNTS : realCounts;
   const filesByDossier = demoMode ? DEMO_FILES : realFilesByDossier;
+  const ventes = demoMode ? DEMO_VENTES : realVentes;
+  const linkedSet = useMemo(
+    () => new Set(demoMode ? DEMO_VENTES.flatMap((v) => v.parties.map((p) => p.dossier_id ?? "")) : realLinkedIds),
+    [demoMode, realLinkedIds],
+  );
 
   const alertSet = useMemo(() => new Set(demoMode ? [] : pendingAlertIds), [demoMode, pendingAlertIds]);
   const router = useRouter();
@@ -257,22 +268,12 @@ export default function DashboardClient({
     }
   };
 
-  // Dossiers en alerte (examen_renforce / interdiction) — sauf si la marche
-  // à suivre a été menée à son terme par l'agent (toutes les étapes cochées).
-  const alerts = useMemo(
-    () => dossiers.filter((d) => {
-      const n = resolveNiveau(d);
-      if (n !== "examen_renforce" && n !== "interdiction") return false;
-      return !marcheCompletedIds.has(d.id);
-    }),
-    [dossiers, marcheCompletedIds]
-  );
-
   // Filtrage de la liste
   const filtered = useMemo(() => {
     return dossiers.filter((d) => {
       if (query && !d.nom_prenom.toLowerCase().includes(query.toLowerCase())) return false;
       if (filter === "all") return true;
+      if (filter === "horsvente") return !linkedSet.has(d.id);
       if (filter === "afaire") { const st = actions[d.id]?.stage; return st === "verifier" || st === "suite"; }
       if (filter === "attente") return d.kyc_status !== "received";
       const n = resolveNiveau(d);
@@ -281,7 +282,7 @@ export default function DashboardClient({
       if (filter === "conforme") return n === "vigilance_standard";
       return true;
     });
-  }, [dossiers, filter, query, actions]);
+  }, [dossiers, filter, query, actions, linkedSet]);
 
   const selected = useMemo(
     () => dossiers.find((d) => d.id === selectedId) ?? filtered[0] ?? null,
@@ -289,7 +290,8 @@ export default function DashboardClient({
   );
 
   const filters: Array<{ id: FilterKey; label: string; count: number }> = [
-    { id: "all",       label: "Tous",       count: counts.total },
+    { id: "all",       label: "Toutes",     count: counts.total },
+    { id: "horsvente", label: "Hors vente", count: dossiers.filter((d) => !linkedSet.has(d.id)).length },
     { id: "afaire",    label: "À faire",    count: Object.values(actions).filter((a) => a.stage === "verifier" || a.stage === "suite").length },
     { id: "attente",   label: "En attente", count: dossiers.filter((d) => d.kyc_status !== "received").length },
     { id: "vigilance", label: "Vigilance",  count: counts.vigilance },
@@ -297,80 +299,53 @@ export default function DashboardClient({
     { id: "conforme",  label: "Standard",  count: counts.conformes },
   ];
 
-  const newHref = canCreate ? "/dashboard/nouveau" : "/tarifs";
+  const newHref = canCreate ? "/dashboard/ventes/nouvelle" : "/tarifs";
+
+  // « À faire » des fiches qui ne sont dans aucune vente (celles des ventes sont
+  // calculées par vente, dans VentesBoard).
+  const looseTodos: TodoItem[] = useMemo(() => dossiers
+    .filter((d) => !linkedSet.has(d.id))
+    .flatMap((d) => {
+      const a = actions[d.id];
+      const n = resolveNiveau(d);
+      const crit = (n === "examen_renforce" || n === "interdiction") && !marcheCompletedIds.has(d.id);
+      if (!crit && a?.stage !== "verifier" && a?.stage !== "suite") return [];
+      return [{
+        key: d.id, tone: crit ? "alert" as const : "todo" as const,
+        title: `${d.nom_prenom} · fiche hors vente`, label: a?.label ?? "Examen renforcé",
+        href: demoMode ? "#" : `/dashboard/${d.id}`,
+      }];
+    }), [dossiers, linkedSet, actions, marcheCompletedIds, demoMode]);
+  const openVentes = ventes.filter((v) => v.statut !== "vendue" && v.statut !== "abandonnee").length;
 
   return (
     <>
       <Topbar
-        title="Tableau de bord"
-        subtitle={`${counts.total} dossier${counts.total > 1 ? "s" : ""} · mis à jour à l'instant`}
+        title="Vos ventes"
+        subtitle={ventes.length === 0 && counts.total === 0
+          ? "Un bien, ses vendeurs, ses acquéreurs"
+          : `${openVentes} vente${openVentes > 1 ? "s" : ""} en cours · ${counts.total} fiche${counts.total > 1 ? "s" : ""} client`}
         query={query}
         onQueryChange={setQuery}
         newHref={newHref}
+        newLabel="Nouvelle vente"
         canCreate={canCreate}
         subscription={subscription}
         currentScreen="dossiers"
       />
 
       <div className="screen dossiers-screen">
-        {counts.total === 0 ? (
-          <div style={{ paddingTop: 24, paddingBottom: 24 }} data-tour="empty-cta">
-            <EmptyState
-              icon={FolderPlus}
-              eyebrow="Premier pas"
-              title="Créez votre premier dossier"
-              description={
-                <>
-                  1. Créez le dossier de votre client. 2. Envoyez-lui le lien : il remplit sa fiche
-                  sur son téléphone. 3. Vérifiez l&apos;analyse pré-remplie : Klaris calcule le niveau
-                  de vigilance et vous dit quoi faire ensuite.
-                </>
-              }
-              primaryAction={
-                <Link href={newHref} className="btn-grad small">
-                  <FolderPlus width={14} height={14} />
-                  {canCreate ? "Créer un dossier" : "Voir les tarifs"}
-                </Link>
-              }
-              secondaryAction={
-                <button
-                  type="button"
-                  onClick={() => window.dispatchEvent(new CustomEvent("klaris:open-guide"))}
-                  className="ghost-btn small"
-                  style={{ justifyContent: "center" }}
-                >
-                  <BookOpen width={13} height={13} />
-                  Ouvrir le guide LCB-FT
-                </button>
-              }
-            />
-          </div>
-        ) : (
-        <>
-        <KpiRow {...counts} />
+        <VentesBoard ventes={ventes} extraTodos={looseTodos} query={query} newHref={newHref} canCreate={canCreate} demo={demoMode} />
 
-        {alerts.length > 0 && (
-          <div className="alerts">
-            <div className="alerts-h">
-              <span className="alerts-pulse" />
-              <strong>{alerts.length} dossier{alerts.length > 1 ? "s" : ""} demande{alerts.length > 1 ? "nt" : ""} une action immédiate</strong>
-              <span className="muted small">— examen renforcé ou interdiction TRACFIN</span>
-            </div>
-            <div className="alerts-list">
-              {alerts.map((d) => {
-                const ab = niveauBadge(d);
-                return (
-                  <Link key={d.id} href={`/dashboard/${d.id}`} className="alert-pill">
-                    <span className="risk-dot" style={{ background: ab.tone === "critical" ? "#0B1435" : "#CF3F39" }} />
-                    <span className="alert-name">{d.nom_prenom}</span>
-                    <span className="muted small">{ab.label}</span>
-                    <ChevronRight width={12} height={12} style={{ opacity: 0.6 }} />
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-        )}
+        {counts.total > 0 && (
+        <>
+        <div className="vb-fiches-h">
+          <h2 className="vb-h">Fiches clients <span className="vb-count">{counts.total}</span></h2>
+          <p>
+            Chaque personne, son niveau de vigilance.{" "}
+            <Link href={canCreate ? "/dashboard/nouveau" : "/tarifs"} className="kl-link" style={{ fontWeight: 700, color: "var(--k-accent-text)" }}>Créer une fiche hors vente</Link>
+          </p>
+        </div>
 
         <div className="split">
           {/* ─── LIST ─── */}

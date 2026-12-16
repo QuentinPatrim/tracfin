@@ -93,8 +93,8 @@ export default function WaitingView({
             <div
               className="relative w-20 h-20 rounded-full flex items-center justify-center"
               style={{
-                background: "linear-gradient(180deg, rgba(47,91,255,0.20), rgba(47,91,255,0.08))",
-                boxShadow: "0 0 0 1px rgba(11,20,53,0.12), 0 0 50px rgba(11,20,53,0.12), 0 1px 0 rgba(255,255,255,0.20) inset",
+                background: "rgba(47,91,255,0.08)",
+                boxShadow: "0 0 0 1px rgba(11,20,53,0.12)",
               }}
             >
               {/* Anneau qui pulse */}
@@ -131,7 +131,7 @@ export default function WaitingView({
             }}
           >
             <div className="absolute inset-x-6 top-0 h-px rounded-full"
-              style={{ background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.25) 50%, transparent)" }}
+              style={{ background: "transparent" }}
             />
 
             <div className="relative">
@@ -170,7 +170,7 @@ export default function WaitingView({
             }}
           >
             <div className="absolute inset-x-6 top-0 h-px rounded-full"
-              style={{ background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.20) 50%, transparent)" }}
+              style={{ background: "transparent" }}
             />
 
             <div className="relative">
@@ -237,7 +237,7 @@ function StatusItem({ icon, label, active }: { icon: React.ReactNode; label: str
       className="flex items-center gap-3 p-3 rounded-2xl"
       style={{
         background: active
-          ? "linear-gradient(180deg, rgba(61,190,139,0.10), rgba(61,190,139,0.03))"
+          ? "rgba(61,190,139,0.03)"
           : "#FFFFFF",
         boxShadow: active
           ? "0 0 0 1px rgba(61,190,139,0.30), 0 1px 0 rgba(255,255,255,0.10) inset"

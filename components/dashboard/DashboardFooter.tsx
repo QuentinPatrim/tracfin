@@ -10,7 +10,7 @@ export default function DashboardFooter() {
       className="relative mt-auto pt-10 pb-8 px-8"
       style={{
         borderTop: "1px solid rgba(47,91,255,0.08)",
-        background: "linear-gradient(180deg, transparent, rgba(255,255,255,0.50))",
+        background: "transparent",
       }}
     >
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-start justify-between gap-6">

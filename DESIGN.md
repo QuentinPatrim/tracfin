@@ -265,6 +265,25 @@ envoyée (ex. `klaris-app.fr/?v=2`).
   Moins d'animations : la tuile affiche directement son K.
 - Le cobalt reste la couleur des actions (boutons, liens).
 
+## Application : les ventes
+
+- **Une vente = un bien** (`lib/ventes.ts`, tables `ventes` et `vente_parties`, créées à
+  la première utilisation). Elle réunit vendeurs et acquéreurs. Chaque partie est
+  identifiée par l'agence (le lien part au client), via le confrère (le lien passe par
+  l'agence qui la suit) ou par une autre agence (pas de fiche, on note laquelle). Une
+  offre qui tombe « retire » la partie : rien n'est supprimé (conservation 5 ans).
+- **Écran principal** (`components/dashboard/ventes/VentesBoard.tsx`) : il répond à
+  « quelle vente me demande quoi ? ». D'abord « À faire » (rouge = à traiter, cobalt =
+  à faire), puis une ligne par vente : adresse, étape, vendeurs, acquéreurs, prochaine
+  action. Les fiches clients restent dessous (filtre « Hors vente »). Pas de cartes de
+  chiffres en tête.
+- **Le K de chaque personne** (`KDossier.tsx`) : le logo redessiné, une barre par
+  obligation, dans l'ordre du site. Pleine = faite, pâle = à faire, contour rouge = à
+  traiter, grise = sans objet, pointillée = faite par une autre agence. C'est le seul
+  endroit de l'application où les cinq couleurs apparaissent ensemble.
+- Application : aucun dégradé, aucun halo coloré sous les boutons ou les cartes ;
+  les ombres restent neutres.
+
 ## Démo d'abord, puis contact
 
 - Bouton principal partout : « Voir la démo guidée ». L'essai gratuit passe en second

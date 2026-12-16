@@ -23,13 +23,15 @@ interface Props {
   query: string;
   onQueryChange: (q: string) => void;
   newHref: string;
+  /** Libellé du bouton principal (défaut : « Nouveau dossier »). */
+  newLabel?: string;
   canCreate: boolean;
   subscription: SubInfo;
   currentScreen?: "dossiers" | "tarifs" | "cartographie" | "integrations" | "validations";
 }
 
 export default function Topbar({
-  title, subtitle, query, onQueryChange, newHref, canCreate,
+  title, subtitle, query, onQueryChange, newHref, newLabel = "Nouveau dossier", canCreate,
 }: Props) {
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -58,7 +60,7 @@ export default function Topbar({
             <span className="search-ico"><Search width={14} height={14} /></span>
             <input
               ref={inputRef}
-              placeholder="Rechercher un client…"
+              placeholder="Rechercher une adresse, un client…"
               value={query}
               onChange={(e) => onQueryChange(e.target.value)}
             />
@@ -87,10 +89,10 @@ export default function Topbar({
             href={newHref}
             data-tour="new-dossier"
             className={`btn-grad ${canCreate ? "" : "locked"}`}
-            title={canCreate ? "Créer un nouveau dossier" : "Souscrivez pour créer de nouveaux dossiers"}
+            title={canCreate ? newLabel : "Souscrivez pour créer de nouveaux dossiers"}
           >
             {canCreate ? <Plus width={15} height={15} /> : <Lock width={14} height={14} />}
-            <span>{canCreate ? "Nouveau dossier" : "Souscrire"}</span>
+            <span>{canCreate ? newLabel : "Souscrire"}</span>
           </Link>
         </div>
       </div>

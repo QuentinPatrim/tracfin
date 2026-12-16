@@ -671,7 +671,7 @@ function FullView({
             className="h-full rounded-full transition-all duration-500"
             style={{
               width: `${progress}%`,
-              background: `linear-gradient(90deg, ${c.accent}, ${c.fg})`,
+              background: c.fg,
             }}
           />
         </div>
@@ -832,8 +832,8 @@ function StepAction({
         onClick={onDone}
         className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-[13.5px] font-semibold text-white transition-transform hover:-translate-y-0.5"
         style={{
-          background: `linear-gradient(135deg, ${c.accent}, ${c.fg})`,
-          boxShadow: `0 1px 0 rgba(255,255,255,0.20) inset, 0 6px 18px ${c.bgSoft}`,
+          background: c.fg,
+          boxShadow: "none",
         }}
       >
         <Check width={14} height={14} />
@@ -853,7 +853,7 @@ function StepAction({
           url={a.href}
           filename={a.filename}
           className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-[13.5px] font-semibold text-white transition-transform hover:-translate-y-0.5"
-          style={{ background: `linear-gradient(135deg, ${c.accent}, ${c.fg})`, boxShadow: `0 1px 0 rgba(255,255,255,0.20) inset, 0 6px 18px ${c.bgSoft}` }}
+          style={{ background: c.fg, boxShadow: "none" }}
         >
           <Package width={14} height={14} />
           {a.cta}
@@ -878,8 +878,8 @@ function StepAction({
           href={mailto}
           className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-[13.5px] font-semibold text-white transition-transform hover:-translate-y-0.5"
           style={{
-            background: `linear-gradient(135deg, ${c.accent}, ${c.fg})`,
-            boxShadow: `0 1px 0 rgba(255,255,255,0.20) inset, 0 6px 18px ${c.bgSoft}`,
+            background: c.fg,
+            boxShadow: "none",
           }}
         >
           <Mail width={14} height={14} />
@@ -907,8 +907,8 @@ function StepAction({
           rel={a.external ? "noreferrer noopener" : undefined}
           className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-[13.5px] font-semibold text-white transition-transform hover:-translate-y-0.5"
           style={{
-            background: `linear-gradient(135deg, ${c.accent}, ${c.fg})`,
-            boxShadow: `0 1px 0 rgba(255,255,255,0.20) inset, 0 6px 18px ${c.bgSoft}`,
+            background: c.fg,
+            boxShadow: "none",
           }}
         >
           <Icon width={14} height={14} />
@@ -944,8 +944,8 @@ function StepAction({
             disabled={!noteValue.trim()}
             className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-[13.5px] font-semibold text-white transition-transform hover:-translate-y-0.5 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:translate-y-0"
             style={{
-              background: `linear-gradient(135deg, ${c.accent}, ${c.fg})`,
-              boxShadow: `0 1px 0 rgba(255,255,255,0.20) inset, 0 6px 18px ${c.bgSoft}`,
+              background: c.fg,
+              boxShadow: "none",
             }}
           >
             <Check width={14} height={14} />
@@ -1020,7 +1020,7 @@ function StepAction({
                 borderColor: isCrit ? "rgba(11,20,53,0.40)" : isWarn ? "rgba(227,160,8,0.40)" : "rgba(11,20,53,0.12)",
                 color: isCrit ? "#ffffff" : isWarn ? "#8F5A00" : "#0B1435",
                 background: isCrit
-                  ? "linear-gradient(135deg, #0B1435 0%, #1C2650 100%)"
+                  ? "#0B1435"
                   : isWarn
                   ? "rgba(227,160,8,0.06)"
                   : "white",
@@ -1127,7 +1127,7 @@ function MailStep({
   const [open, setOpen] = useState(false);
   const mail: MailId = a.kind === "mail" ? a.mail : "refus";
   const btn = "inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-[13.5px] font-semibold transition-transform hover:-translate-y-0.5";
-  const solid = { background: `linear-gradient(135deg, ${c.accent}, ${c.fg})`, color: "#fff", boxShadow: `0 1px 0 rgba(255,255,255,0.20) inset, 0 6px 18px ${c.bgSoft}` };
+  const solid = { background: c.fg, color: "#fff", boxShadow: `0 1px 0 rgba(255,255,255,0.20) inset, 0 6px 18px ${c.bgSoft}` };
 
   return (
     <div className="flex flex-wrap items-center gap-2">

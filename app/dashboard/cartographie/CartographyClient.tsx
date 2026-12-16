@@ -442,7 +442,7 @@ function MonthlyChart({ monthly }: { monthly: Cartography["monthly"] }) {
                       left: 0,
                       right: 0,
                       height: `${(flagHeight / totalHeight) * 100}%`,
-                      background: "linear-gradient(180deg, #CF3F39, #A3241F)",
+                      background: "#B3322D",
                       borderRadius: 4,
                     }}
                   />

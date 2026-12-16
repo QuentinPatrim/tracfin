@@ -177,11 +177,11 @@ export default function ValidationSection({ dossierId, niveau, isArchived }: Pro
           />
           <div style={{ display: "flex", gap: 8, justifyContent: "flex-end" }}>
             <button type="button" onClick={() => decide("rejected")} disabled={busy}
-              style={btnStyle("linear-gradient(135deg, #CF3F39, #C23630)", busy)}>
+              style={btnStyle("#B3322D", busy)}>
               <XCircle size={14} /> Refuser
             </button>
             <button type="button" onClick={() => decide("approved")} disabled={busy}
-              style={btnStyle("linear-gradient(135deg, #16A06A, #0F7A4F)", busy)}>
+              style={btnStyle("#0F7A4F", busy)}>
               <ShieldCheck size={14} /> Valider le dossier
             </button>
           </div>

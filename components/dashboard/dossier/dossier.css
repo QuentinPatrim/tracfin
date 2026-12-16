@@ -35,10 +35,10 @@
 .kd-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 999px; border: 0;
   font: inherit; font-size: 14px; font-weight: 750; color: var(--kd-ink); background: #fff; box-shadow: 0 0 0 1px var(--kd-line), 0 6px 16px -12px rgba(11,20,53,0.4);
   text-decoration: none; cursor: pointer; white-space: nowrap; transition: transform .2s cubic-bezier(.34,1.56,.64,1), box-shadow .15s, background-color .15s; }
-.kd-btn:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(47,91,255,0.28), 0 10px 22px -14px rgba(47,91,255,0.6); }
+.kd-btn:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(47,91,255,0.35); }
 .kd-btn:active { transform: scale(0.97); }
-.kd-btn--pri { color: #fff; background: #2F5BFF; box-shadow: 0 12px 24px -14px rgba(47,91,255,0.9); }
-.kd-btn--pri:hover { background: #1F45E0; box-shadow: 0 14px 28px -14px rgba(47,91,255,0.95); }
+.kd-btn--pri { color: #fff; background: #2F5BFF; box-shadow: none; }
+.kd-btn--pri:hover { background: #1F45E0; box-shadow: none; }
 
 /* Sommaire de la fiche */
 .kd-nav { margin-top: 22px; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
@@ -131,7 +131,7 @@
 .kd-step[data-done] > span { background: #16A06A; color: #fff; }
 .kd-step[data-done]:hover { background: #F5F7FF; }
 .kd-step-bar { grid-column: 1 / -1; height: 4px; border-radius: 4px; background: #EEF1F8; overflow: hidden; margin: 4px 4px 0; }
-.kd-step-bar span { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #2F5BFF, #5468FF); transition: width .5s cubic-bezier(.22,1,.36,1); }
+.kd-step-bar span { display: block; height: 100%; border-radius: 4px; background: #2F5BFF; transition: width .5s cubic-bezier(.22,1,.36,1); }
 .kd-form-in { padding: 22px 26px 8px; }
 .kd-form-t { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.035em; }
 .kd-form-s { margin: 6px 0 20px; font-size: 14px; line-height: 1.55; color: var(--kd-mute); }

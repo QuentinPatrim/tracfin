@@ -483,10 +483,10 @@ const SLIDES = [
 function iconCircle(color: string): React.CSSProperties {
   return {
     width: 64, height: 64, borderRadius: 18,
-    background: `linear-gradient(135deg, ${color}, ${color}99)`,
+    background: color,
     display: "grid", placeItems: "center",
     margin: "0 auto 24px",
-    boxShadow: `0 1px 0 rgba(255,255,255,0.30) inset, 0 12px 32px ${color}55`,
+    boxShadow: "none",
   };
 }
 
@@ -578,7 +578,7 @@ function Stats({ items }: { items: Array<{ value: string; label: string; src: st
       {items.map((s, i) => (
         <div key={i} style={{
           padding: 16, borderRadius: 12,
-          background: "linear-gradient(180deg, rgba(47,91,255,0.06), rgba(47,91,255,0.03))",
+          background: "#F5F7FF",
           border: "1px solid rgba(47,91,255,0.15)",
         }}>
           <div style={{

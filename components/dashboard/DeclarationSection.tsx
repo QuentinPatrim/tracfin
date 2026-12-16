@@ -159,7 +159,7 @@ export default function DeclarationSection({ dossierId, niveau, isArchived }: Pr
             borderRadius: 10,
             background: creating
               ? "rgba(197,48,44,0.40)"
-              : "linear-gradient(135deg, #C23630, #A3241F)",
+              : "#B3322D",
             color: "white",
             fontWeight: 600,
             fontSize: 13,
@@ -423,7 +423,7 @@ function DeclarationCard({
             style={{
               padding: "7px 14px",
               borderRadius: 8,
-              background: "linear-gradient(135deg, #C23630, #A3241F)",
+              background: "#B3322D",
               color: "white",
               border: 0,
               fontSize: 12.5,
@@ -480,7 +480,7 @@ function DeclarationCard({
               style={{
                 padding: "7px 14px",
                 borderRadius: 6,
-                background: ermesRef.trim() ? "linear-gradient(135deg, #16A06A, #0F7A4F)" : "rgba(30,158,106,0.30)",
+                background: ermesRef.trim() ? "#0F7A4F" : "rgba(30,158,106,0.30)",
                 color: "white",
                 border: 0,
                 fontSize: 12.5,

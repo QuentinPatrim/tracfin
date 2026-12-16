@@ -199,7 +199,7 @@ export default function SignatureSection({ dossierId, isArchived, enabled = fals
                 style={{
                   display: "inline-flex", alignItems: "center", gap: 8,
                   padding: "9px 16px", borderRadius: 9,
-                  background: "linear-gradient(135deg, #16A06A, #0F7A4F)",
+                  background: "#0F7A4F",
                   color: "white", fontWeight: 600, fontSize: 13, textDecoration: "none",
                   boxShadow: "0 4px 14px rgba(30,158,106,0.25)",
                 }}

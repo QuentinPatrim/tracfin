@@ -5,11 +5,11 @@
 // individuels (org_id IS NULL) du user connecté.
 
 import { NextResponse } from "next/server";
-import { randomBytes } from "crypto";
 import { sql } from "@/lib/db";
 import { getSubscriptionStatus } from "@/lib/subscription";
 import { logAudit } from "@/lib/audit";
 import { getScope } from "@/lib/scope";
+import { createDossierWithLink } from "@/lib/ventes";
 
 // Pagination simple — évite le SELECT entier sur une base à plusieurs milliers de
 // dossiers. Le dashboard affiche par 200 par défaut, c'est largement suffisant
@@ -114,29 +114,8 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Partie invalide (vendeur|acquereur)" }, { status: 400 });
   }
 
-  // Création du dossier minimal en statut "en attente du KYC".
-  // user_id = créateur réel (utile pour audit). org_id = scope.orgId si en org.
-  const dossierRows = await sql`
-    INSERT INTO dossiers (user_id, org_id, type_client, partie, nom_prenom, email_contact, kyc_status)
-    VALUES (
-      ${scope.userId}, ${scope.orgId},
-      ${body.typeClient}, ${body.partie},
-      ${body.nomPrenom}, ${body.emailContact}, 'sent'
-    )
-    RETURNING id
-  `;
-  const dossierId = dossierRows[0].id as string;
-
-  // Génère immédiatement le token KYC, expires_at à 30 jours, scope hérité.
-  const token = randomBytes(18).toString("base64url");
-  const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
-  await sql`
-    INSERT INTO kyc_links (dossier_id, user_id, org_id, token, status, expires_at)
-    VALUES (
-      ${dossierId}, ${scope.userId}, ${scope.orgId},
-      ${token}, 'pending', ${expiresAt}
-    )
-  `;
+  // Fiche minimale « en attente » + lien de 30 jours (partagé avec les ventes).
+  const { id: dossierId, token, expiresAt } = await createDossierWithLink(scope, body);
 
   await logAudit({
     userId: scope.userId,
