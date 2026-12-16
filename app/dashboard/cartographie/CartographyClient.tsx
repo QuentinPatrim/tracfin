@@ -5,6 +5,7 @@
 import { downloadFile } from "@/components/dashboard/docs/download";
 import Link from "next/link";
 import { useState } from "react";
+import { PageHead, EtiquettePortefeuille, SectionTitle } from "@/components/dashboard/AppPage";
 import { FileDown, ShieldAlert, MapPin, AlertTriangle, Users, Building2, Activity, ArrowRight, ArrowLeft } from "lucide-react";
 import type { Cartography } from "@/lib/cartography";
 
@@ -44,125 +45,24 @@ export default function CartographyClient({ carto }: Props) {
   };
 
   return (
-    <div style={{ padding: "24px 28px 80px" }}>
-      {/* ─── Header ─────────────────────────────────────────────────── */}
-      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-start", justifyContent: "space-between", gap: 24, marginBottom: 28 }}>
-        <div>
-          <Link
-            href="/dashboard"
-            style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "#5B6487", fontSize: 13, textDecoration: "none", marginBottom: 10 }}
-          >
-            <ArrowLeft size={14} /> Retour au dashboard
-          </Link>
-          <div
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 6,
-              padding: "3px 9px",
-              borderRadius: 6,
-              background: "rgba(47,91,255,0.08)",
-              border: "1px solid rgba(47,91,255,0.18)",
-              color: "#1F45E0",
-              fontSize: 10.5,
-              fontWeight: 700,
-              marginBottom: 10,
-            }}
-          >
-            <ShieldAlert size={11} /> Cartographie L.561-4-1 CMF
-          </div>
-          <h1
-            style={{
-              fontSize: 30,
-              fontWeight: 700,
-              letterSpacing: "-0.02em",
-              margin: 0,
-              color: "#0B1435",
-            }}
-          >
-            Cartographie des risques
-          </h1>
-          <p style={{ color: "#5B6487", fontSize: 13.5, marginTop: 6, lineHeight: 1.5, maxWidth: 640 }}>
-            Synthèse des risques BC/FT du portefeuille — {fmtRange(carto.rangeStart, carto.rangeEnd)}.
-            Document à présenter en première intention lors d&apos;un contrôle DGCCRF (art. <strong>L.561-4-1 du CMF</strong>).
-          </p>
-        </div>
+    <div className="ap">
+      <PageHead
+        kicker="Art. L.561-4-1 du CMF"
+        title="Cartographie des risques"
+        lede={<>Synthèse des risques de blanchiment et de financement du terrorisme du portefeuille, {fmtRange(carto.rangeStart, carto.rangeEnd)}. C&apos;est souvent le premier document demandé lors d&apos;un contrôle DGCCRF.</>}
+        actions={<>
+          {total > 0 && <Link href="/dashboard/document?d=cartographie" className="ghost-btn">Voir le document</Link>}
+          <button type="button" onClick={exportPdf} disabled={exporting || total === 0} className="btn-grad">
+            <FileDown size={15} />{exporting ? "Génération…" : "Exporter en PDF"}
+          </button>
+        </>}
+      />
 
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-        {total > 0 && (
-          <Link
-            href="/dashboard/document?d=cartographie"
-            style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "10px 16px", borderRadius: 10, background: "white", color: "#0B1435", fontWeight: 600, fontSize: 13, textDecoration: "none", border: "1px solid rgba(11,20,53,0.12)" }}
-          >
-            Voir le document
-          </Link>
-        )}
-        <button
-          type="button"
-          onClick={exportPdf}
-          disabled={exporting || total === 0}
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 8,
-            padding: "10px 16px",
-            borderRadius: 10,
-            background: exporting || total === 0
-              ? "rgba(47,91,255,0.20)"
-              : "#0B1435",
-            color: "white",
-            fontWeight: 600,
-            fontSize: 13,
-            border: 0,
-            cursor: exporting || total === 0 ? "wait" : "pointer",
-            boxShadow: "0 4px 14px rgba(11,20,53,0.12)",
-            whiteSpace: "nowrap",
-          }}
-        >
-          <FileDown size={14} />
-          {exporting ? "Génération…" : "Export PDF pour contrôle"}
-        </button>
-        </div>
-      </div>
-
-      {/* ─── KPI principaux ─────────────────────────────────────────── */}
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-          gap: 12,
-          marginBottom: 24,
-        }}
-      >
-        <KpiCard
-          icon={Users}
-          label="Dossiers actifs"
-          value={total.toString()}
-          sub={carto.totalArchived > 0 ? `+ ${carto.totalArchived} archivés` : "Sur la période"}
-          tone="info"
-        />
-        <KpiCard
-          icon={Activity}
-          label="Vigilance renforcée"
-          value={nVigilance.toString()}
-          sub={`${fmtPct(nVigilance, total)} du portefeuille`}
-          tone="warn"
-        />
-        <KpiCard
-          icon={AlertTriangle}
-          label="Examen renforcé"
-          value={nExamen.toString()}
-          sub={`${fmtPct(nExamen, total)} du portefeuille`}
-          tone="danger"
-        />
-        <KpiCard
-          icon={ShieldAlert}
-          label="Interdiction"
-          value={nInterdiction.toString()}
-          sub={`${fmtPct(nInterdiction, total)} du portefeuille`}
-          tone="critical"
-        />
-      </div>
+      <EtiquettePortefeuille
+        counts={carto.niveau}
+        total={total}
+        note={carto.totalArchived > 0 ? `${carto.totalArchived} archivé${carto.totalArchived > 1 ? "s" : ""}, conservé${carto.totalArchived > 1 ? "s" : ""} cinq ans` : undefined}
+      />
 
       {/* ─── Risques transverses détectés ───────────────────────────── */}
       <Section title="Risques transverses détectés" sub="Cumul des signaux sur la période">
@@ -215,9 +115,9 @@ export default function CartographyClient({ carto }: Props) {
         {carto.dossiersAtRisk.length === 0 ? (
           <EmptyState text="Aucun dossier actif en examen renforcé ou interdiction." />
         ) : (
-          <div style={{ border: "1px solid rgba(11,20,53,0.08)", borderRadius: 12, overflowX: "auto" }}>
+          <div style={{ background: "#fff", boxShadow: "0 0 0 1px rgba(11,20,53,0.07)", borderRadius: 20, overflowX: "auto" }}>
             <table style={{ width: "100%", minWidth: 520, borderCollapse: "collapse", fontSize: 13 }}>
-              <thead style={{ background: "rgba(11,20,53,0.03)" }}>
+              <thead style={{ background: "#F5F7FF" }}>
                 <tr>
                   <Th>Client</Th>
                   <Th>Type</Th>
@@ -282,17 +182,15 @@ export default function CartographyClient({ carto }: Props) {
       {/* ─── Note méthodologique ─────────────────────────────────────── */}
       <div
         style={{
-          marginTop: 32,
-          padding: 16,
-          background: "rgba(47,91,255,0.04)",
-          border: "1px dashed rgba(47,91,255,0.20)",
-          borderRadius: 10,
-          fontSize: 12,
-          color: "#47507A",
+          padding: "14px 16px",
+          background: "#F5F7FF",
+          borderRadius: 18,
+          fontSize: 12.5,
+          color: "#2A3459",
           lineHeight: 1.55,
         }}
       >
-        <strong style={{ color: "#1F45E0" }}>Méthodologie.</strong>{" "}
+        <strong style={{ color: "#0B1435" }}>Méthodologie.</strong>{" "}
         Cette cartographie est générée automatiquement à partir des dossiers KYC ayant été instruits dans Klaris sur la période indiquée.
         Les pays sont rapportés contre la liste grise/noire GAFI maintenue dans l&apos;application.
         Les critères de classification s&apos;appuient sur l&apos;algorithme propriétaire Klaris v2, versionné et déterministe (cf. attestations).
@@ -306,49 +204,10 @@ export default function CartographyClient({ carto }: Props) {
 
 function Section({ title, sub, children }: { title: string; sub?: string; children: React.ReactNode }) {
   return (
-    <section style={{ marginTop: 28 }}>
-      <div style={{ marginBottom: 14 }}>
-        <div style={{ fontSize: 11, fontWeight: 700, color: "#1F45E0" }}>
-          {title}
-        </div>
-        {sub && <div style={{ fontSize: 12.5, color: "#5B6487", marginTop: 3 }}>{sub}</div>}
-      </div>
+    <section>
+      <SectionTitle title={title} sub={sub} />
       {children}
     </section>
-  );
-}
-
-function KpiCard({
-  icon: Icon, label, value, sub, tone,
-}: {
-  icon: React.ComponentType<{ size?: number }>;
-  label: string; value: string; sub: string;
-  tone: "info" | "warn" | "danger" | "critical";
-}) {
-  const colors = {
-    info: { fg: "#1F45E0", bg: "rgba(47,91,255,0.06)", border: "rgba(47,91,255,0.20)" },
-    warn: { fg: "#8F5A00", bg: "rgba(227,160,8,0.07)", border: "rgba(227,160,8,0.25)" },
-    danger: { fg: "#A3241F", bg: "rgba(197,48,44,0.07)", border: "rgba(197,48,44,0.25)" },
-    critical: { fg: "#0B1435", bg: "rgba(11,20,53,0.06)", border: "rgba(11,20,53,0.20)" },
-  }[tone];
-
-  return (
-    <div
-      style={{
-        padding: 14,
-        background: colors.bg,
-        border: `1px solid ${colors.border}`,
-        borderRadius: 12,
-        position: "relative",
-        overflow: "hidden",
-      }}
-    >
-      <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 10.5, fontWeight: 700, color: colors.fg, opacity: 0.85, marginBottom: 6 }}>
-        <Icon size={12} /> {label}
-      </div>
-      <div style={{ fontSize: 26, fontWeight: 700, color: colors.fg, lineHeight: 1 }}>{value}</div>
-      <div style={{ fontSize: 11.5, color: "#5B6487", marginTop: 4 }}>{sub}</div>
-    </div>
   );
 }
 
@@ -372,7 +231,7 @@ function TypologyCard({ label, count }: { label: string; count: number }) {
           fontSize: 13,
           fontWeight: 700,
           padding: "3px 8px",
-          background: "rgba(47,91,255,0.10)",
+          background: "#EEF2FF",
           color: "#1F45E0",
           borderRadius: 999,
         }}
@@ -391,8 +250,8 @@ function CountTable({
   rows: Array<{ key: string; count: number; flagged?: boolean }>;
 }) {
   return (
-    <div style={{ background: "white", border: "1px solid rgba(11,20,53,0.08)", borderRadius: 12, padding: 14 }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, fontWeight: 700, color: "#1F45E0", marginBottom: 10 }}>
+    <div style={{ background: "white", borderRadius: 20, padding: 16, boxShadow: "0 0 0 1px rgba(11,20,53,0.07), 0 10px 30px -22px rgba(11,20,53,0.3)" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13, fontWeight: 800, color: "#0B1435", marginBottom: 10 }}>
         <Icon size={12} /> {heading}
       </div>
       {rows.length === 0 ? (
@@ -401,8 +260,8 @@ function CountTable({
         <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
           {rows.slice(0, 8).map((r) => (
             <div key={r.key} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "5px 0", fontSize: 12.5 }}>
-              <span style={{ color: r.flagged ? "#A3241F" : "#0B1435", fontWeight: r.flagged ? 600 : 400 }}>
-                {r.flagged && "🚩 "}{r.key}
+              <span style={{ color: r.flagged ? "#B3322D" : "#0B1435", fontWeight: r.flagged ? 700 : 500 }}>
+                {r.key}{r.flagged && " · liste GAFI"}
               </span>
               <span style={{ color: "#5B6487", fontWeight: 500 }}>{r.count}</span>
             </div>
@@ -417,7 +276,7 @@ function MonthlyChart({ monthly }: { monthly: Cartography["monthly"] }) {
   const maxTotal = Math.max(...monthly.map((m) => m.total), 1);
 
   return (
-    <div style={{ background: "white", border: "1px solid rgba(11,20,53,0.08)", borderRadius: 12, padding: 16 }}>
+    <div style={{ background: "white", borderRadius: 20, padding: 18, boxShadow: "0 0 0 1px rgba(11,20,53,0.07), 0 10px 30px -22px rgba(11,20,53,0.3)" }}>
       <div style={{ display: "flex", alignItems: "flex-end", gap: 6, height: 120, marginBottom: 8 }}>
         {monthly.map((m) => {
           const flagHeight = ((m.renforcee + m.examen + m.interdiction) / maxTotal) * 100;
@@ -427,7 +286,7 @@ function MonthlyChart({ monthly }: { monthly: Cartography["monthly"] }) {
               <div
                 style={{
                   height: `${totalHeight}%`,
-                  background: "rgba(47,91,255,0.18)",
+                  background: "#DDE3F7",
                   borderRadius: 4,
                   position: "relative",
                   minHeight: m.total > 0 ? 2 : 0,
@@ -442,7 +301,7 @@ function MonthlyChart({ monthly }: { monthly: Cartography["monthly"] }) {
                       left: 0,
                       right: 0,
                       height: `${(flagHeight / totalHeight) * 100}%`,
-                      background: "#B3322D",
+                      background: "#F07A2B",
                       borderRadius: 4,
                     }}
                   />
@@ -460,8 +319,8 @@ function MonthlyChart({ monthly }: { monthly: Cartography["monthly"] }) {
         ))}
       </div>
       <div style={{ display: "flex", gap: 16, marginTop: 10, fontSize: 11, color: "#5B6487" }}>
-        <Legend color="rgba(47,91,255,0.30)" label="Total dossiers" />
-        <Legend color="#C23630" label="Dossiers à risque (renforcée+)" />
+        <Legend color="#DDE3F7" label="Total dossiers" />
+        <Legend color="#F07A2B" label="Dossiers à risque (renforcée et plus)" />
       </div>
     </div>
   );
@@ -478,10 +337,10 @@ function Legend({ color, label }: { color: string; label: string }) {
 
 function NiveauBadge({ n }: { n: string }) {
   const cfg = {
-    vigilance_standard: { color: "#0F7A4F", bg: "rgba(30,158,106,0.10)", label: "Standard" },
-    vigilance_renforcee: { color: "#8F5A00", bg: "rgba(227,160,8,0.12)", label: "Renforcée" },
-    examen_renforce: { color: "#A3241F", bg: "rgba(197,48,44,0.10)", label: "Examen" },
-    interdiction: { color: "white", bg: "#0B1435", label: "Interdiction" },
+    vigilance_standard: { color: "#0F7A4F", bg: "#EAF7F1", label: "Standard" },
+    vigilance_renforcee: { color: "#8F5A00", bg: "#FFF6E0", label: "Renforcée" },
+    examen_renforce: { color: "#B4501A", bg: "#FDEFE6", label: "Examen renforcé" },
+    interdiction: { color: "white", bg: "#E5483D", label: "Interdiction" },
   }[n] ?? { color: "#5B6487", bg: "rgba(151,146,180,0.10)", label: n };
 
   return (
@@ -505,11 +364,11 @@ function EmptyState({ text }: { text: string }) {
   return (
     <div
       style={{
-        padding: 24,
-        background: "rgba(30,158,106,0.04)",
-        border: "1px dashed rgba(30,158,106,0.30)",
-        borderRadius: 12,
-        fontSize: 13,
+        padding: 22,
+        background: "#fff",
+        boxShadow: "0 0 0 1px rgba(11,20,53,0.07)",
+        borderRadius: 20,
+        fontSize: 13.5,
         color: "#0F7A4F",
         textAlign: "center",
       }}
@@ -538,4 +397,21 @@ function Th({ children, style }: { children?: React.ReactNode; style?: React.CSS
 
 function Td({ children, style }: { children?: React.ReactNode; style?: React.CSSProperties }) {
   return <td style={{ padding: "10px 14px", ...style }}>{children}</td>;
+}
+
+/* Chiffre simple : carte blanche, le ton ne colore qu'un point. */
+function KpiCard({ icon: Icon, label, value, sub, tone }: {
+  icon: React.ComponentType<{ size?: number }>; label: string; value: string; sub: string; tone: "info" | "warn" | "critical";
+}) {
+  const dot = tone === "critical" ? "#E5483D" : tone === "warn" ? "#F2AE0A" : "#2F5BFF";
+  return (
+    <div style={{ background: "#fff", borderRadius: 20, padding: 16, boxShadow: "0 0 0 1px rgba(11,20,53,0.07)" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 12.5, fontWeight: 700, color: "#5B6487" }}>
+        <span style={{ width: 8, height: 8, borderRadius: 99, background: dot }} />
+        <Icon size={13} />{label}
+      </div>
+      <div style={{ fontSize: 30, fontWeight: 800, letterSpacing: "-0.04em", marginTop: 6, color: "#0B1435" }}>{value}</div>
+      <div style={{ fontSize: 12, color: "#5B6487", marginTop: 2 }}>{sub}</div>
+    </div>
+  );
 }

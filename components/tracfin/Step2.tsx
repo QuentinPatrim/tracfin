@@ -42,7 +42,7 @@ function PaysModal({ onClose }: { onClose: () => void }) {
         </div>
 
         <div className="mb-6">
-          <h4 className="text-sm font-bold mb-3" style={{ color: "#A3241F" }}>Liste noire</h4>
+          <h4 className="text-sm font-bold mb-3" style={{ color: "#B3322D" }}>Liste noire</h4>
           <div className="flex flex-wrap gap-2">
             {PAYS_NOIRE.map((p) => (
               <span
@@ -51,7 +51,7 @@ function PaysModal({ onClose }: { onClose: () => void }) {
                 style={{
                   background: "rgba(197,48,44,0.08)",
                   border: "1px solid rgba(197,48,44,0.30)",
-                  color: "#A3241F",
+                  color: "#B3322D",
                 }}
               >
                 {p}
@@ -285,8 +285,8 @@ function ManualScreeningFallback({ name, hasName }: { name: string; hasName: boo
     <div
       className="rounded-xl p-5 mb-4"
       style={{
-        background: "linear-gradient(180deg, rgba(47,91,255,0.08), rgba(79,70,229,0.04) 60%, rgba(255,255,255,0.02))",
-        border: "1px solid rgba(47,91,255,0.25)",
+        background: "#F5F7FF",
+        border: "0",
       }}
     >
       <div className="text-[11.5px] font-bold mb-1.5" style={{ color: "#1F45E0" }}>
@@ -424,9 +424,8 @@ function ScreeningTools({
     <div
       className="rounded-xl p-5 mb-4"
       style={{
-        background: "linear-gradient(180deg, rgba(47,91,255,0.08), rgba(79,70,229,0.04) 60%, rgba(255,255,255,0.02))",
-        border: "1px solid rgba(47,91,255,0.25)",
-        boxShadow: "0 1px 0 rgba(255,255,255,0.08) inset, 0 10px 30px -10px rgba(11,20,53,0.12)",
+        background: "#F5F7FF",
+        border: "0",
       }}
     >
       <div className="flex items-start justify-between gap-4 mb-3">
@@ -457,7 +456,7 @@ function ScreeningTools({
           cursor: canScreen && !loading ? "pointer" : "not-allowed",
           opacity: canScreen && !loading ? 1 : 0.5,
           boxShadow: canScreen && !loading
-            ? "0 1px 0 rgba(255,255,255,0.25) inset, 0 8px 20px rgba(47,91,255,0.30)"
+            ? "0 8px 20px rgba(47,91,255,0.30)"
             : "none",
           color: "white",
           fontWeight: 600,
@@ -487,7 +486,7 @@ function ScreeningTools({
           style={{
             background: "rgba(197,48,44,0.08)",
             border: "1px solid rgba(197,48,44,0.30)",
-            color: "#A3241F",
+            color: "#B3322D",
           }}
         >
           ⚠️ {error}
@@ -538,9 +537,9 @@ function ScreeningTools({
                     onClick={applySuggestion}
                     className="text-[11px] font-semibold px-2.5 py-1 rounded-md whitespace-nowrap"
                     style={{
-                      background: "linear-gradient(135deg, #D9980A, #B87A00)",
+                      background: "#2F5BFF",
                       color: "white",
-                      border: "1px solid rgba(227,160,8,0.50)",
+                      border: "0",
                     }}
                   >
                     Appliquer la suggestion (D{result.suggestedGates.d1 ? "1" : ""}{result.suggestedGates.d1 && result.suggestedGates.d2 ? "+" : ""}{result.suggestedGates.d2 ? "2" : ""})
@@ -575,10 +574,10 @@ function MatchCard({ match }: { match: SanctionMatchUI }) {
   const isMedium = match.score >= 0.7 && match.score < 0.85;
 
   const colors = isHigh
-    ? { fg: "#A3241F", bg: "rgba(197,48,44,0.06)", border: "rgba(197,48,44,0.30)" }
+    ? { fg: "#B3322D", bg: "#fff", border: "rgba(229,72,61,0.5)" }
     : isMedium
-      ? { fg: "#8F5A00", bg: "rgba(227,160,8,0.06)", border: "rgba(227,160,8,0.30)" }
-      : { fg: "#47507A", bg: "rgba(151,146,180,0.06)", border: "rgba(151,146,180,0.25)" };
+      ? { fg: "#8F5A00", bg: "#fff", border: "rgba(242,174,10,0.55)" }
+      : { fg: "#47507A", bg: "#fff", border: "rgba(11,20,53,0.1)" };
 
   return (
     <div

@@ -190,7 +190,7 @@ export default function KycClientSummary({ data }: Props) {
                   padding: 14,
                 }}
               >
-                <div style={{ fontSize: 11, fontWeight: 700, color: "#1F45E0", marginBottom: 10, display: "flex", alignItems: "center", gap: 6 }}>
+                <div style={{ fontSize: 15, fontWeight: 800, color: "#0B1435", letterSpacing: "-0.02em", marginBottom: 10, display: "flex", alignItems: "center", gap: 6 }}>
                   <Building2 width={13} height={13} />
                   Bénéficiaires effectifs ({data.beneficiairesEffectifs.length})
                 </div>

@@ -2,9 +2,11 @@
 
 "use client";
 
+
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowLeft, Plus, Copy, Check, Trash2, AlertTriangle, Plug, Code, Loader2 } from "lucide-react";
+import { PageHead } from "@/components/dashboard/AppPage";
 import { useOrigin } from "@/lib/use-origin";
 
 interface Integration {
@@ -68,36 +70,13 @@ export default function IntegrationsClient() {
   const baseUrl = useOrigin("https://www.klaris-app.fr");
 
   return (
-    <div style={{ padding: "24px 28px 80px" }}>
-      <Link
-        href="/dashboard"
-        style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "#5B6487", fontSize: 13, textDecoration: "none", marginBottom: 10 }}
-      >
-        <ArrowLeft size={14} /> Retour au dashboard
-      </Link>
-
-      <div style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "3px 9px", borderRadius: 6, background: "rgba(47,91,255,0.08)", border: "1px solid rgba(47,91,255,0.18)", color: "#1F45E0", fontSize: 10.5, fontWeight: 700, marginBottom: 10 }}>
-        <Plug size={11} /> Intégrations CRM
-      </div>
-
-      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-start", justifyContent: "space-between", gap: 24, marginBottom: 20 }}>
-        <div style={{ flex: "1 1 320px", minWidth: 0 }}>
-          <h1 style={{ fontSize: 30, fontWeight: 700, letterSpacing: "-0.02em", margin: 0, color: "#0B1435", }}>
-            Connecter votre CRM
-          </h1>
-          <p style={{ color: "#5B6487", fontSize: 13.5, marginTop: 6, lineHeight: 1.5, maxWidth: 720 }}>
-            Créez une clé API pour que votre CRM immobilier (Hektor, Apimo, Adapt, Netty…) déclenche automatiquement la création d&apos;un dossier KYC Klaris dès qu&apos;un mandat est signé.
-            Plus de double-saisie : l&apos;agent reçoit le lien KYC à envoyer au client en quelques secondes.
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={() => setShowCreate(true)}
-          style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "10px 16px", borderRadius: 999, background: "#2F5BFF", color: "white", fontWeight: 600, fontSize: 13, border: 0, cursor: "pointer", boxShadow: "0 4px 14px rgba(11,20,53,0.12)", whiteSpace: "nowrap" }}
-        >
-          <Plus size={14} /> Nouvelle clé API
-        </button>
-      </div>
+    <div className="ap">
+      <PageHead
+        kicker="Intégrations"
+        title="Connecter votre CRM"
+        lede={<>Une clé API permet à votre logiciel (Hektor, Apimo, Adapt, Netty…) de créer la fiche Klaris dès qu&apos;un mandat est signé. Plus de double saisie : vous recevez le lien à envoyer au client en quelques secondes.</>}
+        actions={<button type="button" onClick={() => setShowCreate(true)} className="btn-grad"><Plus size={15} /> Nouvelle clé API</button>}
+      />
 
       {/* Endpoint réutilisable affiché en haut */}
       <EndpointCard baseUrl={baseUrl} />
@@ -116,24 +95,24 @@ export default function IntegrationsClient() {
       )}
 
       {/* Liste */}
-      <section style={{ marginTop: 28 }}>
-        <div style={{ fontSize: 11, fontWeight: 700, color: "#1F45E0", marginBottom: 12 }}>
+      <section>
+        <div style={{ fontSize: 15, fontWeight: 800, color: "#0B1435", letterSpacing: "-0.02em", marginBottom: 12 }}>
           Vos intégrations ({activeCount} active{activeCount > 1 ? "s" : ""})
         </div>
 
         {loading && <div style={{ padding: 20, textAlign: "center", color: "#98A0BD", fontSize: 13 }}><Loader2 size={14} className="animate-spin inline" /> Chargement…</div>}
-        {error && <div style={{ padding: 12, background: "rgba(197,48,44,0.08)", border: "1px solid rgba(197,48,44,0.30)", borderRadius: 8, color: "#A3241F", fontSize: 13 }}>⚠️ {error}</div>}
+        {error && <div style={{ padding: 12, background: "#FDECEA", border: 0, borderRadius: 8, color: "#B3322D", fontSize: 13 }}>⚠️ {error}</div>}
 
         {!loading && integrations.length === 0 && (
-          <div style={{ padding: 32, background: "rgba(47,91,255,0.04)", border: "1px dashed rgba(47,91,255,0.30)", borderRadius: 12, textAlign: "center", fontSize: 13.5, color: "#47507A" }}>
+          <div className="ap-empty">
             Aucune intégration pour l&apos;instant. Cliquez sur <strong>Nouvelle clé API</strong> pour connecter votre premier CRM.
           </div>
         )}
 
         {!loading && integrations.length > 0 && (
-          <div style={{ background: "white", border: "1px solid rgba(11,20,53,0.08)", borderRadius: 12, overflow: "hidden" }}>
+          <div style={{ background: "white", boxShadow: "0 0 0 1px rgba(11,20,53,0.07)", borderRadius: 20, overflow: "hidden" }}>
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
-              <thead style={{ background: "rgba(11,20,53,0.03)" }}>
+              <thead style={{ background: "#F5F7FF" }}>
                 <tr>
                   <Th>Intégration</Th>
                   <Th>Provider</Th>
@@ -170,7 +149,7 @@ export default function IntegrationsClient() {
                     </Td>
                     <Td>
                       {i.status === "active" && (
-                        <button onClick={() => revoke(i.id)} style={{ background: "transparent", border: 0, color: "#C23630", cursor: "pointer", padding: 4 }} title="Révoquer">
+                        <button onClick={() => revoke(i.id)} style={{ background: "transparent", border: 0, color: "#B3322D", cursor: "pointer", padding: 4 }} title="Révoquer">
                           <Trash2 size={14} />
                         </button>
                       )}
@@ -193,15 +172,15 @@ function EndpointCard({ baseUrl }: { baseUrl: string }) {
   const [copied, setCopied] = useState(false);
   const url = `${baseUrl}/api/webhooks/crm`;
   return (
-    <div style={{ background: "white", border: "1px solid rgba(11,20,53,0.08)", borderRadius: 12, padding: 16, marginBottom: 12, display: "flex", alignItems: "center", gap: 12 }}>
+    <div style={{ background: "white", boxShadow: "0 0 0 1px rgba(11,20,53,0.07)", borderRadius: 20, padding: 16, marginBottom: 12, display: "flex", alignItems: "center", gap: 12 }}>
       <Plug size={18} style={{ color: "#1F45E0" }} />
       <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ fontSize: 11, fontWeight: 700, color: "#1F45E0", marginBottom: 2 }}>URL de webhook Klaris</div>
+        <div style={{ fontSize: 15, fontWeight: 800, color: "#0B1435", letterSpacing: "-0.02em", marginBottom: 2 }}>URL de webhook Klaris</div>
         <div style={{ fontFamily: "monospace", fontSize: 12.5, color: "#0B1435", wordBreak: "break-all" }}>{url}</div>
       </div>
       <button
         onClick={async () => { await navigator.clipboard.writeText(url); setCopied(true); setTimeout(() => setCopied(false), 1500); }}
-        style={{ padding: "6px 10px", borderRadius: 6, background: "rgba(47,91,255,0.08)", border: "1px solid rgba(47,91,255,0.25)", color: "#1F45E0", fontSize: 12, fontWeight: 600, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 4 }}
+        style={{ padding: "7px 13px", borderRadius: 999, background: "#fff", border: "1px solid rgba(11,20,53,0.12)", color: "#1F45E0", fontSize: 12, fontWeight: 600, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 4 }}
       >
         {copied ? <Check size={12} /> : <Copy size={12} />}
         {copied ? "Copiée" : "Copier"}
@@ -272,7 +251,7 @@ function CreateModal({ onClose, onCreated }: { onClose: () => void; onCreated: (
             Klaris y enverra les changements de statut (KYC reçu, verdict, déclaration, signature). Un secret HMAC sera généré pour vérifier l&apos;authenticité. Laissez vide pour ne recevoir aucun webhook sortant.
           </div>
         </div>
-        {err && <div style={{ padding: 8, background: "rgba(197,48,44,0.08)", border: "1px solid rgba(197,48,44,0.25)", borderRadius: 6, color: "#A3241F", fontSize: 12, marginBottom: 12 }}>⚠️ {err}</div>}
+        {err && <div style={{ padding: 8, background: "#FDECEA", border: 0, borderRadius: 6, color: "#B3322D", fontSize: 12, marginBottom: 12 }}>⚠️ {err}</div>}
         <div style={{ display: "flex", gap: 8, justifyContent: "flex-end" }}>
           <button onClick={onClose} disabled={creating} style={modalCancel}>Annuler</button>
           <button onClick={submit} disabled={creating || !label.trim()} style={{ ...modalPrimary, opacity: creating || !label.trim() ? 0.5 : 1 }}>
@@ -299,7 +278,7 @@ function NewKeyModal({ newlyCreated, onClose, baseUrl }: { newlyCreated: { apiKe
         </div>
         <h2 style={{ fontSize: 18, fontWeight: 700, margin: "0 0 6px" }}>{newlyCreated.label}</h2>
         <p style={{ fontSize: 12.5, color: "#47507A", margin: "0 0 14px", lineHeight: 1.55 }}>
-          <strong style={{ color: "#A3241F" }}>Copiez cette clé maintenant.</strong> Pour des raisons de sécurité, elle ne sera <strong>plus jamais affichée</strong>.
+          <strong style={{ color: "#B3322D" }}>Copiez cette clé maintenant.</strong> Pour des raisons de sécurité, elle ne sera <strong>plus jamais affichée</strong>.
           Si vous la perdez, vous devrez en créer une nouvelle.
         </p>
 
@@ -378,7 +357,7 @@ function DocSection({ baseUrl }: { baseUrl: string }) {
 
   return (
     <section style={{ marginTop: 36 }}>
-      <div style={{ fontSize: 11, fontWeight: 700, color: "#1F45E0", marginBottom: 4, display: "flex", alignItems: "center", gap: 6 }}>
+      <div style={{ fontSize: 15, fontWeight: 800, color: "#0B1435", letterSpacing: "-0.02em", marginBottom: 4, display: "flex", alignItems: "center", gap: 6 }}>
         <Code size={12} /> Documentation API
       </div>
       <p style={{ fontSize: 13, color: "#5B6487", marginBottom: 14, lineHeight: 1.55 }}>
@@ -397,12 +376,12 @@ function DocSection({ baseUrl }: { baseUrl: string }) {
         </div>
       </div>
 
-      <div style={{ marginTop: 18, padding: 14, background: "rgba(30,158,106,0.04)", border: "1px solid rgba(30,158,106,0.25)", borderRadius: 10, fontSize: 12.5, color: "#0E5C3D" }}>
-        <strong>💡 Idempotence.</strong> Si vous envoyez plusieurs fois le même <code style={{ background: "#0B1435", color: "#B5E6D2", padding: "1px 5px", borderRadius: 3 }}>externalId</code>, Klaris ne crée pas de doublon — le dossier existant est renvoyé avec son lien KYC.
+      <div className="ap-note" style={{ marginTop: 18 }}>
+        <strong>Idempotence.</strong> Si vous envoyez plusieurs fois le même <code style={{ background: "#0B1435", color: "#B5E6D2", padding: "1px 5px", borderRadius: 3 }}>externalId</code>, Klaris ne crée pas de doublon — le dossier existant est renvoyé avec son lien KYC.
       </div>
 
-      <div style={{ marginTop: 14, padding: 14, background: "rgba(47,91,255,0.04)", border: "1px solid rgba(47,91,255,0.20)", borderRadius: 10, fontSize: 12.5, color: "#47507A", lineHeight: 1.55, overflowWrap: "anywhere" }}>
-        <strong style={{ color: "#1F45E0" }}>🔁 Webhooks sortants (Klaris → votre CRM).</strong> Si vous renseignez une <em>URL de callback</em> à la création de la clé, Klaris y enverra automatiquement les événements suivants :
+      <div className="ap-note" style={{ marginTop: 10 }}>
+        <strong>Webhooks sortants (Klaris → votre CRM).</strong> Si vous renseignez une <em>URL de callback</em> à la création de la clé, Klaris y enverra automatiquement les événements suivants :
         <code style={{ background: "#0B1435", color: "#C7D3FF", padding: "1px 5px", borderRadius: 3, margin: "0 3px" }}>dossier.kyc_received</code>,
         <code style={{ background: "#0B1435", color: "#C7D3FF", padding: "1px 5px", borderRadius: 3, margin: "0 3px" }}>dossier.scored</code>,
         <code style={{ background: "#0B1435", color: "#C7D3FF", padding: "1px 5px", borderRadius: 3, margin: "0 3px" }}>dossier.declaration_submitted</code>,

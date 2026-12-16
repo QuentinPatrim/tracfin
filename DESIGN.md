@@ -283,6 +283,17 @@ envoyée (ex. `klaris-app.fr/?v=2`).
   endroit de l'application où les cinq couleurs apparaissent ensemble.
 - Application : aucun dégradé, aucun halo coloré sous les boutons ou les cartes ;
   les ombres restent neutres.
+- **Tous les écrans** (cartographie, intégrations, validations, archives, abonnement)
+  ouvrent par le même en-tête (`components/dashboard/AppPage.tsx` : repère, titre,
+  phrase, actions), sans « Retour au tableau de bord ». L'abonnement s'affiche dans le
+  cadre de l'application. Cartes blanches ; une carte n'est jamais teintée en entier :
+  le niveau se lit sur un repère (barre à gauche, point, petit titre).
+- **Couleurs des niveaux**, partout (app, `NIVEAU_CFG`) : standard #16A06A, renforcée
+  #F2AE0A, examen renforcé #F07A2B, interdiction #E5483D (textes #0F7A4F, #8F5A00,
+  #B4501A, #B3322D). Jamais de marron, jamais d'encre pour l'interdiction. Les boutons
+  d'action restent cobalt, même dans une marche à suivre critique.
+- **Cartographie** : l'étiquette du portefeuille (quatre barres de plus en plus longues,
+  comme sur le site) remplace les cartes de chiffres.
 
 ## Démo d'abord, puis contact
 

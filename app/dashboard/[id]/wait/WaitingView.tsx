@@ -190,7 +190,7 @@ export default function WaitingView({
                 <button
                   onClick={copy}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5 ${
-                    copied ? "bg-emerald-500/20 text-emerald-600" : "bg-violet-500 text-white hover:bg-violet-600"
+                    copied ? "bg-emerald-500/20 text-emerald-600" : "bg-blue-500 text-white hover:bg-violet-600"
                   }`}
                 >
                   {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
@@ -204,7 +204,7 @@ export default function WaitingView({
               <div className="grid grid-cols-3 gap-2">
                 <ShareButton href={mailtoLink} icon={<Mail className="w-4 h-4 text-indigo-500" />} label="Email" />
                 <ShareButton href={whatsappLink} target="_blank" icon={<MessageCircle className="w-4 h-4 text-emerald-600" />} label="WhatsApp" />
-                <ShareButton onClick={copyMessage} icon={<Copy className="w-4 h-4 text-violet-500" />} label="Message" />
+                <ShareButton onClick={copyMessage} icon={<Copy className="w-4 h-4 text-blue-500" />} label="Message" />
               </div>
             </div>
           </div>

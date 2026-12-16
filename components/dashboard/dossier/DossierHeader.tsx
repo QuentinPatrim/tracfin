@@ -14,7 +14,7 @@ const LEVEL: Record<Niveau, { label: string; fg: string; bg: string; dot: string
   vigilance_standard: { label: "Vigilance standard", fg: "#0F7A4F", bg: "#E6F6EF", dot: "#16A06A" },
   vigilance_renforcee: { label: "Vigilance renforcée", fg: "#8F5A00", bg: "#FFF3D6", dot: "#E3A008" },
   examen_renforce: { label: "Examen renforcé", fg: "#B3361C", bg: "#FFE9E2", dot: "#E5502F" },
-  interdiction: { label: "Interdiction", fg: "#fff", bg: "#C5302C", dot: "#fff" },
+  interdiction: { label: "Interdiction", fg: "#fff", bg: "#E5483D", dot: "#fff" },
 };
 
 export const K = { identifier: "#2F5BFF", evaluer: "#5468FF", conserver: "#9A6BEB", declarer: "#EC6A93", justifier: "#FF6A4D" };
@@ -50,7 +50,7 @@ export default function DossierHeader({ id, name, morale, vendeur, niveau, recei
   return (
     <header>
       <Link href={archived ? "/dashboard/archives" : "/dashboard"} className="kd-back">
-        <ArrowLeft width={15} height={15} /> {archived ? "Archives" : "Dossiers"}
+        <ArrowLeft width={15} height={15} /> {archived ? "Archives" : "Vos ventes"}
       </Link>
 
       <div className="kd-head">

@@ -41,7 +41,7 @@ export default function DossierProgress({ id, name, partie, niveau, receivedLabe
   const notes = ["", receivedLabel ?? "", niveau ? "Niveau calculé" : "", a.stage === "fait" ? "Terminé" : ""];
 
   return (
-    <section className="kd-prog" data-stage={a.stage} aria-label="Où en est ce dossier">
+    <section className="kd-prog" data-stage={a.stage} data-crit={niveau === "examen_renforce" || niveau === "interdiction" ? "" : undefined} aria-label="Où en est ce dossier">
       <ol className="kd-fil">
         {STAGE_STEPS.map((s, i) => {
           const state = i < a.step ? "done" : i === a.step ? "now" : "todo";

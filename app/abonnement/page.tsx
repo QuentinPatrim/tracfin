@@ -13,8 +13,7 @@ import { ArrowLeft, CreditCard, Receipt, Sparkles, Calendar, Lock, AlertTriangle
 import { getSubscriptionStatus, PLAN_LABELS, STATE_LABELS } from "@/lib/subscription";
 import { getScope } from "@/lib/scope";
 import AbonnementActions from "./AbonnementActions";
-import DashboardFooter from "@/components/dashboard/DashboardFooter";
-import KlarisLogo from "@/components/ui/KlarisLogo";
+import { PageHead } from "@/components/dashboard/AppPage";
 
 export const dynamic = "force-dynamic";
 
@@ -52,92 +51,28 @@ export default async function AbonnementPage() {
     ok:     { fg: "#0F7A4F", bg: "rgba(30,158,106,0.08)", border: "rgba(30,158,106,0.30)", dot: "#16A06A" },
     info:   { fg: "#1F45E0", bg: "rgba(47,91,255,0.08)", border: "rgba(47,91,255,0.30)", dot: "#2F5BFF" },
     warn:   { fg: "#8F5A00", bg: "rgba(227,160,8,0.08)", border: "rgba(227,160,8,0.30)", dot: "#D9980A" },
-    danger: { fg: "#A3241F", bg: "rgba(197,48,44,0.08)", border: "rgba(197,48,44,0.30)", dot: "#C23630" },
+    danger: { fg: "#B3322D", bg: "rgba(197,48,44,0.08)", border: "rgba(197,48,44,0.30)", dot: "#B3322D" },
   }[tone];
 
   return (
-    <div
-      className="k-app"
-      style={{
-        background: "#F5F7FF",
-        minHeight: "100vh",
-        fontFamily: "var(--font-sans-face), system-ui, sans-serif",
-        color: "#0B1435",
-      }}
-    >
+    <div className="dashboard-root">
+      <main className="ap" style={{ maxWidth: 900 }}>
+        <PageHead
+          kicker={scope.isOrgContext ? `Organisation · ${orgName ?? scope.orgId}` : "Espace personnel"}
+          title={scope.isOrgContext ? `Abonnement ${orgName ?? "de l'organisation"}` : "Mon abonnement"}
+          lede={scope.isOrgContext
+            ? "Plan Agence partagé par tous les membres. Seul un administrateur peut modifier l'abonnement."
+            : "Votre formule, vos factures, votre moyen de paiement et la résiliation, depuis l'espace sécurisé Stripe."}
+        />
 
-      {/* Header */}
-      <header
-        className="relative z-10"
-        style={{
-          background: "rgba(255,255,255,0.85)",
-          backdropFilter: "blur(18px) saturate(170%)",
-          WebkitBackdropFilter: "blur(18px) saturate(170%)",
-          borderBottom: "1px solid rgba(47,91,255,0.10)",
-        }}
-      >
-        <div className="max-w-3xl mx-auto px-6 py-4 flex items-center justify-between">
-          <Link
-            href="/dashboard"
-            className="inline-flex items-center gap-2 text-sm font-medium"
-            style={{ color: "#5B6487" }}
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Retour au dashboard
-          </Link>
-          <Link href="/" className="inline-flex items-center gap-2">
-            <KlarisLogo size={28} />
-            <span className="text-[14.5px] font-bold tracking-tight">Klaris</span>
-          </Link>
-        </div>
-      </header>
-
-      {/* Contenu */}
-      <main className="relative z-10 max-w-3xl mx-auto px-6 py-10">
-        {/* Eyebrow + titre — adapté au scope courant */}
-        <div className="mb-8">
-          <div
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[12px] font-semibold mb-3"
-            style={{
-              background: scope.isOrgContext ? "rgba(30,158,106,0.08)" : "rgba(47,91,255,0.08)",
-              border: `1px solid ${scope.isOrgContext ? "rgba(30,158,106,0.30)" : "rgba(47,91,255,0.18)"}`,
-              color: scope.isOrgContext ? "#0F7A4F" : "#1F45E0",
-            }}
-          >
-            {scope.isOrgContext ? (
-              <>
-                <Building2 className="w-3 h-3" />
-                <span>Organisation · {orgName ?? scope.orgId}</span>
-              </>
-            ) : (
-              <>
-                <span className="w-1 h-1 rounded-full" style={{ background: "#2F5BFF" }} />
-                <span>Espace personnel</span>
-              </>
-            )}
-          </div>
-          <h1
-            className="text-[34px] font-bold tracking-tight"
-            style={{
-              color: "#0B1435",
-            }}
-          >
-            {scope.isOrgContext ? `Abonnement ${orgName ?? "de l'organisation"}` : "Mon abonnement"}
-          </h1>
-          <p className="text-[14.5px] mt-2 leading-relaxed" style={{ color: "#5B6487" }}>
-            {scope.isOrgContext
-              ? "Plan Agence partagé par tous les membres. Seul un administrateur peut modifier l'abonnement."
-              : "Gérez votre plan, vos factures, votre moyen de paiement et votre résiliation depuis l'espace sécurisé Stripe."}
-          </p>
-        </div>
-
+        <div>
         {/* Carte statut */}
         <div
           className="rounded-2xl p-6 sm:p-7 mb-5 border"
           style={{
             background: toneColors.bg,
             borderColor: toneColors.border,
-            boxShadow: "0 1px 0 rgba(255,255,255,0.85) inset, 0 4px 14px rgba(11,20,53,0.12)",
+            boxShadow: "0 4px 14px rgba(11,20,53,0.12)",
           }}
         >
           <div className="flex items-start gap-4 mb-5">
@@ -145,14 +80,13 @@ export default async function AbonnementPage() {
               className="w-3 h-3 rounded-full mt-1.5 shrink-0"
               style={{
                 background: toneColors.dot,
-                boxShadow: `0 0 0 4px ${toneColors.border}`,
               }}
             />
             <div className="flex-1 min-w-0">
-              <div className="text-[12px] font-semibold mb-1" style={{ color: toneColors.fg, opacity: 0.7 }}>
+              <div className="text-[12px] font-bold mb-1" style={{ color: toneColors.fg }}>
                 Statut
               </div>
-              <div className="text-[24px] font-bold leading-tight" style={{ color: toneColors.fg }}>
+              <div className="text-[26px] font-extrabold tracking-tight leading-tight" style={{ color: "#0B1435" }}>
                 {STATE_LABELS[sub.state]}
               </div>
             </div>
@@ -200,8 +134,7 @@ export default async function AbonnementPage() {
             <div
               className="mt-4 rounded-lg p-3 flex items-start gap-2 text-[12.5px]"
               style={{
-                background: "rgba(227,160,8,0.08)",
-                border: "1px solid rgba(227,160,8,0.30)",
+                background: "#FFF6E0",
                 color: "#7A4C00",
               }}
             >
@@ -226,10 +159,10 @@ export default async function AbonnementPage() {
 
         {/* Section : Comment fonctionne la facturation */}
         <section
-          className="mt-8 rounded-2xl p-5 sm:p-6 border"
+          className="mt-8 rounded-[22px] p-5 sm:p-6"
           style={{
-            background: "rgba(255,255,255,0.65)",
-            borderColor: "rgba(47,91,255,0.15)",
+            background: "#fff",
+            boxShadow: "0 0 0 1px rgba(11,20,53,0.07)",
           }}
         >
           <div className="flex items-center gap-2 mb-4">
@@ -249,11 +182,10 @@ export default async function AbonnementPage() {
 
         {/* Info confidentialité */}
         <div
-          className="mt-6 rounded-lg p-4 flex items-start gap-2.5 text-[12.5px]"
+          className="mt-6 rounded-[18px] p-4 flex items-start gap-2.5 text-[12.5px]"
           style={{
-            background: "rgba(255,255,255,0.6)",
-            border: "1px dashed rgba(47,91,255,0.20)",
-            color: "#47507A",
+            background: "#EEF1F8",
+            color: "#2A3459",
           }}
         >
           <Lock className="w-4 h-4 shrink-0 mt-0.5" style={{ color: "#1F45E0" }} />
@@ -277,9 +209,8 @@ export default async function AbonnementPage() {
             Vos factures sont accessibles dans le portail Stripe ↑
           </button>
         </div>
+        </div>
       </main>
-
-      <DashboardFooter />
     </div>
   );
 }
@@ -292,8 +223,7 @@ function BillingPoint({ title, desc }: { title: string; desc: string }) {
       <div
         className="w-5 h-5 rounded-full grid place-items-center shrink-0 mt-0.5"
         style={{
-          background: "rgba(30,158,106,0.12)",
-          border: "1px solid rgba(30,158,106,0.30)",
+          background: "#EAF7F1",
         }}
       >
         <Check className="w-3 h-3" style={{ color: "#0F7A4F" }} strokeWidth={3} />
@@ -321,8 +251,8 @@ function InfoRow({
     <div
       className="rounded-xl p-3"
       style={{
-        background: accent ? "rgba(227,160,8,0.08)" : "rgba(255,255,255,0.65)",
-        border: `1px solid ${accent ? "rgba(227,160,8,0.30)" : "rgba(11,20,53,0.08)"}`,
+        background: "#F5F7FF",
+        border: 0,
       }}
     >
       <div className="flex items-center gap-1.5 text-[12px] font-semibold mb-1" style={{ color: accent ? "#7A4C00" : "#98A0BD" }}>

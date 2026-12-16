@@ -12,6 +12,7 @@ export type Niveau =
   | "examen_renforce"      // L561-10-2
   | "interdiction";        // L562-4 (gel des avoirs) · L561-8
 
+// Couleurs de l'échelle de vigilance (mêmes que l'étiquette du site et de l'app).
 export const NIVEAU_CFG: Record<Niveau, {
   label: string;
   ref: string;
@@ -24,36 +25,36 @@ export const NIVEAU_CFG: Record<Niveau, {
   vigilance_standard: {
     label: "Vigilance standard",
     ref: "CMF L561-5 à L561-8",
-    color: "#3DBE8B",
-    bg: "rgba(61,190,139,0.08)",
-    border: "rgba(61,190,139,0.3)",
+    color: "#0F7A4F",
+    bg: "#EAF7F1",
+    border: "rgba(22,160,106,0.35)",
     glow: "rgba(61,190,139,0.12)",
     action: "Traiter normalement. Archivage 5 ans (L561-12).",
   },
   vigilance_renforcee: {
     label: "Vigilance renforcée requise",
     ref: "CMF L561-10 et L561-10-1",
-    color: "#F0924D",
-    bg: "rgba(251,146,60,0.08)",
-    border: "rgba(251,146,60,0.3)",
+    color: "#8F5A00",
+    bg: "#FFF6E0",
+    border: "rgba(242,174,10,0.45)",
     glow: "rgba(251,146,60,0.12)",
     action: "Justificatifs additionnels + validation correspondant LCB-FT.",
   },
   examen_renforce: {
     label: "Examen renforcé",
     ref: "CMF L561-10-2",
-    color: "#E8807B",
-    bg: "rgba(232,128,123,0.10)",
-    border: "rgba(232,128,123,0.35)",
+    color: "#B4501A",
+    bg: "#FDEFE6",
+    border: "rgba(240,122,43,0.4)",
     glow: "rgba(232,128,123,0.15)",
     action: "Suspension immédiate de la transaction. Délibération formalisée.",
   },
   interdiction: {
     label: "Interdiction & déclaration",
     ref: "CMF L562-4 (gel des avoirs) · L561-8",
-    color: "#241E4E",
-    bg: "rgba(31,41,55,0.10)",
-    border: "rgba(31,41,55,0.40)",
+    color: "#B3322D",
+    bg: "#FDECEA",
+    border: "rgba(229,72,61,0.4)",
     glow: "rgba(197,48,44,0.20)",
     action: "Refus de relation d'affaires. Déclaration de soupçon à TRACFIN avant l'exécution de l'opération, ou sans délai si elle a déjà été réalisée (L561-16).",
   },

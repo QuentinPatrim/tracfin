@@ -104,7 +104,7 @@ export default function AbonnementActions({
           <div className="flex items-start justify-between gap-3 mb-2">
             <div
               className="w-10 h-10 rounded-lg grid place-items-center shrink-0"
-              style={{ background: "rgba(47,91,255,0.10)" }}
+              style={{ background: "#EEF2FF" }}
             >
               <ArrowRight className="w-5 h-5" style={{ color: "#1F45E0" }} />
             </div>
@@ -139,12 +139,12 @@ export default function AbonnementActions({
             <div className="flex items-start justify-between gap-3 mb-2">
               <div
                 className="w-10 h-10 rounded-lg grid place-items-center shrink-0"
-                style={{ background: "rgba(197,48,44,0.08)" }}
+                style={{ background: "#FDECEA" }}
               >
                 {loading === "cancel" ? (
-                  <Loader2 className="w-5 h-5 animate-spin" style={{ color: "#C23630" }} />
+                  <Loader2 className="w-5 h-5 animate-spin" style={{ color: "#B3322D" }} />
                 ) : (
-                  <XCircle className="w-5 h-5" style={{ color: "#C23630" }} />
+                  <XCircle className="w-5 h-5" style={{ color: "#B3322D" }} />
                 )}
               </div>
             </div>
@@ -166,10 +166,10 @@ export default function AbonnementActions({
             disabled={loading !== null}
             className="rounded-[22px] p-5 text-left transition-all border disabled:opacity-50 disabled:cursor-not-allowed"
             style={{
-              background: "linear-gradient(135deg, #16A06A, #0F7A4F)",
+              background: "#2F5BFF",
               borderColor: "transparent",
               color: "white",
-              boxShadow: "0 1px 0 rgba(255,255,255,0.20) inset, 0 8px 22px rgba(30,158,106,0.30)",
+              boxShadow: "none",
             }}
           >
             <div className="flex items-start justify-between gap-3 mb-2">
@@ -198,14 +198,14 @@ export default function AbonnementActions({
           <div
             className="rounded-xl p-5 border"
             style={{
-              background: "rgba(47,91,255,0.06)",
-              borderColor: "rgba(47,91,255,0.18)",
+              background: "#F5F7FF",
+              borderColor: "transparent",
               color: "#1F45E0",
               opacity: 0.65,
             }}
           >
             <div className="flex items-start justify-between gap-3 mb-2">
-              <div className="w-10 h-10 rounded-lg grid place-items-center shrink-0" style={{ background: "rgba(47,91,255,0.12)" }}>
+              <div className="w-10 h-10 rounded-lg grid place-items-center shrink-0" style={{ background: "#EEF2FF" }}>
                 <Lock className="w-5 h-5" />
               </div>
             </div>
@@ -227,7 +227,7 @@ export default function AbonnementActions({
           disabled={loading !== null}
           className="w-full rounded-[22px] p-4 transition-all border text-left flex items-center gap-3 disabled:opacity-50"
           style={{
-            background: "rgba(255,255,255,0.6)",
+            background: "#fff",
             borderColor: "rgba(11,20,53,0.08)",
             color: "#0B1435",
           }}
@@ -255,8 +255,8 @@ export default function AbonnementActions({
         <div
           className="rounded-lg p-3 text-[12.5px] font-medium border"
           style={{
-            background: "rgba(30,158,106,0.08)",
-            borderColor: "rgba(30,158,106,0.30)",
+            background: "#EAF7F1",
+            borderColor: "transparent",
             color: "#0F7A4F",
           }}
         >
@@ -267,9 +267,9 @@ export default function AbonnementActions({
         <div
           className="rounded-lg p-3 text-[12.5px] font-medium border"
           style={{
-            background: "rgba(197,48,44,0.06)",
-            borderColor: "rgba(197,48,44,0.30)",
-            color: "#A3241F",
+            background: "#FDECEA",
+            borderColor: "transparent",
+            color: "#B3322D",
           }}
         >
           ⚠ {error}

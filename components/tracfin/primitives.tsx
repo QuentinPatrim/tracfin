@@ -4,28 +4,16 @@
 import { OPTIONS } from "@/lib/tracfin";
 
 export const inputStyle =
-  "w-full bg-white border border-slate-200 rounded-xl px-4 py-[11px] text-slate-900 text-sm outline-none placeholder:text-slate-400 transition-all focus:border-violet-500 focus:ring-4 focus:ring-violet-500/15";
+  "w-full bg-white border border-slate-200 rounded-xl px-4 py-[11px] text-slate-900 text-sm outline-none placeholder:text-slate-400 transition-all focus:border-blue-500 focus:ring-4 focus:ring-blue-500/15";
 
 export function Sect({ title, sub, children }: { title: string; sub?: string; children: React.ReactNode }) {
   return (
-    <div
-      className="relative rounded-2xl mb-6 overflow-hidden"
-      style={{
-        background: "white",
-        border: "1px solid rgba(47,91,255,0.10)",
-        boxShadow: "0 1px 0 rgba(255,255,255,0.9) inset, 0 4px 14px rgba(11,20,53,0.12)",
-      }}
-    >
-      <div
-        className="px-6 py-3.5 flex items-center justify-between"
-        style={{
-          background: "linear-gradient(90deg, rgba(47,91,255,0.06) 0%, rgba(47,91,255,0.02) 100%)",
-          borderBottom: "1px solid rgba(47,91,255,0.10)",
-        }}
-      >
+    // Une rubrique du formulaire : un titre et un filet, pas de carte dans la carte.
+    <div className="relative mb-7 pt-5" style={{ borderTop: "1px solid rgba(11,20,53,0.07)" }}>
+      <div className="mb-4 flex items-baseline justify-between gap-3">
         <span
-          className="font-bold text-[11.5px]"
-          style={{ color: "#1F45E0" }}
+          className="font-extrabold text-[14px] tracking-tight"
+          style={{ color: "#0B1435" }}
         >
           {title}
         </span>
@@ -35,7 +23,7 @@ export function Sect({ title, sub, children }: { title: string; sub?: string; ch
           </span>
         )}
       </div>
-      <div className="p-6 flex flex-col gap-5">{children}</div>
+      <div className="flex flex-col gap-5">{children}</div>
     </div>
   );
 }
@@ -74,12 +62,10 @@ export function Toggle({
             onClick={() => onChange(o.value)}
             className="flex-1 py-3 rounded-xl text-sm font-semibold transition-all border"
             style={{
-              background: active
-                ? "linear-gradient(180deg, rgba(47,91,255,0.10), rgba(47,91,255,0.06))"
-                : "white",
-              borderColor: active ? "rgba(47,91,255,0.45)" : "rgba(11,20,53,0.10)",
+              background: active ? "#F5F7FF" : "white",
+              borderColor: active ? "#2F5BFF" : "rgba(11,20,53,0.12)",
               color: active ? "#1F45E0" : "#47507A",
-              boxShadow: active ? "0 4px 14px rgba(47,91,255,0.15)" : "none",
+              boxShadow: active ? "inset 0 0 0 1px #2F5BFF" : "none",
             }}
           >
             {o.label}
@@ -172,10 +158,10 @@ export function BinaryField({
     }
     const isGreen = isPositiveAnswer;
     return {
-      background: isGreen ? "rgba(30,158,106,0.08)" : "rgba(197,48,44,0.08)",
-      border: `1px solid ${isGreen ? "rgba(30,158,106,0.45)" : "rgba(197,48,44,0.45)"}`,
-      color: isGreen ? "#0F7A4F" : "#A3241F",
-      boxShadow: `0 4px 12px ${isGreen ? "rgba(30,158,106,0.18)" : "rgba(197,48,44,0.18)"}`,
+      background: isGreen ? "#EAF7F1" : "#FDECEA",
+      border: `1px solid ${isGreen ? "#16A06A" : "#E5483D"}`,
+      color: isGreen ? "#0F7A4F" : "#B3322D",
+      boxShadow: `inset 0 0 0 1px ${isGreen ? "#16A06A" : "#E5483D"}`,
     };
   };
 

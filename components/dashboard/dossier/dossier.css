@@ -59,16 +59,18 @@
 .kd-fil li small { font-size: 11.5px; font-weight: 600; color: var(--kd-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .kd-fil li[data-state="done"] > span { background: #16A06A; color: #fff; }
 .kd-fil li[data-state="done"] b { color: #2A3459; }
-.kd-fil li[data-state="now"] > span { background: #2F5BFF; color: #fff; box-shadow: 0 0 0 5px rgba(47,91,255,0.14); }
+.kd-fil li[data-state="now"] > span { background: #2F5BFF; color: #fff; }
 .kd-fil li[data-state="now"] b { color: var(--kd-ink); }
-.kd-next { display: flex; align-items: center; gap: 18px; padding: 18px 22px; background: #F5F7FF; border-top: 1px solid var(--kd-line); }
+.kd-next { display: flex; align-items: center; gap: 18px; padding: 18px 22px 18px 26px; border-top: 1px solid var(--kd-line); }
 .kd-next > div { flex: 1; min-width: 0; }
 .kd-next small { display: block; font-size: 12px; font-weight: 750; color: #1F45E0; }
 .kd-next b { display: block; margin-top: 3px; font-size: 19px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; }
 .kd-next p { margin: 4px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--kd-mute); }
-.kd-prog[data-stage="suite"] .kd-next { background: #FFF8E6; }
+/* Prochaine étape : fond blanc, le ton tient dans le repère à gauche et le petit titre. */
+.kd-next { background: #fff; box-shadow: inset 5px 0 0 #2F5BFF; }
+.kd-prog[data-stage="suite"] .kd-next { box-shadow: inset 5px 0 0 #F2AE0A; }
 .kd-prog[data-stage="suite"] .kd-next small { color: #8F5A00; }
-.kd-prog[data-stage="fait"] .kd-next { background: #EAF7F1; }
+.kd-prog[data-stage="fait"] .kd-next { box-shadow: inset 5px 0 0 #16A06A; }
 .kd-prog[data-stage="fait"] .kd-next small { color: #0F7A4F; }
 .kd-level--todo { --lv-fg: #1F45E0; --lv-bg: #EAEFFF; --lv-dot: #2F5BFF; }
 
@@ -182,3 +184,7 @@
 @media (prefers-reduced-motion: reduce) {
   .kd-btn, .kd-back, .kd-file svg, .kd-step-bar span { transition: none; }
 }
+
+/* Dossier critique (examen renforcé, interdiction) : le repère passe au rouge. */
+.kd-prog[data-crit] .kd-next { box-shadow: inset 5px 0 0 #E5483D; }
+.kd-prog[data-crit] .kd-next small { color: #B3322D; }

@@ -5,6 +5,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, UserCheck, ShieldCheck, Clock, Users, Loader2, Check, X } from "lucide-react";
+import { PageHead } from "@/components/dashboard/AppPage";
 
 interface PendingValidation {
   id: string;
@@ -57,23 +58,15 @@ export default function ValidationsClient({ isOrgContext }: { isOrgContext: bool
   }, [isOrgContext, load]);
 
   return (
-    <div style={{ padding: "24px 28px 80px" }}>
-      <Link href="/dashboard" style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "#5B6487", fontSize: 13, textDecoration: "none", marginBottom: 10 }}>
-        <ArrowLeft size={14} /> Retour au dashboard
-      </Link>
-
-      <div style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "3px 9px", borderRadius: 6, background: "rgba(47,91,255,0.08)", border: "1px solid rgba(47,91,255,0.18)", color: "#1F45E0", fontSize: 10.5, fontWeight: 700, marginBottom: 10 }}>
-        <UserCheck size={11} /> Correspondant LCB-FT · L.561-32
-      </div>
-      <h1 style={{ fontSize: 30, fontWeight: 700, letterSpacing: "-0.02em", margin: 0, color: "#0B1435", }}>
-        Validations à quatre yeux
-      </h1>
-      <p style={{ color: "#5B6487", fontSize: 13.5, marginTop: 6, lineHeight: 1.5, maxWidth: 720 }}>
-        Les dossiers en examen renforcé ou interdiction sont soumis à la validation d&apos;un correspondant LCB-FT distinct de l&apos;agent instructeur (principe des quatre yeux, art. L.561-32 du CMF).
-      </p>
+    <div className="ap">
+      <PageHead
+        kicker="Art. L.561-32 du CMF"
+        title="Validations à quatre yeux"
+        lede="Les dossiers en examen renforcé ou en interdiction sont validés par un correspondant LCB-FT distinct de l'agent qui les a instruits."
+      />
 
       {!isOrgContext && (
-        <div style={{ marginTop: 24, padding: 24, background: "rgba(47,91,255,0.04)", border: "1px dashed rgba(47,91,255,0.30)", borderRadius: 12, fontSize: 13.5, color: "#47507A", lineHeight: 1.6 }}>
+        <div className="ap-note">
           La validation à quatre yeux est une fonctionnalité <strong>organisation</strong> (plan Agence). En compte personnel, vous êtes votre propre correspondant LCB-FT — accepté pour les structures individuelles. Pour activer le workflow de validation, créez une organisation depuis le sélecteur en haut à droite.
         </div>
       )}
@@ -85,19 +78,19 @@ export default function ValidationsClient({ isOrgContext }: { isOrgContext: bool
       {isOrgContext && !loading && (
         <>
           {/* File d'attente */}
-          <section style={{ marginTop: 28 }}>
-            <div style={{ fontSize: 11, fontWeight: 700, color: "#1F45E0", marginBottom: 12, display: "flex", alignItems: "center", gap: 6 }}>
+          <section>
+            <div style={{ fontSize: 15, fontWeight: 800, color: "#0B1435", letterSpacing: "-0.02em", marginBottom: 12, display: "flex", alignItems: "center", gap: 6 }}>
               <Clock size={12} /> En attente de validation ({pending.length})
             </div>
 
             {pending.length === 0 ? (
-              <div style={{ padding: 24, background: "rgba(30,158,106,0.04)", border: "1px dashed rgba(30,158,106,0.30)", borderRadius: 12, textAlign: "center", fontSize: 13.5, color: "#0F7A4F" }}>
+              <div style={{ padding: 24, background: "#F5F7FF", border: 0, borderRadius: 18, textAlign: "center", fontSize: 13.5, color: "#0F7A4F" }}>
                 ✓ Aucun dossier en attente de validation.
               </div>
             ) : (
-              <div style={{ background: "white", border: "1px solid rgba(11,20,53,0.08)", borderRadius: 12, overflow: "hidden" }}>
+              <div style={{ background: "white", boxShadow: "0 0 0 1px rgba(11,20,53,0.07)", borderRadius: 20, overflow: "hidden" }}>
                 <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
-                  <thead style={{ background: "rgba(11,20,53,0.03)" }}>
+                  <thead style={{ background: "#F5F7FF" }}>
                     <tr>
                       <Th>Client</Th><Th>Niveau</Th><Th>Demandé par</Th><Th>Le</Th><Th style={{ width: 90 }} />
                     </tr>
@@ -134,7 +127,7 @@ export default function ValidationsClient({ isOrgContext }: { isOrgContext: bool
 
           {/* Gestion des correspondants */}
           <section style={{ marginTop: 32 }}>
-            <div style={{ fontSize: 11, fontWeight: 700, color: "#1F45E0", marginBottom: 12, display: "flex", alignItems: "center", gap: 6 }}>
+            <div style={{ fontSize: 15, fontWeight: 800, color: "#0B1435", letterSpacing: "-0.02em", marginBottom: 12, display: "flex", alignItems: "center", gap: 6 }}>
               <Users size={12} /> Correspondants LCB-FT désignés
             </div>
             {!canManage && (
@@ -142,9 +135,9 @@ export default function ValidationsClient({ isOrgContext }: { isOrgContext: bool
                 Seul un administrateur de l&apos;organisation peut modifier les désignations.
               </div>
             )}
-            <div style={{ background: "white", border: "1px solid rgba(11,20,53,0.08)", borderRadius: 12, overflow: "hidden" }}>
+            <div style={{ background: "white", boxShadow: "0 0 0 1px rgba(11,20,53,0.07)", borderRadius: 20, overflow: "hidden" }}>
               <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
-                <thead style={{ background: "rgba(11,20,53,0.03)" }}>
+                <thead style={{ background: "#F5F7FF" }}>
                   <tr><Th>Membre</Th><Th>Rôle</Th><Th>Correspondant LCB-FT</Th></tr>
                 </thead>
                 <tbody>
@@ -220,8 +213,8 @@ function MemberRow({ member, canManage, onChanged }: { member: Member; canManage
 
 function NiveauBadge({ n }: { n: string | null }) {
   const cfg = {
-    examen_renforce: { color: "#A3241F", bg: "rgba(197,48,44,0.10)", label: "Examen renforcé" },
-    interdiction: { color: "white", bg: "#0B1435", label: "Interdiction" },
+    examen_renforce: { color: "#B3322D", bg: "rgba(197,48,44,0.10)", label: "Examen renforcé" },
+    interdiction: { color: "white", bg: "#E5483D", label: "Interdiction" },
   }[n ?? ""] ?? { color: "#5B6487", bg: "rgba(151,146,180,0.12)", label: n ?? "—" };
   return <span style={{ fontSize: 11, fontWeight: 600, padding: "3px 8px", borderRadius: 999, background: cfg.bg, color: cfg.color, whiteSpace: "nowrap" }}>{cfg.label}</span>;
 }

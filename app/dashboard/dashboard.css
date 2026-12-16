@@ -556,3 +556,53 @@ button.k-side-link { width: 100%; border: 0; background: none; font: inherit; te
 .list-h > .seg::-webkit-scrollbar { display: none; }
 .list-h > .seg .seg-btn { flex: none; }
 .list-h > a { flex: none; }
+
+/* ═══════════ Écrans de l'application (components/dashboard/AppPage.tsx) ═══════════
+   Même grammaire partout : en-tête (repère, titre, phrase, actions), cartes blanches,
+   notes sur fond brume. Aucun aplat teinté pour une carte entière : la couleur reste
+   aux repères (barres, points, petits titres). */
+.ap { padding: 30px 36px 80px; display: flex; flex-direction: column; gap: 26px; max-width: 1480px; width: 100%; }
+.ap-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.ap-head-txt { min-width: 0; max-width: 760px; }
+.ap-kicker { margin: 0 0 8px; font-size: 12.5px; font-weight: 750; color: var(--k-muted); }
+.ap-lede { margin: 10px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--k-muted); }
+.ap-lede strong, .ap-lede b { color: var(--k-fg-2); }
+.ap-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ap-sec-h { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.ap-sec-h h2 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.02em; color: var(--k-fg); }
+.ap-sec-h p { margin: 3px 0 0; font-size: 13px; color: var(--k-muted); }
+.ap-card { background: #fff; border-radius: 22px; box-shadow: var(--k-shadow-glass); padding: 18px 20px; }
+.ap-note { padding: 14px 16px; border-radius: 18px; background: #EAEEF9; font-size: 13px; line-height: 1.55; color: var(--k-fg-2); }
+.ap-note strong:first-child { color: var(--k-fg); }
+.ap-empty { padding: 22px; border-radius: 20px; border: 1.5px dashed var(--k-line-2); text-align: center; font-size: 13.5px; color: var(--k-muted); }
+
+/* Étiquette du portefeuille */
+.ap-etq { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 22px; align-items: center; padding: 22px 24px; }
+.ap-etq-h b { display: block; font-size: 56px; font-weight: 800; letter-spacing: -0.06em; line-height: 0.95; color: var(--k-fg); }
+.ap-etq-h span { display: block; margin-top: 6px; font-size: 13px; color: var(--k-muted); }
+.ap-etq ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.ap-etq li { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.ap-etq-bar { display: inline-flex; align-items: center; gap: 9px; height: 34px; padding: 0 14px 0 6px; border-radius: 999px; color: #fff; font-size: 13px; font-weight: 750; white-space: nowrap; overflow: hidden; min-width: 0; }
+.ap-etq-bar i { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 999px; background: rgba(255,255,255,0.25); font-style: normal; font-size: 12px; }
+.ap-etq li:nth-child(2) .ap-etq-bar { color: #4A3300; }
+.ap-etq li:nth-child(2) .ap-etq-bar i { background: rgba(74,51,0,0.12); }
+.ap-etq li[data-zero] .ap-etq-bar { opacity: 0.35; }
+.ap-etq-n { display: flex; align-items: baseline; gap: 8px; flex: none; }
+.ap-etq-n b { font-size: 22px; font-weight: 800; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.ap-etq-n small { width: 44px; text-align: right; font-size: 12px; color: var(--k-muted); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 900px) {
+  .ap { padding: 22px 16px 60px; gap: 22px; }
+  .ap-etq { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 18px; }
+  .ap-etq-h b { font-size: 44px; }
+  .ap-actions { width: 100%; }
+}
+@media (max-width: 640px) {
+  .ap { padding: 18px 10px 60px; }
+  .ap-etq-bar { font-size: 12px; height: 30px; }
+  .ap-etq li:nth-child(1) .ap-etq-bar { width: 62% !important; }
+  .ap-etq li:nth-child(2) .ap-etq-bar { width: 70% !important; }
+  .ap-etq li:nth-child(3) .ap-etq-bar { width: 76% !important; }
+  .ap-etq li:nth-child(4) .ap-etq-bar { width: 82% !important; }
+  .ap-etq-n small { display: none; }
+}

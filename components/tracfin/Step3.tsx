@@ -13,17 +13,17 @@ interface Props {
 
 // ─── Palette light contrastée pour Step3 (lisible sur fond blanc) ──
 const RISK_LIGHT: Record<Risk, { color: string; bg: string; border: string; label: string }> = {
-  green:  { color: "#0F7A4F", bg: "rgba(30,158,106,0.10)", border: "rgba(30,158,106,0.35)", label: "Sans alerte" },
-  orange: { color: "#8F5A00", bg: "rgba(227,160,8,0.10)", border: "rgba(227,160,8,0.35)", label: "Vigilance" },
-  red:    { color: "#A3241F", bg: "rgba(197,48,44,0.10)", border: "rgba(197,48,44,0.35)", label: "Critique" },
+  green:  { color: "#0F7A4F", bg: "#fff", border: "rgba(11,20,53,0.08)", label: "Sans alerte" },
+  orange: { color: "#8F5A00", bg: "#fff", border: "rgba(242,174,10,0.55)", label: "Vigilance" },
+  red:    { color: "#B3322D", bg: "#fff", border: "rgba(229,72,61,0.55)", label: "Critique" },
 };
 
 interface StatusLight { color: string; bg: string; border: string; title: string; sub: string; }
 const STATUS_LIGHT: Record<StatutKey, StatusLight> = {
-  valid:    { color: "#0F7A4F", bg: "rgba(30,158,106,0.08)", border: "rgba(30,158,106,0.30)", title: "Vigilance standard", sub: "Traiter normalement. Archivage 5 ans (L561-12)." },
-  vigilance:{ color: "#8F5A00", bg: "rgba(227,160,8,0.08)", border: "rgba(227,160,8,0.30)", title: "Vigilance renforcée requise", sub: "Justificatifs additionnels + validation correspondant LCB-FT." },
-  stop:     { color: "#8F5A00", bg: "rgba(227,160,8,0.08)", border: "rgba(227,160,8,0.30)", title: "Vigilance renforcée requise", sub: "Justificatifs additionnels + validation correspondant LCB-FT." },
-  critical: { color: "#A3241F", bg: "rgba(197,48,44,0.08)", border: "rgba(197,48,44,0.30)", title: "Examen renforcé", sub: "Suspension immédiate de la transaction. Délibération formalisée." },
+  valid:    { color: "#0F7A4F", bg: "#EAF7F1", border: "#16A06A", title: "Vigilance standard", sub: "Traiter normalement. Archivage 5 ans (L561-12)." },
+  vigilance:{ color: "#8F5A00", bg: "#FFF6E0", border: "#F2AE0A", title: "Vigilance renforcée requise", sub: "Justificatifs additionnels + validation correspondant LCB-FT." },
+  stop:     { color: "#8F5A00", bg: "#FFF6E0", border: "#F2AE0A", title: "Vigilance renforcée requise", sub: "Justificatifs additionnels + validation correspondant LCB-FT." },
+  critical: { color: "#B3322D", bg: "#FDECEA", border: "#E5483D", title: "Examen renforcé", sub: "Suspension immédiate de la transaction. Délibération formalisée." },
 };
 
 export default function Step3({ form, set, score }: Props) {
@@ -36,16 +36,16 @@ export default function Step3({ form, set, score }: Props) {
     <>
       {/* Verdict principal */}
       <div
-        className="relative rounded-2xl p-8 mb-6 overflow-hidden border"
-        style={{ background: cfg.bg, borderColor: cfg.border, boxShadow: `0 1px 0 rgba(255,255,255,0.8) inset, 0 8px 24px rgba(11,20,53,0.06)` }}
+        className="relative rounded-[22px] p-7 mb-7 overflow-hidden"
+        style={{ background: "#fff", boxShadow: `0 0 0 1px rgba(11,20,53,0.08), inset 6px 0 0 ${cfg.border}` }}
       >
         <div className="text-[11.5px] mb-2 font-bold" style={{ color: cfg.color }}>
           Niveau de vigilance
         </div>
-        <div className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: cfg.color }}>
+        <div className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: "#0B1435" }}>
           {cfg.title}
         </div>
-        <div className="text-sm max-w-lg" style={{ color: cfg.color, opacity: 0.85 }}>{cfg.sub}</div>
+        <div className="text-sm max-w-lg" style={{ color: "#5B6487" }}>{cfg.sub}</div>
       </div>
 
       {/* Détail des risques */}
@@ -60,7 +60,7 @@ export default function Step3({ form, set, score }: Props) {
                 className="flex items-center justify-between gap-3 px-4 py-3 rounded-xl border"
                 style={{ background: rcfg.bg, borderColor: rcfg.border }}
               >
-                <span className="text-xs font-medium" style={{ color: rcfg.color }}>{RISK_LABELS[key]}</span>
+                <span className="text-xs font-medium" style={{ color: "#2A3459" }}>{RISK_LABELS[key]}</span>
                 <span className="text-[11.5px] font-bold" style={{ color: rcfg.color }}>
                   {rcfg.label}
                 </span>

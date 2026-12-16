@@ -8,7 +8,7 @@ import Link from "next/link";
 import { ArrowLeft, Send, Copy, Check, Mail, MessageCircle, Home, KeyRound } from "lucide-react";
 
 const inputStyle =
-  "w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-slate-900 text-sm outline-none placeholder:text-slate-400 transition-all focus:border-violet-500 focus:ring-4 focus:ring-violet-500/15";
+  "w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-slate-900 text-sm outline-none placeholder:text-slate-400 transition-all focus:border-blue-500 focus:ring-4 focus:ring-blue-500/15";
 
 type Partie = "vendeur" | "acquereur";
 
@@ -70,9 +70,7 @@ export default function NewDossierForm() {
   /* ─── Écran "dossier créé" ─── */
   if (created) {
     return (
-      <div className="min-h-screen flex flex-col" style={{ background: "#F5F7FF", fontFamily: "var(--font-sans-face), system-ui, sans-serif", color: "#0B1435" }}>
-        <BackgroundHalos />
-        <Header />
+      <div className="min-h-screen flex flex-col" style={{ background: "transparent", fontFamily: "var(--font-sans-face), system-ui, sans-serif", color: "#0B1435" }}>
 
         <main className="relative z-10 flex-1 flex items-center justify-center p-6">
           <div className="w-full max-w-lg text-center">
@@ -180,9 +178,7 @@ export default function NewDossierForm() {
 
   /* ─── Écran "créer un dossier" ─── */
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: "#F5F7FF", fontFamily: "var(--font-sans-face), system-ui, sans-serif", color: "#0B1435" }}>
-      <BackgroundHalos />
-      <Header />
+    <div className="min-h-screen flex flex-col" style={{ background: "transparent", fontFamily: "var(--font-sans-face), system-ui, sans-serif", color: "#0B1435" }}>
 
       <main className="relative z-10 flex-1 flex items-center justify-center p-6">
         <div className="w-full max-w-lg">
@@ -203,10 +199,10 @@ export default function NewDossierForm() {
                 color: "#0B1435",
               }}
             >
-              Créer un dossier
+              Nouvelle fiche client
             </h1>
             <p className="text-slate-600 leading-relaxed text-sm">
-              Renseignez quelques informations sur votre client. Un lien sécurisé sera généré pour qu&apos;il complète sa fiche KYC.
+              Une fiche seule, hors vente. Pour une vente, <Link href="/dashboard/ventes/nouvelle" className="font-semibold" style={{ color: "#1F45E0" }}>ouvrez plutôt une vente</Link> : vendeur et acquéreur y sont réunis.
             </p>
           </div>
 
@@ -350,36 +346,6 @@ export default function NewDossierForm() {
 }
 
 /* ─── Sous-composants ─── */
-
-function Header() {
-  return (
-    <header
-      className="relative z-10"
-      style={{ borderBottom: "1px solid rgba(11,20,53,0.08)" }}
-    >
-      <div className="max-w-3xl mx-auto px-6 py-4 flex items-center justify-between">
-        <Link
-          href="/dashboard"
-          className="flex items-center gap-2 transition text-sm font-medium"
-          style={{ color: "#5B6487" }}
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Retour au dashboard
-        </Link>
-        <div className="text-[11.5px]" style={{ color: "#98A0BD" }}>
-          Nouveau dossier
-        </div>
-      </div>
-    </header>
-  );
-}
-
-function BackgroundHalos() {
-  return (
-    <>
-    </>
-  );
-}
 
 function PartieButton({
   active, onClick, icon: Icon, label, sub,

@@ -97,31 +97,29 @@ export default function DeclarationSection({ dossierId, niveau, isArchived }: Pr
   return (
     <section
       style={{
-        marginTop: 24,
-        padding: 18,
-        background: niveau === "interdiction" ? "rgba(197,48,44,0.04)" : "rgba(227,160,8,0.04)",
-        border: `2px solid ${niveau === "interdiction" ? "rgba(197,48,44,0.30)" : "rgba(227,160,8,0.30)"}`,
-        borderRadius: 12,
+        padding: 22,
+        background: "#fff",
+        borderRadius: 24,
+        boxShadow: `0 0 0 1px rgba(11,20,53,0.07), inset 5px 0 0 ${niveau === "interdiction" ? "#E5483D" : "#F07A2B"}`,
       }}
     >
       <div style={{ display: "flex", alignItems: "flex-start", gap: 14, marginBottom: 14 }}>
         <div
           style={{
-            width: 40, height: 40, borderRadius: 10,
-            background: niveau === "interdiction" ? "rgba(197,48,44,0.10)" : "rgba(227,160,8,0.10)",
+            width: 44, height: 44, borderRadius: 14,
+            background: niveau === "interdiction" ? "#FDECEA" : "#FDEFE6",
             display: "grid", placeItems: "center",
-            color: niveau === "interdiction" ? "#A3241F" : "#8F5A00",
-            border: `1px solid ${niveau === "interdiction" ? "rgba(197,48,44,0.25)" : "rgba(227,160,8,0.25)"}`,
+            color: niveau === "interdiction" ? "#B3322D" : "#B4501A",
             flexShrink: 0,
           }}
         >
           <FileWarning size={20} />
         </div>
         <div style={{ flex: 1 }}>
-          <div style={{ fontSize: 10.5, fontWeight: 700, color: niveau === "interdiction" ? "#A3241F" : "#8F5A00", marginBottom: 4 }}>
+          <div style={{ fontSize: 12, fontWeight: 750, color: niveau === "interdiction" ? "#B3322D" : "#B4501A", marginBottom: 4 }}>
             Déclaration de soupçon · L.561-15 CMF
           </div>
-          <h2 style={{ fontSize: 18, fontWeight: 700, margin: 0, color: "#0B1435" }}>
+          <h2 style={{ fontSize: 19, fontWeight: 800, letterSpacing: "-0.03em", margin: 0, color: "#0B1435" }}>
             {niveau === "interdiction"
               ? "Une déclaration TRACFIN est obligatoire pour ce dossier"
               : "Le niveau de vigilance recommande une déclaration TRACFIN"}
@@ -141,7 +139,7 @@ export default function DeclarationSection({ dossierId, niveau, isArchived }: Pr
       )}
 
       {error && (
-        <div style={{ padding: 10, background: "rgba(197,48,44,0.10)", border: "1px solid rgba(197,48,44,0.30)", borderRadius: 8, color: "#A3241F", fontSize: 12.5 }}>
+        <div style={{ padding: 10, background: "rgba(197,48,44,0.10)", border: "1px solid rgba(197,48,44,0.30)", borderRadius: 8, color: "#B3322D", fontSize: 12.5 }}>
           ⚠️ {error}
         </div>
       )}
@@ -156,16 +154,16 @@ export default function DeclarationSection({ dossierId, niveau, isArchived }: Pr
             alignItems: "center",
             gap: 8,
             padding: "10px 18px",
-            borderRadius: 10,
+            borderRadius: 999,
             background: creating
-              ? "rgba(197,48,44,0.40)"
+              ? "rgba(179,50,45,0.45)"
               : "#B3322D",
             color: "white",
             fontWeight: 600,
             fontSize: 13,
             border: 0,
             cursor: creating ? "wait" : "pointer",
-            boxShadow: "0 4px 14px rgba(197,48,44,0.30)",
+            boxShadow: "none",
           }}
         >
           {creating ? <Loader2 size={14} className="animate-spin" /> : <FileWarning size={14} />}
@@ -325,7 +323,7 @@ function DeclarationCard({
       </div>
 
       {localError && (
-        <div style={{ padding: 8, background: "rgba(197,48,44,0.08)", border: "1px solid rgba(197,48,44,0.25)", borderRadius: 6, color: "#A3241F", fontSize: 12, marginBottom: 10 }}>
+        <div style={{ padding: 8, background: "#FDECEA", border: 0, borderRadius: 6, color: "#B3322D", fontSize: 12, marginBottom: 10 }}>
           ⚠️ {localError}
         </div>
       )}

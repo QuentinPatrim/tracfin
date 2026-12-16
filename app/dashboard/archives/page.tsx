@@ -9,6 +9,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { sql } from "@/lib/db";
 import { Archive, ArrowLeft, ArrowRight, FileCheck } from "lucide-react";
+import { PageHead } from "@/components/dashboard/AppPage";
 import { getScope } from "@/lib/scope";
 import { V1_TO_NIVEAU, type Niveau, NIVEAU_CFG } from "@/lib/tracfin";
 import "../dashboard.css";
@@ -63,63 +64,28 @@ export default async function ArchivesPage() {
     <div className="dashboard-root">
       <div className="app">
         <main className="main">
-          <div style={{ padding: "24px 28px 80px" }}>
-            <Link
-              href="/dashboard"
-              style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "#5B6487", fontSize: 13, textDecoration: "none", marginBottom: 10 }}
-            >
-              <ArrowLeft size={14} /> Retour au dashboard
-            </Link>
-
-            <div
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 6,
-                padding: "3px 9px",
-                borderRadius: 6,
-                background: "rgba(47,91,255,0.08)",
-                border: "1px solid rgba(47,91,255,0.18)",
-                color: "#1F45E0",
-                fontSize: 10.5,
-                fontWeight: 700,
-                marginBottom: 10,
-              }}
-            >
-              <Archive size={11} /> Archives · conservation 5 ans
-            </div>
-
-            <h1
-              style={{
-                fontSize: 30,
-                fontWeight: 700,
-                letterSpacing: "-0.02em",
-                margin: 0,
-                color: "#0B1435",
-              }}
-            >
-              Dossiers archivés
-            </h1>
-            <p style={{ color: "#5B6487", fontSize: 13.5, marginTop: 6, lineHeight: 1.5, maxWidth: 720 }}>
-              {rows.length === 0 ? (
+          <div className="ap">
+            <PageHead
+              kicker="Art. L.561-12 du CMF"
+              title="Dossiers archivés"
+              lede={<>{rows.length === 0 ? (
                 <>Aucun dossier archivé. Les dossiers que vous archiverez apparaîtront ici en lecture seule, conservés <strong>5 ans</strong> conformément à l&apos;art. <strong>L.561-12 du CMF</strong>.</>
               ) : (
                 <>{rows.length} dossier{rows.length > 1 ? "s" : ""} archivé{rows.length > 1 ? "s" : ""}. Lecture seule — les pièces, attestations et journal d&apos;audit sont conservés <strong>5 ans</strong> à compter de l&apos;archivage et restent consultables en cas de contrôle DGCCRF.</>
-              )}
-            </p>
+              )}</>}
+            />
 
             {rows.length > 0 && (
               <div
                 style={{
-                  marginTop: 24,
-                  border: "1px solid rgba(11,20,53,0.08)",
-                  borderRadius: 12,
+                  boxShadow: "0 0 0 1px rgba(11,20,53,0.07)",
+                  borderRadius: 20,
                   overflowX: "auto",
                   background: "white",
                 }}
               >
                 <table style={{ width: "100%", minWidth: 620, borderCollapse: "collapse", fontSize: 13 }}>
-                  <thead style={{ background: "rgba(11,20,53,0.03)" }}>
+                  <thead style={{ background: "#F5F7FF" }}>
                     <tr>
                       <th style={th}>Client</th>
                       <th style={th}>Type</th>
@@ -177,19 +143,8 @@ export default async function ArchivesPage() {
               </div>
             )}
 
-            <div
-              style={{
-                marginTop: 24,
-                padding: 14,
-                background: "rgba(47,91,255,0.04)",
-                border: "1px dashed rgba(47,91,255,0.20)",
-                borderRadius: 10,
-                fontSize: 12,
-                color: "#47507A",
-                lineHeight: 1.55,
-              }}
-            >
-              <strong style={{ color: "#1F45E0" }}>Ce que dit la loi.</strong>{" "}
+            <div className="ap-note">
+              <strong>Ce que dit la loi.</strong>{" "}
               L&apos;art. <strong>L.561-12 du CMF</strong> impose la conservation des pièces et données du KYC pendant <strong>5 ans</strong> à compter de la fin de la relation d&apos;affaires. Klaris bloque toute modification et conserve l&apos;intégralité du dossier (pièces, attestations, journal d&apos;audit) jusqu&apos;à expiration du délai légal. Aucune action n&apos;est requise de votre côté.
             </div>
           </div>

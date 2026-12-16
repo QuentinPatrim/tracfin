@@ -104,8 +104,8 @@ export default function ValidationSection({ dossierId, niveau, isArchived }: Pro
   const canRequest = !isArchived && (!latest || isRejected);
 
   const tone = isApproved ? "green" : isRejected ? "red" : "violet";
-  const bg = isApproved ? "rgba(30,158,106,0.04)" : isRejected ? "rgba(197,48,44,0.04)" : "rgba(47,91,255,0.04)";
-  const border = isApproved ? "rgba(30,158,106,0.30)" : isRejected ? "rgba(197,48,44,0.25)" : "rgba(47,91,255,0.22)";
+  const bg = "#fff";
+  const border = isApproved ? "#16A06A" : isRejected ? "#E5483D" : "#2F5BFF";
 
   return (
     <section style={panelStyle(bg, border)}>
@@ -128,16 +128,16 @@ export default function ValidationSection({ dossierId, niveau, isArchived }: Pro
       />
 
       {error && (
-        <div style={{ marginTop: 10, padding: 8, background: "rgba(197,48,44,0.08)", border: "1px solid rgba(197,48,44,0.25)", borderRadius: 6, color: "#A3241F", fontSize: 12 }}>⚠️ {error}</div>
+        <div style={{ marginTop: 10, padding: 8, background: "#FDECEA", border: 0, borderRadius: 6, color: "#B3322D", fontSize: 12 }}>⚠️ {error}</div>
       )}
 
       {isRejected && latest?.decision_comment && (
-        <div style={{ marginTop: 12, padding: 10, background: "rgba(197,48,44,0.06)", border: "1px solid rgba(197,48,44,0.20)", borderRadius: 8, fontSize: 12.5, color: "#7A1A16" }}>
+        <div style={{ marginTop: 12, padding: 10, background: "#FDECEA", border: 0, borderRadius: 14, fontSize: 12.5, color: "#7A1A16" }}>
           <strong>Motif du refus :</strong> {latest.decision_comment}
         </div>
       )}
       {isApproved && latest?.decision_comment && (
-        <div style={{ marginTop: 12, padding: 10, background: "rgba(30,158,106,0.06)", border: "1px solid rgba(30,158,106,0.20)", borderRadius: 8, fontSize: 12.5, color: "#0E5C3D" }}>
+        <div style={{ marginTop: 12, padding: 10, background: "#EAF7F1", border: 0, borderRadius: 14, fontSize: 12.5, color: "#0E5C3D" }}>
           <strong>Commentaire :</strong> {latest.decision_comment}
         </div>
       )}
@@ -165,7 +165,7 @@ export default function ValidationSection({ dossierId, niveau, isArchived }: Pro
       {/* Décision (correspondant ≠ demandeur) */}
       {canDecideThis && (
         <div style={{ marginTop: 14, padding: 12, background: "white", border: "1px solid rgba(47,91,255,0.20)", borderRadius: 10 }}>
-          <div style={{ fontSize: 11, fontWeight: 700, color: "#1F45E0", marginBottom: 8 }}>
+          <div style={{ fontSize: 15, fontWeight: 800, color: "#0B1435", letterSpacing: "-0.02em", marginBottom: 8 }}>
             Votre décision (correspondant LCB-FT)
           </div>
           <textarea
@@ -193,15 +193,16 @@ export default function ValidationSection({ dossierId, niveau, isArchived }: Pro
 
 /* ─── Primitives ───────────────────────────────────────────────────────── */
 function panelStyle(bg: string, border: string): React.CSSProperties {
-  return { marginTop: 24, padding: 18, background: bg, border: `1px solid ${border}`, borderRadius: 12 };
+  // Carte blanche ; le ton tient dans le repère à gauche (comme le reste de l'app).
+  return { padding: 22, background: bg, borderRadius: 24, boxShadow: `0 0 0 1px rgba(11,20,53,0.07), inset 5px 0 0 ${border}` };
 }
 
 function Header({ icon, tone, eyebrow, title, desc }: {
   icon: React.ReactNode; tone: "violet" | "green" | "red"; eyebrow: string; title: string; desc: string;
 }) {
-  const c = tone === "green" ? { fg: "#0F7A4F", bg: "rgba(30,158,106,0.10)", bd: "rgba(30,158,106,0.25)" }
-    : tone === "red" ? { fg: "#A3241F", bg: "rgba(197,48,44,0.10)", bd: "rgba(197,48,44,0.25)" }
-    : { fg: "#1F45E0", bg: "rgba(47,91,255,0.10)", bd: "rgba(47,91,255,0.25)" };
+  const c = tone === "green" ? { fg: "#0F7A4F", bg: "#EAF7F1", bd: "transparent" }
+    : tone === "red" ? { fg: "#B3322D", bg: "#FDECEA", bd: "transparent" }
+    : { fg: "#1F45E0", bg: "#EEF2FF", bd: "transparent" };
   return (
     <div style={{ display: "flex", alignItems: "flex-start", gap: 14 }}>
       <div style={{ width: 40, height: 40, borderRadius: 10, background: c.bg, display: "grid", placeItems: "center", color: c.fg, border: `1px solid ${c.bd}`, flexShrink: 0 }}>

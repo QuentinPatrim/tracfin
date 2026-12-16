@@ -258,15 +258,18 @@ function buildWizard(
    ════════════════════════════════════════════════════════════════════ */
 
 function tones(tone: Wizard["tone"]) {
+  // Couleurs de l'échelle de vigilance (mêmes que l'étiquette) : le ton marque le
+  // repère, l'icône et le titre court ; les cartes restent blanches et les boutons
+  // d'action restent cobalt (DESIGN.md).
   switch (tone) {
     case "ok":
-      return { fg: "#0F7A4F", bgSoft: "rgba(30,158,106,0.06)", border: "rgba(30,158,106,0.30)", iconBg: "rgba(30,158,106,0.12)", accent: "#16A06A" };
+      return { fg: "#0F7A4F", bgSoft: "#EAF7F1", border: "rgba(22,160,106,0.35)", iconBg: "#EAF7F1", accent: "#16A06A" };
     case "warn":
-      return { fg: "#8F5A00", bgSoft: "rgba(227,160,8,0.06)", border: "rgba(227,160,8,0.30)", iconBg: "rgba(227,160,8,0.12)", accent: "#D9980A" };
+      return { fg: "#8F5A00", bgSoft: "#FFF6E0", border: "rgba(242,174,10,0.45)", iconBg: "#FFF6E0", accent: "#F2AE0A" };
     case "danger":
-      return { fg: "#B3322D", bgSoft: "rgba(197,48,44,0.06)", border: "rgba(197,48,44,0.30)", iconBg: "rgba(197,48,44,0.12)", accent: "#C23630" };
+      return { fg: "#B4501A", bgSoft: "#FDEFE6", border: "rgba(240,122,43,0.4)", iconBg: "#FDEFE6", accent: "#F07A2B" };
     case "crit":
-      return { fg: "#7c2d12", bgSoft: "rgba(124,45,18,0.07)", border: "rgba(124,45,18,0.30)", iconBg: "rgba(124,45,18,0.14)", accent: "#9a3412" };
+      return { fg: "#B3322D", bgSoft: "#FDECEA", border: "rgba(229,72,61,0.4)", iconBg: "#FDECEA", accent: "#E5483D" };
   }
 }
 
@@ -489,16 +492,15 @@ function CompactView({
       href={`/dashboard/${dossierId}`}
       className="block rounded-[22px] p-4 transition-transform hover:-translate-y-0.5"
       style={{
-        background: c.bgSoft,
-        border: `1px solid ${c.border}`,
+        background: "#fff",
+        boxShadow: `0 0 0 1px rgba(11,20,53,0.08), inset 4px 0 0 ${c.accent}`,
         textDecoration: "none",
-        boxShadow: `0 1px 0 rgba(255,255,255,0.8) inset, 0 4px 14px rgba(11,20,53,0.04)`,
       }}
     >
       <div className="flex items-start gap-3">
         <div
           className="w-9 h-9 rounded-lg grid place-items-center shrink-0"
-          style={{ background: c.iconBg, border: `1px solid ${c.border}` }}
+          style={{ background: c.iconBg }}
         >
           {allDone ? (
             <CheckCircle2 width={18} height={18} style={{ color: c.fg }} />
@@ -596,11 +598,10 @@ function FullView({
 
   return (
     <div
-      className="rounded-2xl overflow-hidden"
+      className="rounded-[24px] overflow-hidden"
       style={{
         background: "white",
-        border: `1px solid ${c.border}`,
-        boxShadow: `0 1px 0 rgba(255,255,255,0.9) inset, 0 14px 38px rgba(11,20,53,0.06)`,
+        boxShadow: "0 0 0 1px rgba(11,20,53,0.07), 0 18px 40px -30px rgba(11,20,53,0.35)",
       }}
     >
       {/* Bandeau d'annulation si une transition manuelle a été faite récemment */}
@@ -633,11 +634,11 @@ function FullView({
       )}
 
       {/* Header */}
-      <div className="p-5 sm:p-6" style={{ background: c.bgSoft, borderBottom: `1px solid ${c.border}` }}>
+      <div className="p-5 sm:p-6" style={{ background: "white", borderBottom: "1px solid rgba(11,20,53,0.07)" }}>
         <div className="flex items-start gap-4">
           <div
             className="w-12 h-12 rounded-xl grid place-items-center shrink-0"
-            style={{ background: "white", border: `1px solid ${c.border}` }}
+            style={{ background: c.iconBg }}
           >
             {allDone ? (
               <CheckCircle2 width={24} height={24} style={{ color: c.fg }} />
@@ -646,18 +647,18 @@ function FullView({
             )}
           </div>
           <div className="flex-1 min-w-0">
-            <div className="text-[12px] font-semibold mb-1" style={{ color: c.fg, opacity: 0.7 }}>
+            <div className="text-[12px] font-bold mb-1" style={{ color: c.fg }}>
               Marche à suivre · {clientName}
             </div>
-            <h2 className="text-[20px] sm:text-[22px] font-bold leading-tight" style={{ color: c.fg }}>
+            <h2 className="text-[20px] sm:text-[22px] font-extrabold leading-tight tracking-tight" style={{ color: "#0B1435" }}>
               {allDone ? "Toutes les actions sont terminées" : wizard.headline}
             </h2>
-            <p className="text-[13.5px] mt-1.5 leading-relaxed" style={{ color: c.fg, opacity: 0.85 }}>
+            <p className="text-[13.5px] mt-1.5 leading-relaxed" style={{ color: "#5B6487" }}>
               {allDone
                 ? "Toutes les actions de la marche à suivre sont faites. Klaris conserve les preuves cinq ans."
                 : wizard.intro}
             </p>
-            <div className="mt-3 flex items-center gap-2 text-[11.5px] font-semibold" style={{ color: c.fg, opacity: 0.75 }}>
+            <div className="mt-3 flex items-center gap-2 text-[11.5px] font-semibold" style={{ color: "#98A0BD" }}>
               <span>{wizard.cmfRef}</span>
               <span style={{ opacity: 0.4 }}>·</span>
               <span>{allDone ? `${total} / ${total}` : `Étape ${currentIdx + 1} / ${total}`}</span>
@@ -666,7 +667,7 @@ function FullView({
         </div>
 
         {/* Barre de progression */}
-        <div className="mt-4 h-1.5 rounded-full overflow-hidden" style={{ background: "rgba(0,0,0,0.06)" }}>
+        <div className="mt-4 h-1.5 rounded-full overflow-hidden" style={{ background: "#EEF1F8" }}>
           <div
             className="h-full rounded-full transition-all duration-500"
             style={{
@@ -773,11 +774,10 @@ function StepCard({
   // current
   return (
     <div
-      className="rounded-xl p-5"
+      className="rounded-[18px] p-5"
       style={{
         background: "white",
-        border: `2px solid ${c.accent}`,
-        boxShadow: `0 0 0 4px ${c.bgSoft}, 0 6px 18px rgba(11,20,53,0.06)`,
+        boxShadow: `0 0 0 1.5px ${c.accent}`,
       }}
     >
       <div className="flex items-start gap-3 mb-3">
@@ -788,7 +788,7 @@ function StepCard({
           {index + 1}
         </div>
         <div className="flex-1 min-w-0">
-          <div className="text-[11.5px] font-semibold mb-0.5" style={{ color: c.fg, opacity: 0.7 }}>
+          <div className="text-[11.5px] font-bold mb-0.5" style={{ color: c.fg }}>
             Action en cours · Étape {index + 1} sur {total}
           </div>
           <h3 className="text-[16px] font-bold leading-tight" style={{ color: "#0B1435" }}>
@@ -832,7 +832,7 @@ function StepAction({
         onClick={onDone}
         className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-[13.5px] font-semibold text-white transition-transform hover:-translate-y-0.5"
         style={{
-          background: c.fg,
+          background: "#2F5BFF",
           boxShadow: "none",
         }}
       >
@@ -853,7 +853,7 @@ function StepAction({
           url={a.href}
           filename={a.filename}
           className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-[13.5px] font-semibold text-white transition-transform hover:-translate-y-0.5"
-          style={{ background: c.fg, boxShadow: "none" }}
+          style={{ background: "#2F5BFF", boxShadow: "none" }}
         >
           <Package width={14} height={14} />
           {a.cta}
@@ -878,7 +878,7 @@ function StepAction({
           href={mailto}
           className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-[13.5px] font-semibold text-white transition-transform hover:-translate-y-0.5"
           style={{
-            background: c.fg,
+            background: "#2F5BFF",
             boxShadow: "none",
           }}
         >
@@ -907,7 +907,7 @@ function StepAction({
           rel={a.external ? "noreferrer noopener" : undefined}
           className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-[13.5px] font-semibold text-white transition-transform hover:-translate-y-0.5"
           style={{
-            background: c.fg,
+            background: "#2F5BFF",
             boxShadow: "none",
           }}
         >
@@ -934,7 +934,7 @@ function StepAction({
           onChange={(e) => onNote(e.target.value)}
           placeholder={a.placeholder}
           rows={4}
-          className="w-full px-3 py-2.5 rounded-lg border text-[13px] text-slate-800 leading-relaxed outline-none focus:ring-4 focus:ring-violet-500/15 resize-y"
+          className="w-full px-3 py-2.5 rounded-lg border text-[13px] text-slate-800 leading-relaxed outline-none focus:ring-4 focus:ring-blue-500/15 resize-y"
           style={{ borderColor: "rgba(11,20,53,0.12)", background: "white" }}
         />
         <div className="flex flex-wrap items-center gap-2">
@@ -944,7 +944,7 @@ function StepAction({
             disabled={!noteValue.trim()}
             className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-[13.5px] font-semibold text-white transition-transform hover:-translate-y-0.5 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:translate-y-0"
             style={{
-              background: c.fg,
+              background: "#2F5BFF",
               boxShadow: "none",
             }}
           >
@@ -1017,14 +1017,14 @@ function StepAction({
               disabled={branchState.loading}
               className="text-left inline-flex items-center justify-between gap-2 px-4 py-3 rounded-lg text-[13.5px] font-semibold border transition hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0"
               style={{
-                borderColor: isCrit ? "rgba(11,20,53,0.40)" : isWarn ? "rgba(227,160,8,0.40)" : "rgba(11,20,53,0.12)",
+                borderColor: isCrit ? "#B3322D" : isWarn ? "rgba(227,160,8,0.40)" : "rgba(11,20,53,0.12)",
                 color: isCrit ? "#ffffff" : isWarn ? "#8F5A00" : "#0B1435",
                 background: isCrit
-                  ? "#0B1435"
+                  ? "#B3322D"
                   : isWarn
-                  ? "rgba(227,160,8,0.06)"
+                  ? "#FFF6E0"
                   : "white",
-                boxShadow: isCrit ? "0 0 0 1px rgba(197,48,44,0.30), 0 6px 18px rgba(11,20,53,0.20)" : "none",
+                boxShadow: "none",
               }}
             >
               <span className="flex-1">{opt.label}</span>
@@ -1127,7 +1127,8 @@ function MailStep({
   const [open, setOpen] = useState(false);
   const mail: MailId = a.kind === "mail" ? a.mail : "refus";
   const btn = "inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-[13.5px] font-semibold transition-transform hover:-translate-y-0.5";
-  const solid = { background: c.fg, color: "#fff", boxShadow: `0 1px 0 rgba(255,255,255,0.20) inset, 0 6px 18px ${c.bgSoft}` };
+  // Envoyer un refus est une action comme une autre : cobalt. Le rouge reste au repère.
+  const solid = { background: "#2F5BFF", color: "#fff", boxShadow: "none" };
 
   return (
     <div className="flex flex-wrap items-center gap-2">
@@ -1156,7 +1157,7 @@ function MailStep({
             type="button"
             onClick={() => setOpen(true)}
             className={`${btn} border`}
-            style={{ background: "#fff", color: "#A3241F", borderColor: "rgba(197,48,44,0.35)" }}
+            style={{ background: "#fff", color: "#B3322D", borderColor: "rgba(197,48,44,0.35)" }}
           >
             <Mail width={14} height={14} />
             {a.refuseLabel}

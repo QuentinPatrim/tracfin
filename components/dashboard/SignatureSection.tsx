@@ -100,11 +100,10 @@ export default function SignatureSection({ dossierId, isArchived, enabled = fals
   return (
     <section
       style={{
-        marginTop: 24,
-        padding: 18,
-        background: isSigned ? "rgba(30,158,106,0.04)" : "rgba(47,91,255,0.04)",
-        border: `1px solid ${isSigned ? "rgba(30,158,106,0.30)" : "rgba(47,91,255,0.22)"}`,
-        borderRadius: 12,
+        padding: 22,
+        background: "#fff",
+        borderRadius: 24,
+        boxShadow: `0 0 0 1px rgba(11,20,53,0.07), inset 5px 0 0 ${isSigned ? "#16A06A" : "#2F5BFF"}`,
       }}
     >
       <div style={{ display: "flex", alignItems: "flex-start", gap: 14 }}>
@@ -141,7 +140,7 @@ export default function SignatureSection({ dossierId, isArchived, enabled = fals
           </p>
 
           {error && (
-            <div style={{ marginTop: 10, padding: 8, background: "rgba(197,48,44,0.08)", border: "1px solid rgba(197,48,44,0.25)", borderRadius: 6, color: "#A3241F", fontSize: 12 }}>
+            <div style={{ marginTop: 10, padding: 8, background: "#FDECEA", border: 0, borderRadius: 6, color: "#B3322D", fontSize: 12 }}>
               ⚠️ {error}
             </div>
           )}
@@ -158,7 +157,7 @@ export default function SignatureSection({ dossierId, isArchived, enabled = fals
                   background: initiating ? "rgba(47,91,255,0.40)" : "#0B1435",
                   color: "white", fontWeight: 600, fontSize: 13, border: 0,
                   cursor: initiating ? "wait" : "pointer",
-                  boxShadow: "0 4px 14px rgba(11,20,53,0.12)",
+                  boxShadow: "none",
                 }}
               >
                 {initiating ? <Loader2 size={14} className="animate-spin" /> : <PenLine size={14} />}
@@ -176,7 +175,7 @@ export default function SignatureSection({ dossierId, isArchived, enabled = fals
                   padding: "9px 16px", borderRadius: 9,
                   background: "#2F5BFF",
                   color: "white", fontWeight: 600, fontSize: 13, textDecoration: "none",
-                  boxShadow: "0 4px 14px rgba(11,20,53,0.12)",
+                  boxShadow: "none",
                 }}
               >
                 <ExternalLink size={14} /> Ouvrir la page de signature
